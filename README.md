@@ -2,6 +2,8 @@
 
 ## 1. Project Overview
 
+**Live demo:** https://quality-of-life.vercel.app
+
 TODO: Name, purpose, and main features; plus Setup & Run, live demo link, data attribution (USDA FDC, Open Food Facts), and disclaimer.
 
 ## 2. Architecture Summary

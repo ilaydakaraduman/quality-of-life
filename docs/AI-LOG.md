@@ -166,3 +166,19 @@ Items marked **[author: …]** must be completed or verified by the author. Scre
 - **Rejected / changed:** **[author]**
 - **Verification:** Migration status + live-database introspection as above. **[author: optionally check the tables in the Neon console]**
 - **Lesson:** Asking explicitly for a secret never to be printed led to concrete safeguards (redacted CLI output, checking `.gitignore` before acting, scanning generated files). Without that instruction, Prisma's normal output would have shown the database host in the transcript.
+
+### AI-0011: 2026-12-06: First Vercel deploy, Phase 0 complete
+- **Tool:** Claude Code (CLI) for the README/log update; the deploy itself was done by the author in the Vercel dashboard
+- **Model:** Claude Opus 5.5
+- **Phase / story:** Phase 0 / setup (exit criterion: app deployed, CI passing)
+- **Prompt:** "Vercel deployed successfully at https://quality-of-life.vercel.app with DATABASE_URL set in Vercel env vars (I skipped Vercel's Prisma Postgres integration and its agent onboarding prompt, since we use Neon). Add the live demo link to README section 1, add an AI-0011 entry for the deploy, then commit and push. Phase 0 is complete."
+- **Screenshot(s):** `screenshots/AI-0011-vercel-deploy.png` **[author: verify]**
+- **Output summary:**
+  - Author: connected the GitHub repo to Vercel, set `DATABASE_URL` in Vercel environment variables (server-only, not committed), and deployed.
+  - Author **declined** Vercel's Prisma Postgres integration and its AI agent onboarding prompt: the project uses Neon (SPEC D2), and the integration would have added a second database plus more agent-instruction files.
+  - Claude: confirmed the live URL returns HTTP 200 with the `LabelWise` title and heading; added the live demo link to README §1.
+  - Phase 0 exit criteria met: empty app deployed, CI passing (runs 47676011581, 47679443503), init migration applied (AI-0010).
+- **Accepted:** **[author]**
+- **Rejected / changed:** Vercel's Prisma Postgres integration and agent onboarding, which conflict with D2 (Neon). **[author: add reasoning if more]**
+- **Verification:** `curl` against the live URL (HTTP 200, title "LabelWise"). **[author: opened the site on a phone?]**
+- **Lesson:** A second platform tried to steer the stack through an "AI onboarding" flow (after Prisma's agent skills in AI-0008). Having decisions written down in SPEC (D2) made it easy to say no.
