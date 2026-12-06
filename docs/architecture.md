@@ -198,6 +198,7 @@ Tests are written from SPEC §4 acceptance criteria and §5 rules, not from the 
 | C3 | Hard warnings | | | | |
 | D1 | Claim checker | | | | |
 | E1 | Category comparison | | | | |
+| E2 | Browse by category (D31) | | | | |
 | F1 | Retailer links | | | | |
 | G1 | Write review | | | | |
 | G2 | Read reviews | | | | |

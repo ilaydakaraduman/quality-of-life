@@ -48,7 +48,7 @@ US grocery shoppers can't easily judge how healthy a packaged food is. The Nutri
 
 ## 3. Scope: Demo-ready by Deadline vs Full Acceptance Criteria
 
-The course requires **all 9 features in the MVP, in simple form**. The scoring engine is the one area built deep. Each feature has two levels:
+The course requires **all 9 features in the MVP, in simple form**. Feature 10 (Browse by category) was added on 2026-12-06 on top of the required nine (D31). The scoring engine is the one area built deep. Each feature has two levels:
 - **Demo-ready by deadline (Sun 2026-12-13):** what is built, deployed, and demonstrated at submission.
 - **Full acceptance criteria (post-deadline):** the remaining gap to satisfy every criterion in §4. These items join the backlog (§15).
 
@@ -64,6 +64,7 @@ The course requires **all 9 features in the MVP, in simple form**. The scoring e
 | 7 | **Comparison** | 2 products side by side, per-100 g metrics with "better" direction highlighting (H1) | 3 products, per-serving toggle, 375 px layout polish | Share link |
 | 8 | **History, favorites, weekly summary** | History, favorites, weekly summary as text stats | Weekly charts, offline viewing of history/favorites | Email digest, goals, streaks |
 | 9 | **Additive dictionary** | ~50 most common US additives with E-code ↔ US name mapping, search, cited sources | Full additive list from the OFF taxonomy, every entry with cited sources | Community suggestions, per-country status |
+| 10 | **Browse by category** _(added, D31)_ | Page listing the 12 categories (D5); each category lists its seed-catalog products sorted by general score (highest first), with filters for minimum score and "no avoid-tier additives", and the category average | Pagination, more sort options (e.g., sugar, sodium), filter by personal profile | Saved filters, "best in category" badges |
 | S | **Submit missing product** _(stretch)_ | Not built: a confirmed OCR result is scored ad hoc only | Backlog B5 | Contribution back to Open Food Facts |
 
 ### Account model (decided)
@@ -154,6 +155,15 @@ Format: _As a [persona], I want [goal] so that [benefit]._ Acceptance criteria a
 - The score page shows "Category average: N" and whether the product is above or below it.
 - Given the score is below the category average, then up to 3 alternatives from the same category with higher scores are shown. Alternatives that conflict with the user's profile (allergens/vegan) are excluded.
 - Given the category has fewer than 20 scored products, then no average is shown ("Not enough data for this category").
+
+**E2. Browse by category** _(D31)_. _As Maya, I want to browse a category and see its best products first so that I can choose without scanning everything._
+- A categories page lists the 12 categories (D5), each with its number of scored products and its category average (same value and same "fewer than 20 scored products → Not enough data for this category" rule as E1).
+- Selecting a category lists its seed-catalog products sorted by **general score, highest first** (ties broken by product name), each showing name, brand, score, and band (text, not color only). Selecting a product opens its score page.
+- Given a minimum score is set (1–100), then only products with a general score ≥ that value are listed.
+- Given "No avoid-tier additives" is on, then products with any `P-ADDITIVE` (avoid tier) or `P-REVOKED` line are excluded. The filter uses **verified** dictionary entries only (D29) and is labeled "Based on reviewed additive data".
+- Products without a Health Score (required data missing, B3) are not ranked; the page shows how many were left out.
+- Filters are reflected in the URL so the filtered view can be shared or reloaded. If no product matches, the page says so and offers to clear the filters.
+- The list uses the general score only (the personal score isn't used for sorting), and shows the rules version it was computed with.
 
 ### Epic F: Where to Buy
 
@@ -584,14 +594,14 @@ scripts/               # seed import, category averages, docs/SCORING.md generat
 
 ## 9. Milestones
 
-**Window:** Sat 2026-12-05 → **Sun 2026-12-13 (deadline)**, 9 calendar days. This is a very compressed schedule for 9 features solo, so the plan uses **daily checkpoints** and the schedule-driven scope reductions in D13.
+**Window:** Sat 2026-12-05 → **Sun 2026-12-13 (deadline)**, 9 calendar days. This is a very compressed schedule for 10 features solo (9 required + Browse by category, D31), so the plan uses **daily checkpoints** and the schedule-driven scope reductions in D13.
 
 | Phase | Dates | Days | Deliverables | Exit criteria |
 |---|---|---|---|---|
 | 0. Spec & setup | Sat 12-05 → **Sun 12-06** | 2 | Approved spec; public repo; README skeleton (6 sections), CLAUDE.md, architecture.md, security.md, AI-LOG.md, `/screenshots`; Next.js + Prisma + Neon skeleton; CI green; first Vercel deploy; wireframes (§14) | Empty app deployed, CI passing |
 | 1. Scoring core | Mon 12-07 → **Tue 12-08** | 2 | `core/` engine + claims + ingredient parser + curated data (additives, synonyms); golden fixtures + property tests; generated `docs/SCORING.md` | All fixtures in range, ≥ 95 % branch coverage on `core/` |
-| 2. Data & input | **Wed 12-09** | 1 | FDC/OFF clients, cache, barcode scanner, paste flow, OCR flow with review screen; seed import script run | Scan, paste, and photo each reach a score page |
-| 3. Product features | Thu 12-10 → **Fri 12-11** | 2 | Profiles, score/explanation UI, categories + alternatives, comparison, where-to-buy, dictionary, history/favorites/summary | Features 1–5, 7–9 demoable on the deployed URL |
+| 2. Data & input | **Wed 12-09** | 1 | FDC/OFF clients, cache, barcode scanner, paste flow, OCR flow with review screen; seed import script run (stores each product's general score, rules version, and avoid-additive flag for E1/E2) | Scan, paste, and photo each reach a score page |
+| 3. Product features | Thu 12-10 → **Fri 12-11** | 2 | Profiles, score/explanation UI, categories + alternatives + **browse by category** (same category data, D5/D31), comparison, where-to-buy, dictionary, history/favorites/summary | Features 1–5, 7–10 demoable on the deployed URL |
 | 4. Accounts & reviews | **Sat 12-12** (until 18:00) | ½ | Auth, one-time migration, reviews (feature 6). **Feature freeze Sat 18:00** | Sign-in → review → visible to others |
 | 5. Hardening & docs | Sat 12-12 evening → **Sun 12-13** | 1½ | E2E for core flows, accessibility pass, security review, final README (all 6 sections), AI-LOG + screenshots complete, demo script | All course deliverables (§13) complete and pushed before the submission time |
 
@@ -606,7 +616,7 @@ scripts/               # seed import, category averages, docs/SCORING.md generat
 | Scoring weights feel "wrong" on real products | Credibility | Golden-fixture calibration before freezing the rules version; document rationale |
 | Incomplete/incorrect source data | Wrong scores | Required-field checks, confidence label, source shown, user can correct via photo/manual |
 | OCR misreads (e.g., 0.5 g vs 5 g) | Wrong scores | Mandatory confirmation screen; sanity checks (e.g., sugars ≤ carbs, macros ≤ serving weight) flag suspicious values |
-| Scope (9 features, solo, 9 days) | **High:** missed deadline | Scoring core first; each feature has a defined "simple form"; D13 reductions; daily checkpoints; cut order agreed in advance (D10); feature freeze Sat 12-12 18:00 |
+| Scope (10 features, solo, 9 days) | **High:** missed deadline | Scoring core first; each feature has a defined "simple form"; D13 reductions; daily checkpoints; cut order agreed in advance (D10); feature freeze Sat 12-12 18:00 |
 | Sonnet 5.5 misreads hard labels more often than Opus would | More user corrections | Confirmation screen + sanity checks; `OCR_MODEL` env var allows switching models without code changes |
 | Secrets leaked in the public repo | Security / cost | `.env` gitignored, `.env.example` only, GitHub secret scanning + push protection enabled, keys only in Vercel env settings |
 | iOS camera/barcode quirks | Demo failure | Manual UPC fallback; test on a real iPhone early |
@@ -629,7 +639,7 @@ scripts/               # seed import, category averages, docs/SCORING.md generat
 | D7 | OCR model & budget | **Claude Sonnet 5.5** (`claude-sonnet-5-5`), low effort, structured outputs; $10 total project API cap, plus a daily spend cap in production. See trade-off below | User (model), default (budget) |
 | D8 | Account deletion | Deletes all server-side data, including the user's reviews | Recommended default |
 | D9 | Additive risk tiers | ~~Keep high/moderate/low tiers with penalties~~ **Superseded by D18–D20** | Recommended default |
-| D10 | Cut order if late | (1) weekly summary charts → text-only stats; (2) comparison of 3 → 2; (3) review editing → delete & repost; (4) offline mode → history only | Recommended default |
+| D10 | Cut order if late | (1) weekly summary charts → text-only stats; (2) comparison of 3 → 2; (3) review editing → delete & repost; (4) offline mode → history only; (5) browse-by-category filters → plain sorted list (D31) | Recommended default |
 | D11 | Name | Placeholder "LabelWise" until branding is chosen | Recommended default |
 | D12 | Course artifacts | Public GitHub repo, README, CLAUDE.md, `docs/architecture.md`, `docs/security.md`, `/screenshots` of every prompt, `docs/AI-LOG.md` (§13). README has exactly 6 required sections (§13.1). No UML or sprint logs | User |
 | D13 | Schedule-driven scope sizing | Because of the 9-day window: golden fixtures **20** (not 30); seed catalog **~1,500 products** across the 12 categories (not 3–8k); OCR test set **10 photos** (not 20); E2E tests cover the 5 core flows only (scan, paste, photo, profile warning, review). No feature is removed. Original sizes move to the post-deadline backlog (§15) | User (accepted) |
@@ -650,6 +660,8 @@ scripts/               # seed import, category averages, docs/SCORING.md generat
 | D28 | Rules v0.3.0 (calibration) | Calibrated against the 20 golden fixtures (all in range): nutrient penalties × 1.5 with max −30 per rule, except beverage `N-SUGAR` (max −60); `N-TRANS` −15; fiber max +5, protein max +4, both halved for NOVA 4; NOVA 3 −15, NOVA 4 −20; new `P-REFINED-GRAIN` −8 (blends count as refined if any grain is refined); sugary-drink cap 40, new sweetener-drink cap 45; fats & nuts use the full energy penalty. The table maxima (−80/+28 in v0.2) are descriptions, not enforced limits. Author revised two fixture ranges after calibration, recorded in the fixtures: G10 Wonder 35–55 → 45–65 (label nutrients nearly match whole wheat; refined flour is the main difference) and G02 Froot Loops 5–25 → 10–30 (dyes stay caution: warnings, not points) | User |
 | D29 | Unverified (provisional) additive entries | `additives.json` entries carry `verification`. Provisional tiers for the additives in the 20 fixtures were added as `unverified` for calibration only; production scoring ignores them until verified (§5.11). Provisional avoid: BHA, caramel color, sodium nitrite (author decision, based on IARC Group 1 for processed meat). Caution: BHT, Red 40, Yellow 6, Blue 1, aspartame, sucralose, erythritol. Limit: HFCS, phosphates | User |
 | D30 | Rules v0.3.1 (zero-sugar drinks, refined grain) | `N-SWEETENER` −10 → −15; sweetener-drink cap 45 → 35; `P-REFINED-GRAIN` −8 → −12 (whole wheat unaffected). Accepted side effect: the sweetener cap is now below the sugary-drink cap (40), so a drink with both sugar and a sweetener is capped at 35 (lowest cap wins). Aspartame stays caution (warning only), consistent with the research. All 20 golden fixtures in range. Author range revisions, recorded in the fixtures: G13 Diet Coke 25–45 → 20–40 ("diet drinks shouldn't look moderately healthy"), G10 Wonder 45–65 → 40–55 ("should clearly trail whole wheat"), G07 Oreo 5–20 → 1–20 (pre-authorized if Oreo fell below 5; it scores 1) | User |
+| D31 | New MVP feature: Browse by category (feature 10, story E2) | Categories page listing the 12 categories (D5); per category, seed-catalog products sorted by general score (highest first), filters for minimum score and no avoid-tier additives (verified entries only, D29), and the category average (same rule as E1). Demo-ready scope; scheduled in Phase 3 next to categories + alternatives because it reuses the same category data and averages. The Phase 2 seed import stores each product's general score, rules version, and avoid-additive flag (schema change in Phase 2). Added to the D10 cut order as item 5 (filters → plain sorted list) | User |
+| D32 | Cosmetics scoring is post-deadline | Cosmetics and personal care scoring (Open Beauty Facts) goes to backlog B7: it needs a separate rule set (INCI names, skin/inhalation exposure, FDA cosmetics rules), its own research and fixtures, and must never be mixed with food scores | User |
 
 **Rejected review suggestions** (all: *out of scope for a 1-week course project*):
 
@@ -751,7 +763,7 @@ The course requires more than one AI tool/model with clear roles. Principles:
 
 ## 15. Post-deadline Backlog
 
-Work deliberately deferred past the 2026-12-13 deadline. Items B1–B4 restore the original sizes reduced by D13. B5 is the stretch goal from §3. B6 collects the post-deadline gaps listed per feature in §3. Nothing here is required for submission. Items are listed in suggested order.
+Work deliberately deferred past the 2026-12-13 deadline. Items B1–B4 restore the original sizes reduced by D13. B5 is the stretch goal from §3. B6 collects the post-deadline gaps listed per feature in §3. B7 is a new product category. Nothing here is required for submission. Items are listed in suggested order.
 
 | # | Item | Deadline version (D13) | Backlog target | Done when |
 |---|---|---|---|---|
@@ -761,6 +773,7 @@ Work deliberately deferred past the 2026-12-13 deadline. Items B1–B4 restore t
 | B4 | **Full E2E coverage** | 5 core flows | **Every user story in §4** has ≥ 1 Playwright test, including the axe accessibility checks | Traceability table in architecture.md shows no story without an E2E test |
 | B5 | **User-submitted missing products** (stretch goal, §3 row S) | Not built: confirmed OCR results are scored ad hoc only | Signed-in users can save a confirmed product to the shared catalog; submissions get a "user-submitted" confidence label and a simple review queue; optional contribution back to Open Food Facts | A submitted product is findable by barcode by other users, clearly labeled as user-submitted |
 | B6 | **Full acceptance criteria gaps** | "Demo-ready by deadline" column of §3 | Everything in the "Full acceptance criteria (post-deadline gap)" column of §3 | Every §4 acceptance criterion passes |
+| B7 | **Cosmetics and personal care scoring** (Open Beauty Facts, separate rule set) | Not built: food only. Out of MVP scope because cosmetics need a separate rule set (no Nutrition Facts panel, INCI ingredient names, skin-contact and inhalation exposure instead of ingestion, a different regulator: FDA cosmetics / MoCRA instead of food rules) with its own research, dictionary, and golden fixtures, which doesn't fit the 9-day window | Barcode lookup via Open Beauty Facts; a separate `core/` rule set and versioned rules table, never mixed with food scores | Own golden fixtures pass; cosmetics scores are labeled and never compared with or averaged into food scores |
 
 ---
 
