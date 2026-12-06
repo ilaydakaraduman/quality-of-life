@@ -1,0 +1,381 @@
+[
+  {
+    "id": "e320",
+    "verification": "unverified",
+    "eCode": "E320",
+    "names": [
+      "bha",
+      "butylated hydroxyanisole"
+    ],
+    "riskTier": "avoid",
+    "evidenceLevel": "limited",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [
+      "cancer"
+    ],
+    "explanation": "Synthetic antioxidant. Provisional tier from the research review (avoid); IARC classification and FDA status still to be confirmed.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 172.110 Butylated hydroxyanisole",
+        "url": "https://www.ecfr.gov/current/title-21/section-172.110"
+      },
+      {
+        "publisher": "IARC",
+        "title": "IARC Monographs: list of classifications",
+        "url": "https://monographs.iarc.who.int/list-of-classifications"
+      }
+    ]
+  },
+  {
+    "id": "e150d",
+    "verification": "unverified",
+    "eCode": "E150d",
+    "names": [
+      "caramel color",
+      "caramel colour"
+    ],
+    "riskTier": "avoid",
+    "evidenceLevel": "limited",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [
+      "cancer"
+    ],
+    "explanation": "Coloring. Provisional tier from the research review (avoid, mainly classes III and IV because of 4-MEI); US labels don't state the class.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 73.85 Caramel",
+        "url": "https://www.ecfr.gov/current/title-21/section-73.85"
+      },
+      {
+        "publisher": "IARC",
+        "title": "IARC Monographs: list of classifications (4-methylimidazole)",
+        "url": "https://monographs.iarc.who.int/list-of-classifications"
+      }
+    ]
+  },
+  {
+    "id": "e321",
+    "verification": "unverified",
+    "eCode": "E321",
+    "names": [
+      "bht",
+      "butylated hydroxytoluene"
+    ],
+    "riskTier": "caution",
+    "evidenceLevel": "uncertain",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [
+      "other"
+    ],
+    "explanation": "Synthetic antioxidant with mixed evidence. Provisional tier from the research review (caution).",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 172.115 Butylated hydroxytoluene",
+        "url": "https://www.ecfr.gov/current/title-21/section-172.115"
+      }
+    ]
+  },
+  {
+    "id": "e250",
+    "verification": "unverified",
+    "eCode": "E250",
+    "names": [
+      "sodium nitrite"
+    ],
+    "riskTier": "avoid",
+    "evidenceLevel": "moderate",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [
+      "cancer"
+    ],
+    "explanation": "Curing agent in processed meat; can form nitrosamines. Provisional avoid tier set by the author during calibration, based on IARC's Group 1 classification of processed meat (the classification covers processed meat, not the additive itself). Unverified.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 172.175 Sodium nitrite",
+        "url": "https://www.ecfr.gov/current/title-21/section-172.175"
+      },
+      {
+        "publisher": "IARC",
+        "title": "IARC Monographs: list of classifications (processed meat, Group 1)",
+        "url": "https://monographs.iarc.who.int/list-of-classifications"
+      }
+    ]
+  },
+  {
+    "id": "e951",
+    "verification": "unverified",
+    "eCode": "E951",
+    "names": [
+      "aspartame"
+    ],
+    "riskTier": "caution",
+    "evidenceLevel": "limited",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general",
+      "specific_groups"
+    ],
+    "affectedGroups": [
+      "people with phenylketonuria (PKU)"
+    ],
+    "explanation": "Non-nutritive sweetener. Provisional tier from the research review (caution); contains phenylalanine.",
+    "healthConcern": [
+      "cancer",
+      "other"
+    ],
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 172.804 Aspartame",
+        "url": "https://www.ecfr.gov/current/title-21/section-172.804"
+      },
+      {
+        "publisher": "WHO",
+        "title": "Aspartame hazard and risk assessment results released",
+        "url": "https://www.who.int/news/item/14-07-2023-aspartame-hazard-and-risk-assessment-results-released"
+      }
+    ]
+  },
+  {
+    "id": "e955",
+    "verification": "unverified",
+    "eCode": "E955",
+    "names": [
+      "sucralose"
+    ],
+    "riskTier": "caution",
+    "evidenceLevel": "uncertain",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [
+      "other"
+    ],
+    "explanation": "Non-nutritive sweetener. Not covered by the research review; provisional caution tier set for calibration.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 172.831 Sucralose",
+        "url": "https://www.ecfr.gov/current/title-21/section-172.831"
+      }
+    ]
+  },
+  {
+    "id": "e129",
+    "verification": "unverified",
+    "eCode": "E129",
+    "names": [
+      "red 40",
+      "red no. 40",
+      "fd&c red no. 40",
+      "allura red"
+    ],
+    "riskTier": "caution",
+    "evidenceLevel": "limited",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "sensitive_individuals"
+    ],
+    "affectedGroups": [
+      "some children sensitive to synthetic dyes"
+    ],
+    "healthConcern": [
+      "other"
+    ],
+    "explanation": "Synthetic dye. Not covered by the research review; provisional caution tier by analogy with Yellow 5.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 74.340 FD&C Red No. 40",
+        "url": "https://www.ecfr.gov/current/title-21/section-74.340"
+      }
+    ]
+  },
+  {
+    "id": "e110",
+    "verification": "unverified",
+    "eCode": "E110",
+    "names": [
+      "yellow 6",
+      "yellow no. 6",
+      "fd&c yellow no. 6",
+      "sunset yellow"
+    ],
+    "riskTier": "caution",
+    "evidenceLevel": "limited",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "sensitive_individuals"
+    ],
+    "affectedGroups": [
+      "some children sensitive to synthetic dyes"
+    ],
+    "healthConcern": [
+      "other"
+    ],
+    "explanation": "Synthetic dye. Not covered by the research review; provisional caution tier by analogy with Yellow 5.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 74.706 FD&C Yellow No. 6",
+        "url": "https://www.ecfr.gov/current/title-21/section-74.706"
+      }
+    ]
+  },
+  {
+    "id": "e133",
+    "verification": "unverified",
+    "eCode": "E133",
+    "names": [
+      "blue 1",
+      "blue no. 1",
+      "fd&c blue no. 1",
+      "brilliant blue"
+    ],
+    "riskTier": "caution",
+    "evidenceLevel": "limited",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "sensitive_individuals"
+    ],
+    "affectedGroups": [
+      "some children sensitive to synthetic dyes"
+    ],
+    "healthConcern": [
+      "other"
+    ],
+    "explanation": "Synthetic dye. Not covered by the research review; provisional caution tier by analogy with Yellow 5.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 74.101 FD&C Blue No. 1",
+        "url": "https://www.ecfr.gov/current/title-21/section-74.101"
+      }
+    ]
+  },
+  {
+    "id": "e968",
+    "verification": "unverified",
+    "eCode": "E968",
+    "names": [
+      "erythritol"
+    ],
+    "riskTier": "caution",
+    "evidenceLevel": "uncertain",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "sensitive_individuals"
+    ],
+    "healthConcern": [
+      "digestive"
+    ],
+    "explanation": "Sugar alcohol (caution tier, D24); large amounts can cause digestive discomfort.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "GRAS Notice Inventory",
+        "url": "https://www.fda.gov/food/generally-recognized-safe-gras/gras-notice-inventory"
+      }
+    ]
+  },
+  {
+    "id": "hfcs",
+    "verification": "unverified",
+    "eCode": null,
+    "names": [
+      "high fructose corn syrup"
+    ],
+    "riskTier": "limit",
+    "evidenceLevel": "strong",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [
+      "cardiovascular",
+      "other"
+    ],
+    "explanation": "Added sugar; harmful mainly in excess and already counted through added sugars.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 184.1866 High fructose corn syrup",
+        "url": "https://www.ecfr.gov/current/title-21/section-184.1866"
+      }
+    ]
+  },
+  {
+    "id": "phosphates",
+    "verification": "unverified",
+    "eCode": "E338",
+    "names": [
+      "phosphoric acid",
+      "dipotassium phosphate",
+      "monocalcium phosphate",
+      "calcium phosphate",
+      "tricalcium phosphate",
+      "sodium phosphate"
+    ],
+    "riskTier": "limit",
+    "evidenceLevel": "moderate",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "specific_groups"
+    ],
+    "affectedGroups": [
+      "people with reduced kidney function"
+    ],
+    "healthConcern": [
+      "other"
+    ],
+    "explanation": "Phosphate additives; a concern mainly at high total intake. Provisional tier from the research review (limit).",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 182.1073 Phosphoric acid",
+        "url": "https://www.ecfr.gov/current/title-21/section-182.1073"
+      }
+    ]
+  }
+]

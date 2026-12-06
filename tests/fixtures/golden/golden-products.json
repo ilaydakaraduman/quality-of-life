@@ -1,6 +1,6 @@
 {
   "$comment": "Golden reference products (SPEC §5.10, D13). Expected ranges and rationales are human-authored by the project author and must never be changed to make code pass (CLAUDE.md hard rule 5). Candidate products come from Open Food Facts (ODbL, https://world.openfoodfacts.org) and were approved by the author on 2026-12-06. labelSnapshot holds per-100 g/ml values from OFF (sodium converted to mg); author-approved label corrections are marked source 'manual' and listed under corrections.",
-  "rulesVersion": "0.2.1",
+  "rulesVersion": "0.3.0",
   "authoredBy": "author",
   "fixtures": [
     {
@@ -82,10 +82,10 @@
       "id": "G02",
       "description": "Frosted colored kids' cereal",
       "expectedScore": {
-        "min": 5,
-        "max": 25
+        "min": 10,
+        "max": 30
       },
-      "rationale": "High added sugar, artificial colors, ultra-processed.",
+      "rationale": "High added sugar and sodium, refined grain, ultra-processed. Dyes get warnings, not points, because the evidence is mixed.",
       "candidate": {
         "upc": "0038000991608",
         "name": "Froot Loops",
@@ -152,7 +152,30 @@
           "group": 4
         }
       },
-      "notes": "Contains fully hydrogenated vegetable oil (not partially hydrogenated): must NOT match the PHO rule."
+      "notes": "Contains fully hydrogenated vegetable oil (not partially hydrogenated): must NOT match the PHO rule.",
+      "rangeRevisions": [
+        {
+          "date": "2026-12-06",
+          "rulesVersion": "0.3.0",
+          "changedBy": "author",
+          "afterCalibration": true,
+          "from": {
+            "expectedScore": {
+              "min": 5,
+              "max": 25
+            },
+            "rationale": "High added sugar, artificial colors, ultra-processed."
+          },
+          "to": {
+            "expectedScore": {
+              "min": 10,
+              "max": 30
+            },
+            "rationale": "High added sugar and sodium, refined grain, ultra-processed. Dyes get warnings, not points, because the evidence is mixed."
+          },
+          "reason": "Calibration against rules v0.3.0 showed the original range assumed points for the artificial colors. The author kept the dyes (and BHT) in the caution tier, consistent with the research review, so they produce warnings but no points. The range was revised to match that decision. Author decision, not changed to make code pass."
+        }
+      ]
     },
     {
       "id": "G03",
@@ -699,10 +722,10 @@
       "id": "G10",
       "description": "White sandwich bread",
       "expectedScore": {
-        "min": 35,
-        "max": 55
+        "min": 45,
+        "max": 65
       },
-      "rationale": "Refined flour, dough conditioners, sodium.",
+      "rationale": "Label nutrients nearly match whole wheat; refined flour is the main difference.",
       "candidate": {
         "upc": "0072250013482",
         "name": "Classic White Enriched Bread",
@@ -787,7 +810,30 @@
           ],
           "approvedBy": "author"
         }
-      }
+      },
+      "rangeRevisions": [
+        {
+          "date": "2026-12-06",
+          "rulesVersion": "0.3.0",
+          "changedBy": "author",
+          "afterCalibration": true,
+          "from": {
+            "expectedScore": {
+              "min": 35,
+              "max": 55
+            },
+            "rationale": "Refined flour, dough conditioners, sodium."
+          },
+          "to": {
+            "expectedScore": {
+              "min": 45,
+              "max": 65
+            },
+            "rationale": "Label nutrients nearly match whole wheat; refined flour is the main difference."
+          },
+          "reason": "Calibration against rules v0.3.0 showed Wonder's per-100 g label (246 kcal, 8.8 g sugar, 316 mg sodium, NOVA 4) almost matches G09 whole wheat (279 kcal, 9.3 g sugar, 314 mg sodium, NOVA 4); only fiber and protein differ. The original 35–55 range required a gap the label data cannot support. Author decision, not changed to make code pass."
+        }
+      ]
     },
     {
       "id": "G11",

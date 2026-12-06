@@ -44,3 +44,17 @@ Status: `[ ]` open · `[x]` confirmed as written · `[~]` corrected (note what c
 
 - §8 recommends warnings instead of automatic penalties for caution/avoid. **Decision D18:** caution → warning only (follows the report); avoid → −8 and revoked → −25 (author's choice, departs from the report).
 - The report lists sorbitol/maltitol as "limit". **Decision D24:** sugar alcohols are caution tier.
+
+## Provisional calibration entries (D29)
+
+`src/data/additives.json` holds provisional, **unverified** entries for the additives found in the 20 golden fixtures, used only for calibration (production scoring ignores them). Before marking any entry `verified`: confirm its tier, check every source URL, and add an `accessed` date.
+
+| Entry | Provisional tier | Basis to verify |
+|---|---|---|
+| BHA (E320) | avoid | Report §5 Avoid #3; IARC classification; 21 CFR 172.110 |
+| Caramel color (E150d) | avoid | Report §5 Avoid #7 (classes III/IV, 4-MEI); IARC classification of 4-MEI; 21 CFR 73.85. US labels don't state the class |
+| Sodium nitrite (E250) | avoid | Author decision: IARC Group 1 for processed meat (covers the food, not the additive); report lists it as caution; 21 CFR 172.175 |
+| BHT, aspartame | caution | Report §3 Caution (BHT's 2025 FDA review is checklist item 4) |
+| Red 40, Yellow 6, Blue 1, sucralose | caution | Not covered by the report; set by analogy (Yellow 5 / Ace-K) |
+| Erythritol | caution | D24 |
+| HFCS, phosphates | limit | Report §4 Limit (phosphate E-numbers are checklist item 9) |

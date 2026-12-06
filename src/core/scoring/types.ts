@@ -1,0 +1,48 @@
+/** Output contract (SPEC §5.9). Personal score, claims and allergens are added in later steps. */
+import type { EvidenceLevel, RegulatoryStatus, RiskTier } from "@/core/ingredients/additives";
+import type { FieldSource, NovaGroup, ProductType } from "@/core/types";
+import type { Band } from "./rules";
+
+export type LineStatus = "applied" | "unknown" | "disabled" | "note";
+
+export interface BreakdownLine {
+  ruleId: string;
+  label: string;
+  step: 1 | 2 | 3 | 4 | 5 | 7;
+  status: LineStatus;
+  input?: { value: number; unit: string; basis: "per100g" | "per100ml" | "perServing"; source: FieldSource };
+  fallback?: "sugars_total";
+  /** 1 decimal; 0 for unknown / disabled / note lines. */
+  points: number;
+  rationaleKey: string;
+}
+
+export interface AdditiveResult {
+  additiveId: string;
+  riskTier: RiskTier;
+  regulatoryStatus: RegulatoryStatus;
+  evidenceLevel: EvidenceLevel;
+  warning?: string;
+}
+
+export interface Banner {
+  kind: "revoked" | "no_longer_gras";
+  additiveId: string;
+  message: string;
+}
+
+export interface ScoreResult {
+  rulesVersion: string;
+  productType: ProductType;
+  /** null when required data is missing (SPEC §5.8, B3): no Health Score. */
+  general: { score: number; band: Band; lines: BreakdownLine[] } | null;
+  nova: { status: "official" | "estimated" | "unknown"; group?: NovaGroup; markers?: string[] };
+  additives: AdditiveResult[];
+  banners: Banner[];
+  confidence: { level: "high" | "medium" | "low"; reasons: string[] };
+  origin: "database" | "user_provided";
+  missing: string[];
+}
+
+export const ADDITIVE_DISCLAIMER =
+  "Additive tiers summarize public regulatory and scientific assessments; they are not a medical risk assessment.";

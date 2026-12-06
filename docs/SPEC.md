@@ -115,7 +115,7 @@ Format: _As a [persona], I want [goal] so that [benefit]._ Acceptance criteria a
 - If total sugars were used instead of added sugars, the sugar line says so.
 - Bonuses and penalties are visually distinct and sorted by absolute impact.
 - Each rule links to a short plain-language rationale.
-- The rules version (e.g., `scoring v0.2.1`) is displayed and stored with history entries.
+- The rules version (e.g., `scoring v0.3.0`) is displayed and stored with history entries.
 
 **B3. Insufficient data.** _As any user, I want to be told when a score can't be computed reliably._
 - Given any required nutrient (energy, sugars, saturated fat, sodium) is missing, then no Health Score is shown. Instead the app shows "Not enough data" plus whatever partial checks are possible, and offers photo/manual entry.
@@ -219,13 +219,13 @@ Format: _As a [persona], I want [goal] so that [benefit]._ Acceptance criteria a
 
 ---
 
-## 5. Scoring Rules: v0.2.1 (pre-calibration)
+## 5. Scoring Rules: v0.3.0 (calibrated, D28)
 
 > **Hard rule:** The score is computed by a pure, deterministic TypeScript function with no network, LLM, randomness, or clock access:
-> `score(product: NormalizedProduct, profile?: Profile, rules = RULES_V0_2_1) → ScoreResult`
+> `score(product: NormalizedProduct, profile?: Profile, rules = RULES_V0_3_0) → ScoreResult`
 > All thresholds below live in a versioned rules table in code. `docs/SCORING.md` is generated from that table so docs and code cannot drift apart.
 >
-> All numbers here are **v0 drafts** to be calibrated against the reference fixture set (§5.10).
+> v0.3.0 numbers were calibrated against the 20 golden fixtures (§5.10, D28): all fixtures are in range.
 
 ### 5.1 Approach
 A custom system inspired by Nutri-Score (2023 revision), adapted for the US:
@@ -242,7 +242,7 @@ There is exactly **one** pipeline. Every step that changes the score emits its o
 | 0. Base | Start at 100 | — |
 | 1. Nutrient penalties | `N-*` rules (§5.4.1, §5.4.3) | One line per rule |
 | 2. Bonuses | `B-*` rules (§5.4.2), including protein gating based on step 1 | One line per rule |
-| 3. Processing & additives | `P-NOVA` (product-level), then additives by tier (§5.5): `P-ADDITIVE` per avoid-tier additive, `P-ADDITIVE-CAP` if their total exceeds −30, `P-REVOKED` per revoked / no-longer-GRAS ingredient (never capped). Caution and limit tiers add 0-point warning/note lines | One line per rule / additive |
+| 3. Processing & additives | `P-NOVA` (product-level), `P-REFINED-GRAIN` (§5.5), then additives by tier (§5.5): `P-ADDITIVE` per avoid-tier additive, `P-ADDITIVE-CAP` if their total exceeds −30, `P-REVOKED` per revoked / no-longer-GRAS ingredient (never capped). Caution and limit tiers add 0-point warning/note lines | One line per rule / additive |
 | 4. Caps | Collect every applicable cap; the **lowest cap wins**. If the running total exceeds it, emit `CAP-<id>` with `points = cap − running total` (negative). Other applicable caps appear as 0-point notes | `CAP-*` line (+ notes) |
 | — | **General score:** go to step 6 with the step-4 total | |
 | 5. Profile adjustments _(personal score only)_ | Start from the **unrounded step-4 total**. Each adjustment is computed from the **original general penalty/bonus lines** of steps 1–2 (e.g., diabetic sugar × 1.5 adds `0.5 × N-SUGAR`), never from capped or already-adjusted values. Then the **+5 limit**: if the total exceeds general step-4 total + 5, emit `PR-LIMIT` bringing it down to exactly +5 | `PR-*` lines, `PR-LIMIT` |
@@ -332,46 +332,48 @@ Determined from the mapped category:
 
 | Rule ID | Nutrient | 0 pts at ≤ | Anchor | Max pts at ≥ | Max | Notes |
 |---|---|---|---|---|---|---|
-| `N-SUGAR` | Added sugars (fallback: total sugars) | 5 g | 22.5 g → −12 | 45 g | −20 | **Fallback is flagged:** if total sugars are used, the line is labeled "Total sugars used: added sugars unknown (may overstate for fruit/dairy)", carries `fallback: "sugars_total"`, and lowers confidence one level (§5.8) |
-| `N-SATFAT` | Saturated fat | 1.5 g | 5 g → −12 | 10 g | −20 | |
-| `N-SODIUM` | Sodium | 120 mg | 600 mg → −12 | 1,200 mg | −20 | |
-| `N-ENERGY` | Energy | 100 kcal | 300 kcal → −5 | 550 kcal | −10 | |
-| `N-TRANS` | Trans fat | — | — | ≥ 0.2 g | −10 flat | **Skipped** (0-point note line) when a `P-REVOKED` line for partially hydrogenated oils applies, so the same harm isn't counted twice (D19) |
+| `N-SUGAR` | Added sugars (fallback: total sugars) | 5 g | 22.5 g → −18 | 45 g | −30 | **Fallback is flagged:** if total sugars are used, the line is labeled "Total sugars used: added sugars unknown (may overstate for fruit/dairy)", carries `fallback: "sugars_total"`, and lowers confidence one level (§5.8) |
+| `N-SATFAT` | Saturated fat | 1.5 g | 5 g → −18 | 10 g | −30 | |
+| `N-SODIUM` | Sodium | 120 mg | 600 mg → −18 | 1,200 mg | −30 | |
+| `N-ENERGY` | Energy | 100 kcal | 300 kcal → −7.5 | 550 kcal | −15 | |
+| `N-TRANS` | Trans fat | — | — | ≥ 0.2 g | −15 flat | **Skipped** (0-point note line) when a `P-REVOKED` line for partially hydrogenated oils applies, so the same harm isn't counted twice (D19) |
 
-Maximum nutrient penalty: −80.
+v0.3.0 scaled every v0.2 nutrient penalty by 1.5, with a maximum of −30 per rule (beverage `N-SUGAR` is the one exception, §5.4.3) (D28). The sum of the table maxima (−120) describes the table; it is **not an enforced limit**.
 
 #### 5.4.2 General food: bonuses (per 100 g)
 
 | Rule ID | Nutrient | 0 pts at ≤ | Anchor | Max pts at ≥ | Max | Notes |
 |---|---|---|---|---|---|---|
-| `B-FIBER` | Dietary fiber | 1 g | 3 g → +6 | 6 g | +10 | |
-| `B-PROTEIN` | Protein | 2 g | 8 g → +5 | 16 g | +8 | **Disabled** if `N-SUGAR`+`N-SATFAT`+`N-SODIUM` ≤ −25 (anti-gaming, mirrors Nutri-Score's protein rule) |
+| `B-FIBER` | Dietary fiber | 1 g | 3 g → +3 | 6 g | +5 | **Halved for NOVA 4** products (D28) |
+| `B-PROTEIN` | Protein | 2 g | 8 g → +2.5 | 16 g | +4 | **Halved for NOVA 4** products (D28). **Disabled** if `N-SUGAR`+`N-SATFAT`+`N-SODIUM` ≤ −25 (anti-gaming, mirrors Nutri-Score's protein rule) |
 | `B-FVL` | Fruit/vegetable/legume/nut % | 40 % | 60 % → +5 | 80 % | +10 | Only if the source provides the percentage. Otherwise **disabled** (status `unknown`); never estimated from ingredient positions |
 
-Maximum bonus: +28.
+The sum of the bonus maxima (+19) describes the table; it is **not an enforced limit** (D28).
 
 #### 5.4.3 Type-specific overrides
-- **Beverages (per 100 mL):** `N-SUGAR` 0 at ≤ 1 g, −20 at 5 g, max −40 at ≥ 10 g. `N-ENERGY` 0 at ≤ 5 kcal, max −15 at ≥ 45 kcal. **`N-SWEETENER`:** −10 if any non-nutritive sweetener is present (aspartame, sucralose, acesulfame-K, stevia glycosides, etc.). **Beverages only**; sugar alcohols (sorbitol, maltitol, erythritol, xylitol) do not trigger it (D24). `B-PROTEIN` is disabled for beverages, except **dairy milk and soy milk only**; other plant milks (oat, almond, rice, etc.) get no protein bonus (D23).
-- **Fats, oils, nuts & seeds:** `N-SATFAT` uses the ratio sat fat / total fat: 0 at ≤ 10 %, −12 at 30 %, max −20 at ≥ 64 %. `N-ENERGY` max is halved (−5).
+- **Beverages (per 100 mL):** `N-SUGAR` 0 at ≤ 1 g, −30 at 5 g, max **−60** at ≥ 10 g (exempt from the −30 per-rule maximum, D28). `N-ENERGY` 0 at ≤ 5 kcal, max −22.5 at ≥ 45 kcal. **`N-SWEETENER`:** −10 if any non-nutritive sweetener is present (aspartame, sucralose, acesulfame-K, stevia glycosides, etc.). **Beverages only**; sugar alcohols (sorbitol, maltitol, erythritol, xylitol) do not trigger it (D24). `B-PROTEIN` is disabled for beverages, except **dairy milk and soy milk only**; other plant milks (oat, almond, rice, etc.) get no protein bonus (D23).
+- **Fats, oils, nuts & seeds:** `N-SATFAT` uses the ratio sat fat / total fat: 0 at ≤ 10 %, −18 at 30 %, max −30 at ≥ 64 %. `N-ENERGY` uses the full general rule (the v0.2 halving was removed, D28).
 
 ### 5.5 Processing, additives, caps
 
 | Rule ID | Rule | Points |
 |---|---|---|
-| `P-NOVA` | NOVA group 1 / 2 / 3 / 4 (product-level processing; separate from additive tiers) | 0 / 0 / −5 / −12 |
+| `P-NOVA` | NOVA group 1 / 2 / 3 / 4 (product-level processing; separate from additive tiers) | 0 / 0 / −15 / −20 |
+| `P-REFINED-GRAIN` | The first grain or starch ingredient is refined (no "whole" marker; e.g. enriched/wheat flour, potato starch, white rice). A blend counts as refined if **any** grain in it is refined (e.g. "degerminated" corn flour). Line only when it applies (D28) | **−8** |
 | _(safe tier)_ | Additive with no significant identified concern | 0, no line |
 | _(caution tier)_ | Additive with unresolved, mixed, or population-specific concerns (incl. **sugar alcohols**, D24) | **0 points** + warning line naming the affected population (e.g., "Sulfites: may trigger asthma symptoms in sensitive people") |
 | _(limit tier)_ | Ingredient harmful mainly in excess (added sugars, salt, phosphates) | **0 additive points**: already handled through nutrient amounts (`N-SUGAR`, `N-SODIUM`). Shown as a 0-point note |
 | `P-ADDITIVE` | Per **avoid**-tier additive | **−8** each + warning showing the evidence level |
 | `P-ADDITIVE-CAP` | Avoid-tier total exceeds **−30** | Line bringing the avoid total back to −30 |
 | `P-REVOKED` | Ingredient **revoked by FDA** (`regulatoryStatus: "revoked"`, e.g., BVO, Red No. 3) **or no longer GRAS** (`"no_longer_gras"`, e.g., partially hydrogenated oils) | **−25** each, **outside the −30 cap** (always applied in full) + strong red banner |
-| `C-BEV-SWEET` | Beverage containing added sugars, **sugars from fruit juice** (100 % juice, juice concentrate; WHO counts these as free sugars, D22), or any sweetener. Lactose in plain dairy milk does not count. Detected from `sugarsAdded` > 0 **or** from an added-sugar/juice/sweetener ingredient in the list (e.g., "cane sugar"), so it also applies when `sugarsAdded` is unknown (D26) | Score **capped at 60** |
+| `C-BEV-SWEET` | Sugary drink: beverage containing added sugars or **sugars from fruit juice** (100 % juice, juice concentrate; WHO counts these as free sugars, D22). Lactose in plain dairy milk does not count. Detected from `sugarsAdded` > 0 **or** from an added-sugar/juice ingredient in the list (e.g., "cane sugar"), so it also applies when `sugarsAdded` is unknown (D26) | Score **capped at 40** (D28) |
+| `C-BEV-SWEETENER` | Sweetener drink: beverage containing a non-nutritive sweetener or a sugar alcohol | Score **capped at 45** (D28) |
 | `C-BEV-OTHER` | Any beverage that is not plain water / unsweetened tea / black coffee / plain milk | Capped at 85 |
 | _(water)_ | Plain water, **still or carbonated** (unflavored, no additives; incl. sparkling water / seltzer, D21) | No special rule: it has no penalties and is exempt from beverage caps, so it scores 100 through the normal pipeline |
 
-- **Caps are applied at pipeline step 4** (§5.1). When several apply (e.g., `C-BEV-SWEET` 60 and `C-BEV-OTHER` 85), **the lower cap wins**.
+- **Caps are applied at pipeline step 4** (§5.1). When several apply (e.g., `C-BEV-SWEET` 40, `C-BEV-SWEETENER` 45 and `C-BEV-OTHER` 85), **the lower cap wins**.
 - **NOVA status:** `official` = Open Food Facts `nova_group`; `estimated` = our deterministic classifier; `unknown` = no ingredient list (then no Health Score is computed anyway). The breakdown always shows the status. The classifier: NOVA 4 if any "ultra-processing marker" from a curated list is in the ingredients (e.g., high-fructose corn syrup, hydrolyzed protein, maltodextrin, modified starch, flavor enhancers, emulsifiers, artificial colors/sweeteners). NOVA 3 if it contains added sugar/salt/oil plus ≥ 2 ingredients. Otherwise NOVA 1. The breakdown shows which source and which markers were used.
-- **Additive tiers** come from the additive dictionary (§5.11). **Points depend only on `riskTier` and `regulatoryStatus`**; `evidenceLevel` and `cspiRating` are displayed but never change points. Evidence basis: `docs/research/additives-evidence.md`, but only for claims confirmed against primary sources (see `docs/research/verification-checklist.md`).
+- **Additive tiers** come from the additive dictionary (§5.11). Production scoring uses **verified** entries only; `unverified` entries are calibration-only (D29). **Points depend only on `riskTier` and `regulatoryStatus`**; `evidenceLevel` and `cspiRating` are displayed but never change points. Evidence basis: `docs/research/additives-evidence.md`, but only for claims confirmed against primary sources (see `docs/research/verification-checklist.md`).
 - **Revoked vs no longer GRAS:** both trigger `P-REVOKED`. The banner wording differs: "No longer authorized by FDA for use in food" (revoked) vs "FDA determined this is no longer generally recognized as safe" (no longer GRAS). PHOs have `riskTier: "avoid"` and `regulatoryStatus: "no_longer_gras"`; they score through `P-REVOKED` (not `P-ADDITIVE`), and `N-TRANS` is skipped (D19).
 - **Ingredient Score (§5.8)** uses the same additive points.
 - **Disclaimer (shown in the dictionary, on every additive line in the breakdown, and in `docs/SCORING.md`):** "Additive tiers summarize public regulatory and scientific assessments; they are not a medical risk assessment." (Detailed toxicology rationale was rejected as out of scope, R3.)
@@ -420,7 +422,7 @@ Thresholds are per **serving / RACC**, as FDA defines them. Three verdicts only:
 ### 5.9 Output contract
 ```ts
 ScoreResult {
-  rulesVersion: "0.2.1";
+  rulesVersion: "0.3.0";
   productType: "general" | "beverage" | "fats_nuts";
   general: { score: number /*1..100*/; band: Band; lines: BreakdownLine[] };   // incl. CAP-* and CLAMP lines
   personal?: {
@@ -440,7 +442,7 @@ ScoreResult {
   missing: string[];
 }
 BreakdownLine {
-  ruleId: string;                        // N-*, B-*, P-NOVA, P-ADDITIVE, P-ADDITIVE-CAP, P-REVOKED, CAP-*, PR-*, PR-LIMIT, CLAMP
+  ruleId: string;                        // N-*, B-*, P-NOVA, P-REFINED-GRAIN, P-ADDITIVE, P-ADDITIVE-CAP, P-REVOKED, CAP-*, PR-*, PR-LIMIT, CLAMP
   label: string;
   step: 1 | 2 | 3 | 4 | 5 | 7;           // pipeline step (§5.1)
   status: "applied" | "unknown" | "disabled" | "note";
@@ -452,10 +454,10 @@ BreakdownLine {
 ```
 
 ### 5.10 Testing & calibration of the engine
-- **Golden fixtures:** 20 real reference products (D13) (water, plain oats, Greek yogurt, cola, diet cola, potato chips, granola bar, protein bar, olive oil, almonds, white bread, breakfast cereal, frozen pizza, …), each with an **expected score range** agreed _before_ tuning. Rules are tuned until all fixtures pass, then frozen (current version: v0.2.1, D27). Any later rule change bumps the version and updates fixtures in the same PR.
+- **Golden fixtures:** 20 real reference products (D13) (water, plain oats, Greek yogurt, cola, diet cola, potato chips, granola bar, protein bar, olive oil, almonds, white bread, breakfast cereal, frozen pizza, …), each with an **expected score range** agreed _before_ tuning. Rules are tuned until all fixtures pass, then frozen (current version: v0.3.0, D28). Calibration scores the fixtures with the full dictionary, including `unverified` entries (D29). A fixture range may be revised only by the author, with the old range, date, rules version and reason recorded in the fixture (`rangeRevisions`). Any later rule change bumps the version and updates fixtures in the same PR.
 - **Property-based tests (fast-check):** score always in 1..100; deterministic; `score = round(100 + Σ lines)` for general and personal scores, including capped, limited, and clamped cases; lower cap wins; unknown inputs never change the score versus a rule-disabled run; monotonicity (more sugar/sat fat/sodium never raises the score; more fiber never lowers it, holding the rest constant); profile score ≤ general + 5.
 - **Unit tests** per rule, per interpolation boundary, per claim rule, per allergen synonym, and for UPC normalization. Additive-specific: caution/limit tiers never change the score; avoid total never below −30; `P-REVOKED` is never capped; `N-TRANS` is skipped when the PHO `P-REVOKED` line applies.
-- **Dictionary data test:** every entry validates against the §5.11 schema, and every `avoid` or `revoked`/`no_longer_gras` entry has at least one **primary** source (FDA, EFSA, JECFA, WHO/IARC). A CSPI reference alone fails the test.
+- **Dictionary data test:** every entry validates against the §5.11 schema, and every `avoid` or `revoked`/`no_longer_gras` entry has at least one **primary** source (FDA, EFSA, JECFA, WHO/IARC). A CSPI reference alone fails the test. Every source of a `verified` entry has an `accessed` date.
 - **Coverage target:** ≥ 95 % branch coverage for `scoring/`, `claims/`, and `ingredients/` packages (enforced in CI).
 
 ### 5.11 Additive dictionary data model (D20)
@@ -469,6 +471,7 @@ type RegulatoryStatus = "permitted" | "restricted" | "under_review" | "revoked" 
 
 interface AdditiveEntry {
   id: string;                              // e.g. "e129"
+  verification: "verified" | "unverified"; // unverified = provisional, calibration-only (D29)
   eCode: string | null;                    // US-only ingredients may have none
   names: string[];                         // label names + synonyms: "Red 40", "Allura Red AC", "FD&C Red No. 40"
   riskTier: RiskTier;                      // "revoked" for BVO / Red No. 3; PHOs are "avoid" + no_longer_gras
@@ -490,7 +493,7 @@ interface AdditiveEntry {
     publisher: "FDA" | "EFSA" | "JECFA" | "WHO" | "IARC" | "CSPI" | "other";
     title: string;
     url: string;                           // a real URL, not a domain name
-    accessed: string;                      // ISO date
+    accessed?: string;                     // ISO date the author checked it; required once verified
   }[];
 }
 ```
@@ -498,7 +501,7 @@ interface AdditiveEntry {
 **Rules:**
 - **Points come only from `riskTier` + `regulatoryStatus`** (§5.5).
 - **Disagreements are preserved, not averaged.** If authorities disagree (e.g., titanium dioxide: EFSA vs FDA/JECFA), the `explanation` says so and the tier follows the documented reasoning.
-- **Entries need confirmed sources:** an entry is added only after its claims pass `docs/research/verification-checklist.md`. Every `avoid`/`revoked`/`no_longer_gras` entry needs a primary source (enforced by test, §5.10).
+- **Entries need confirmed sources:** an entry is marked `verified` only after its claims pass `docs/research/verification-checklist.md`; until then it is `unverified` and ignored by production scoring (D29). Every `avoid`/`revoked`/`no_longer_gras` entry needs a primary source (enforced by test, §5.10).
 - Explanations may be AI-drafted from cited sources but are **human-verified** (§12).
 
 ---
@@ -642,6 +645,8 @@ scripts/               # seed import, category averages, docs/SCORING.md generat
 | D25 | Rules version | Bumped **0.1.0 → 0.2.0** for D18, D19, D21–D24 (no golden fixtures exist yet, so none to update) | User |
 | D26 | `C-BEV-SWEET` detection | The cap triggers from the nutrient value **or** from the ingredient list, so an unknown `sugarsAdded` doesn't bypass it. Clarifies the existing "beverage containing added sugars" wording; versioned as a rule change (D27). Golden fixture G18 (Silk vanilla oat milk, added sugars unknown) asserts it | User |
 | D27 | Rules version | Bumped **0.2.0 → 0.2.1** for D26; golden fixtures updated to 0.2.1 in the same commit | User |
+| D28 | Rules v0.3.0 (calibration) | Calibrated against the 20 golden fixtures (all in range): nutrient penalties × 1.5 with max −30 per rule, except beverage `N-SUGAR` (max −60); `N-TRANS` −15; fiber max +5, protein max +4, both halved for NOVA 4; NOVA 3 −15, NOVA 4 −20; new `P-REFINED-GRAIN` −8 (blends count as refined if any grain is refined); sugary-drink cap 40, new sweetener-drink cap 45; fats & nuts use the full energy penalty. The table maxima (−80/+28 in v0.2) are descriptions, not enforced limits. Author revised two fixture ranges after calibration, recorded in the fixtures: G10 Wonder 35–55 → 45–65 (label nutrients nearly match whole wheat; refined flour is the main difference) and G02 Froot Loops 5–25 → 10–30 (dyes stay caution: warnings, not points) | User |
+| D29 | Unverified (provisional) additive entries | `additives.json` entries carry `verification`. Provisional tiers for the additives in the 20 fixtures were added as `unverified` for calibration only; production scoring ignores them until verified (§5.11). Provisional avoid: BHA, caramel color, sodium nitrite (author decision, based on IARC Group 1 for processed meat). Caution: BHT, Red 40, Yellow 6, Blue 1, aspartame, sucralose, erythritol. Limit: HFCS, phosphates | User |
 
 **Rejected review suggestions** (all: *out of scope for a 1-week course project*):
 

@@ -238,3 +238,27 @@ Items marked **[author: …]** must be completed or verified by the author. Scre
 - **Rejected / changed:** **[author]**
 - **Verification:** Every label correction is from the author's check of the package label. **[author: confirm you checked labels]**
 - **Lesson:** Open, crowd-sourced data needs a human check before it becomes test truth: 4 of 20 chosen records had wrong or missing label values, and two rejected candidates had unit errors. Unknown values had to stay unknown unless the label showed otherwise.
+
+### AI-0015: 2026-12-06: Phase 1 scoring engine (test-first) and rules calibration v0.3.0
+- **Tool:** Claude Code (CLI)
+- **Model:** Claude Opus 5.5
+- **Phase / story:** Phase 1 / scoring core (SPEC §5.1–§5.11), golden fixtures (§5.10)
+- **Prompt(s):**
+  1. "Bump rulesVersion to 0.2.1 for D26 and commit. Then build the Phase 1 scoring engine in core/ from SPEC §5, test-first… Never change a fixture range or my rationale to make a test pass. If a product falls outside my range, stop and show me the breakdown…"
+  2. "My ranges stay. The rules are too lenient, so make v0.3.0 with these changes: [6 rule changes]… If some fixtures still miss, propose the smallest further tweak instead of applying it…"
+  3. "Apply A, B, C, D and the refined-grain rule (-8). Sodium nitrite moves to provisional avoid… Revise my G10 Wonder range to 45-65…"
+  4. "Apply option a… Revise my G02 Froot Loops range to 10-30… update the unit tests…, update SPEC (v0.3.0, D28, D29), add AI-0015, and commit locally without pushing."
+- **Screenshot(s):** `screenshots/AI-0015-golden-fail.png`, `screenshots/AI-0015-calibration-v030.png`, `screenshots/AI-0015-final-table.png` **[author: verify]**
+- **Output summary:**
+  - **Test-first:** Claude wrote the golden test (loads `golden-products.json`, asserts each score is in range, plus the G18 `C-BEV-SWEET` expectation) against a stub; all 20 failed (`not implemented`).
+  - **Engine** in `src/core/`: `NormalizedProduct` Zod contract, ingredient parser and term matcher, curated term lists (`src/data/ingredient-terms.json`), additive dictionary schema + matcher, versioned rules table, and the canonical pipeline (nutrients → bonuses → NOVA/refined grain/additives → caps → round → clamp) with the sum invariant. 167 tests (unit per rule, fast-check properties, golden), core branch coverage 98.1 %. Pure: no network, clock or randomness (ESLint-enforced).
+  - **Calibration round 1 (v0.2.1):** 5/20 in range; every miss was too high (by 5–42 points). Claude checked Lay's by hand against the SPEC tables to show the gap came from the draft thresholds, not from code bugs, and stopped as instructed.
+  - **Round 2 (author's v0.3.0 changes):** 11/20. Claude simulated candidate tweaks against all fixtures with a throwaway script (rules injected, engine unchanged) and proposed only tweaks that fixed one fixture without breaking others (A–D), explained why the remaining misses needed a new rule or tier decisions, and flagged two ranges as possibly unreasonable (G10 Wonder vs G09 whole wheat labels almost identical; G13 Diet Coke range below the author's own sweetener cap).
+  - **Round 3:** 19/20 (Froot Loops: blend judged whole-grain, dyes at caution). Options a–d proposed, none applied.
+  - **Final:** 20/20 after option a and the author's G02 revision.
+  - Provisional additive tiers for the fixtures' additives were added to `additives.json` as `verification: "unverified"`; production scoring ignores them (D29). SPEC updated (v0.3.0, D28, D29), verification checklist extended.
+- **Decisions (author):** v0.3.0 rule changes; tweaks A–D; refined-grain rule −8 (blends refined if any grain is refined); sodium nitrite provisional avoid (IARC Group 1 for processed meat); BHT and dyes stay caution, consistent with the research; ranges revised after calibration: **G10 Wonder 35–55 → 45–65** and **G02 Froot Loops 5–25 → 10–30**, both recorded in the fixture file (`rangeRevisions`) with old values, date and reason. All other ranges unchanged.
+- **Accepted:** **[author]**
+- **Rejected / changed:** BHT → avoid and dyes → avoid were proposed as options and rejected (inconsistent with the research). **[author]**
+- **Verification:** Golden table re-run after each round; Lay's checked by hand; full suite, lint and typecheck green before commit. Additive tiers remain unverified. **[author]**
+- **Lesson:** The draft thresholds from the spec were far too lenient for the author's expectations, and the fixtures exposed it immediately. Two ranges were revised, but only after the breakdown showed why: the labels could not support them (G10), or they assumed points the author chose not to give (G02). Keeping range changes explicit and recorded keeps the fixtures from silently bending to the code.
