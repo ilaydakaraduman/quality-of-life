@@ -1,5 +1,5 @@
 /**
- * Unit tests per rule, from SPEC §5.1–§5.9 (numbers taken from the spec tables, v0.3.2).
+ * Unit tests per rule, from SPEC §5.1–§5.9 (numbers taken from the spec tables, v0.3.3).
  */
 import { describe, expect, it } from "vitest";
 import { entry } from "./__fixtures__/additive";
@@ -24,7 +24,7 @@ describe("baseline", () => {
   it("a neutral product scores 100 with a line per rule", () => {
     const r = general({});
     expect(r.general!.score).toBe(100);
-    expect(r.rulesVersion).toBe("0.3.2");
+    expect(r.rulesVersion).toBe("0.3.3");
     expect(lines(r).map((l) => l.ruleId)).toEqual([
       "N-SUGAR", "N-SATFAT", "N-SODIUM", "N-ENERGY", "N-TRANS", "B-FIBER", "B-PROTEIN", "B-FVL", "P-NOVA",
     ]);
@@ -442,6 +442,19 @@ describe("step 3: P-ADDITIVE-UNREVIEWED (§5.1 principle, D33)", () => {
     const r = score(makeProduct({ sodium: null }, { ingredients: "oats, xanthan gum" }));
     expect(r.general).toBeNull();
     expect(r.unreviewedAdditives).toEqual(["xanthan gum"]);
+  });
+});
+
+describe("allergens in the result (§5.9, C3)", () => {
+  it("lists all nine allergens, even when there is no Health Score", () => {
+    const r = score(makeProduct({ sodium: null }, { ingredients: "wheat flour, sesame seeds" }));
+    expect(r.general).toBeNull();
+    expect(r.allergens.filter((a) => a.state === "detected").map((a) => a.allergen)).toEqual(["wheat", "sesame"]);
+    expect(r.allergens).toHaveLength(9);
+  });
+
+  it("allergens never change the general score", () => {
+    expect(general({}, { ingredients: "oats, milk" }).general!.score).toBe(general({}, { ingredients: "oats" }).general!.score);
   });
 });
 

@@ -6,6 +6,7 @@
 import { additiveDictionarySchema, type AdditiveDictionary } from "@/core/ingredients/additives";
 import { LEXICON, type Lexicon } from "@/core/ingredients/lexicon";
 import { findUnreviewedAdditives } from "@/core/ingredients/unreviewed";
+import { detectAllergens } from "@/core/ingredients/allergens";
 import { per100 } from "@/core/normalize/per100";
 import { normalizedProductSchema, type NormalizedProduct } from "@/core/types";
 import additivesData from "@/data/additives.json";
@@ -105,6 +106,7 @@ export function score(input: NormalizedProduct, options: ScoreOptions = {}): Sco
     productType: type,
     nova,
     additives,
+    allergens: detectAllergens(product),
     banners,
     unreviewedAdditives,
     confidence,

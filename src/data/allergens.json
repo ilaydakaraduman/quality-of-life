@@ -1,0 +1,46 @@
+{
+  "$comment": "Big 9 US major food allergens (FALCPA + FASTER Act). Curated synonyms for deterministic lookup (SPEC C3, §5.6). 'exclude' phrases are removed from an ingredient name before matching (e.g. 'peanut butter' is not milk). 'refinedOilBases' = names whose highly refined oil is exempt from FDA allergen labeling: shown as an amber 'may contain' warning, not detected (D34). 'coconut' = amber note for tree-nut allergies only (D34).",
+  "allergens": {
+    "milk": {
+      "terms": ["milk", "whole milk", "skim milk", "skimmed milk", "nonfat milk", "nonfat dry milk", "dry milk", "milk powder", "milk solids", "milkfat", "milk fat", "milk protein", "milk protein concentrate", "milk protein isolate", "condensed milk", "evaporated milk", "ultrafiltered milk", "cream", "sour cream", "half and half", "butter", "buttermilk", "butterfat", "butter oil", "ghee", "cheese", "cream cheese", "cottage cheese", "cheddar", "parmesan", "mozzarella", "ricotta", "paneer", "yogurt", "yoghurt", "kefir", "curds", "custard", "whey", "whey protein", "whey protein concentrate", "whey protein isolate", "casein", "caseinate", "sodium caseinate", "calcium caseinate", "lactose", "lactalbumin", "lactoglobulin", "dairy"],
+      "exclude": ["peanut butter", "almond butter", "cashew butter", "nut butter", "seed butter", "sunflower butter", "sunflower seed butter", "soy butter", "cocoa butter", "shea butter", "apple butter", "almond milk", "almondmilk", "oat milk", "oatmilk", "soy milk", "soymilk", "rice milk", "coconut milk", "coconutmilk", "cashew milk", "cashewmilk", "hemp milk", "pea milk", "coconut cream", "cream of coconut", "cream of tartar", "non-dairy", "nondairy", "dairy-free", "dairy free"]
+    },
+    "eggs": {
+      "terms": ["egg", "egg white", "egg yolk", "whole egg", "dried egg", "egg powder", "albumin", "albumen", "ovalbumin", "ovomucoid", "lysozyme", "mayonnaise", "meringue"],
+      "exclude": []
+    },
+    "fish": {
+      "terms": ["fish", "fish sauce", "fish oil", "fish gelatin", "anchovy", "anchovies", "bonito", "catfish", "cod", "flounder", "haddock", "hake", "halibut", "herring", "mackerel", "mahi mahi", "pollock", "salmon", "sardine", "sea bass", "snapper", "swordfish", "tilapia", "trout", "tuna", "surimi", "roe", "caviar"],
+      "exclude": []
+    },
+    "crustacean_shellfish": {
+      "terms": ["shrimp", "prawn", "crab", "lobster", "crayfish", "crawfish", "langoustine", "krill", "scampi", "shellfish"],
+      "exclude": []
+    },
+    "tree_nuts": {
+      "terms": ["tree nut", "nut", "almond", "almondmilk", "brazil nut", "cashew", "cashewmilk", "chestnut", "hazelnut", "filbert", "macadamia", "pecan", "pine nut", "pignoli", "pistachio", "walnut", "praline", "marzipan"],
+      "exclude": []
+    },
+    "peanuts": {
+      "terms": ["peanut", "peanut butter", "peanut flour", "groundnut", "arachis"],
+      "exclude": []
+    },
+    "wheat": {
+      "terms": ["wheat", "wheat flour", "whole wheat", "wheat gluten", "vital wheat gluten", "wheat starch", "wheat germ", "wheat bran", "enriched flour", "bleached flour", "unbleached flour", "all purpose flour", "all-purpose flour", "bread flour", "cake flour", "pastry flour", "self-rising flour", "graham flour", "semolina", "durum", "spelt", "kamut", "khorasan", "einkorn", "emmer", "farro", "farina", "bulgur", "couscous", "freekeh", "seitan", "triticale"],
+      "exclude": ["buckwheat"]
+    },
+    "soy": {
+      "terms": ["soy", "soya", "soybean", "soy lecithin", "soy protein", "soy protein isolate", "soy flour", "soy sauce", "soymilk", "edamame", "tofu", "tempeh", "miso", "natto", "tamari", "shoyu", "textured vegetable protein"],
+      "exclude": []
+    },
+    "sesame": {
+      "terms": ["sesame", "sesame seed", "sesame oil", "sesame flour", "tahini", "tahina", "halvah", "halva", "benne", "gomasio"],
+      "exclude": []
+    }
+  },
+  "refinedOilBases": {
+    "soy": ["soybean", "soya", "soy"],
+    "peanuts": ["peanut", "groundnut", "arachis"]
+  },
+  "coconut": ["coconut"]
+}

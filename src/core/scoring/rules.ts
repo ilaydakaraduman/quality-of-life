@@ -38,6 +38,7 @@ export type Band = "Excellent" | "Good" | "Fair" | "Poor" | "Very Poor";
  * sweetener-drink cap 45, full energy penalty for fats & nuts, drink sugar up to −60.
  * v0.3.1 (D30): N-SWEETENER −15, sweetener-drink cap 35, refined grain −12.
  * v0.3.2 (D33): adds the 0-point P-ADDITIVE-UNREVIEWED note; no point values changed.
+ * v0.3.3 (D34): the ingredient parser stops at cross-contact statements ("May contain …"); no point values changed.
  */
 export const RULES_V0_3_1: Rules = {
   version: RULES_VERSION,

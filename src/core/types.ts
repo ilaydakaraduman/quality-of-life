@@ -33,6 +33,21 @@ export type ProductType = z.infer<typeof productTypeSchema>;
 export const novaGroupSchema = z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]);
 export type NovaGroup = z.infer<typeof novaGroupSchema>;
 
+/** The 9 major US food allergens (FALCPA + FASTER Act), SPEC C1. */
+export const allergenSchema = z.enum([
+  "milk",
+  "eggs",
+  "fish",
+  "crustacean_shellfish",
+  "tree_nuts",
+  "peanuts",
+  "wheat",
+  "soy",
+  "sesame",
+]);
+export type Allergen = z.infer<typeof allergenSchema>;
+export const ALLERGENS: readonly Allergen[] = allergenSchema.options;
+
 export const normalizedProductSchema = z.object({
   productId: z.string().min(1),
   gtin: z.string().nullable(),
@@ -59,7 +74,7 @@ export const normalizedProductSchema = z.object({
     .object({ text: z.string(), parsed: z.array(parsedIngredientSchema), source: fieldSourceSchema })
     .nullable(),
   allergenStatement: z
-    .object({ contains: z.array(z.string()), mayContain: z.array(z.string()), source: fieldSourceSchema })
+    .object({ contains: z.array(allergenSchema), mayContain: z.array(allergenSchema), source: fieldSourceSchema })
     .nullable(),
   nova: z.discriminatedUnion("status", [
     z.object({ status: z.literal("official"), group: novaGroupSchema, source: z.literal("off") }),

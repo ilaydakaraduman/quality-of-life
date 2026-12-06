@@ -116,7 +116,7 @@ Format: _As a [persona], I want [goal] so that [benefit]._ Acceptance criteria a
 - If total sugars were used instead of added sugars, the sugar line says so.
 - Bonuses and penalties are visually distinct and sorted by absolute impact.
 - Each rule links to a short plain-language rationale.
-- The rules version (e.g., `scoring v0.3.2`) is displayed and stored with history entries.
+- The rules version (e.g., `scoring v0.3.3`) is displayed and stored with history entries.
 
 **B3. Insufficient data.** _As any user, I want to be told when a score can't be computed reliably._
 - Given any required nutrient (energy, sugars, saturated fat, sodium) is missing, then no Health Score is shown. Instead the app shows "Not enough data" plus whatever partial checks are possible, and offers photo/manual entry.
@@ -138,6 +138,8 @@ Format: _As a [persona], I want [goal] so that [benefit]._ Acceptance criteria a
 - Given an ingredient is ambiguous for vegans (e.g., "natural flavors", "mono- and diglycerides", "sugar"), then the app shows "Possibly not vegan" with the specific ingredients listed. Definite animal ingredients (e.g., gelatin, carmine/E120, whey) trigger "Not vegan".
 - Each allergen has one of three states: **detected**, **not detected**, or **unknown**. "Not detected" requires a full ingredient list and shows "No sesame ingredients found; always check the label". **Unknown** (no ingredient list, or unreadable) is never treated as safe: it shows an amber "Can't confirm: check the label" warning for every selected allergen.
 - Allergen and vegan detection is a deterministic lookup against a curated synonym list (e.g., "casein" → milk, "tahini" → sesame), with ≥1 unit test per synonym.
+- "Contains:" and "may contain" statements count whether they come from the structured allergen statement or from the ingredient text ("May contain peanuts", "processed in a facility with…", "made on shared equipment with…"). "May contain one or more of the following" lists ingredients, not cross-contact (D34).
+- Highly refined soybean and peanut oil (exempt from FDA allergen labeling) give **not detected + may contain** with an amber note, not "detected". Coconut is not a tree nut (FDA 2025 guidance) but gives an amber note for tree-nut allergies (D34).
 
 ### Epic D: Claim Checker
 
@@ -229,7 +231,7 @@ Format: _As a [persona], I want [goal] so that [benefit]._ Acceptance criteria a
 
 ---
 
-## 5. Scoring Rules: v0.3.2 (calibrated, D28, D30, D33)
+## 5. Scoring Rules: v0.3.3 (calibrated, D28, D30, D33, D34)
 
 > **Hard rule:** The score is computed by a pure, deterministic TypeScript function with no network, LLM, randomness, or clock access:
 > `score(product: NormalizedProduct, profile?: Profile, rules = RULES_V0_3_1) → ScoreResult`
@@ -399,7 +401,7 @@ The sum of the bonus maxima (+19) describes the table; it is **not an enforced l
 | **Low-sodium** | `PR-SODIUM` = 0.5 × original `N-SODIUM` points |
 | **Vegan / Vegetarian** | No numeric change. Definite violation → **Avoid** banner; ambiguous → "Possibly not vegan" warning |
 | **Gluten-free** | Wheat/barley/rye/malt/triticale, or oats not labeled gluten-free → **Avoid** |
-| **Allergens (Big 9)** | Detected → **Avoid**; "may contain" → amber warning; **unknown** → amber "Can't confirm" warning; not detected → no warning (with "check the label" note) |
+| **Allergens (Big 9)** | Detected → **Avoid**; "may contain" (incl. highly refined soybean/peanut oil, D34) → amber warning; caution note (coconut for tree nuts, D34) → amber warning; **unknown** → amber "Can't confirm" warning; not detected → no warning (with "check the label" note) |
 
 When profiles combine, multipliers use the **max** per nutrient, never the product, and are always applied to the original general line (diabetic + low-sodium doesn't compound). "Avoid" overrides the personal number but the general score stays visible.
 
@@ -435,7 +437,7 @@ Thresholds are per **serving / RACC**, as FDA defines them. Three verdicts only:
 ### 5.9 Output contract
 ```ts
 ScoreResult {
-  rulesVersion: "0.3.2";
+  rulesVersion: "0.3.3";
   productType: "general" | "beverage" | "fats_nuts";
   general: { score: number /*1..100*/; band: Band; lines: BreakdownLine[] };   // incl. CAP-* and CLAMP lines
   personal?: {
@@ -445,7 +447,7 @@ ScoreResult {
     lines: BreakdownLine[];              // general lines + profile lines
     warnings: Warning[];
   };
-  allergens: { allergen: Allergen; state: "detected" | "not_detected" | "unknown"; mayContain: boolean }[];
+  allergens: { allergen: Allergen; state: "detected" | "not_detected" | "unknown"; mayContain: boolean; matches: string[]; cautions: string[] }[];  // all 9, even without a Health Score (D34)
   nova: { status: "official" | "estimated" | "unknown"; group?: 1 | 2 | 3 | 4 };
   claims: { claimId: string; verdict: "consistent" | "inconsistent" | "cant_verify"; reason: string; ruleSource: string; note?: string }[];
   additives: { additiveId: string; riskTier: RiskTier; regulatoryStatus: RegulatoryStatus; evidenceLevel: EvidenceLevel; warning?: string }[];
@@ -468,7 +470,7 @@ BreakdownLine {
 ```
 
 ### 5.10 Testing & calibration of the engine
-- **Golden fixtures:** 20 real reference products (D13) (water, plain oats, Greek yogurt, cola, diet cola, potato chips, granola bar, protein bar, olive oil, almonds, white bread, breakfast cereal, frozen pizza, …), each with an **expected score range** agreed _before_ tuning. Rules are tuned until all fixtures pass, then frozen (current version: v0.3.2, D33). Calibration scores the fixtures with the full dictionary, including `unverified` entries (D29). A fixture range may be revised only by the author, with the old range, date, rules version and reason recorded in the fixture (`rangeRevisions`). Any later rule change bumps the version and updates fixtures in the same PR.
+- **Golden fixtures:** 20 real reference products (D13) (water, plain oats, Greek yogurt, cola, diet cola, potato chips, granola bar, protein bar, olive oil, almonds, white bread, breakfast cereal, frozen pizza, …), each with an **expected score range** agreed _before_ tuning. Rules are tuned until all fixtures pass, then frozen (current version: v0.3.3, D34). Calibration scores the fixtures with the full dictionary, including `unverified` entries (D29). A fixture range may be revised only by the author, with the old range, date, rules version and reason recorded in the fixture (`rangeRevisions`). Any later rule change bumps the version and updates fixtures in the same PR.
 - **Property-based tests (fast-check):** score always in 1..100; deterministic; `score = round(100 + Σ lines)` for general and personal scores, including capped, limited, and clamped cases; lower cap wins; unknown inputs never change the score versus a rule-disabled run; monotonicity (more sugar/sat fat/sodium never raises the score; more fiber never lowers it, holding the rest constant); profile score ≤ general + 5.
 - **Unit tests** per rule, per interpolation boundary, per claim rule, per allergen synonym, and for UPC normalization. Additive-specific: caution/limit tiers never change the score; avoid total never below −30; `P-REVOKED` is never capped; `N-TRANS` is skipped when the PHO `P-REVOKED` line applies.
 - **Dictionary data test:** every entry validates against the §5.11 schema, and every `avoid` or `revoked`/`no_longer_gras` entry has at least one **primary** source (FDA, EFSA, JECFA, WHO/IARC). A CSPI reference alone fails the test. Every source of a `verified` entry has an `accessed` date.
@@ -665,6 +667,7 @@ scripts/               # seed import, category averages, docs/SCORING.md generat
 | D31 | New MVP feature: Browse by category (feature 10, story E2) | Categories page listing the 12 categories (D5); per category, seed-catalog products sorted by general score (highest first), filters for minimum score and no avoid-tier additives (verified entries only, D29), and the category average (same rule as E1). Demo-ready scope; scheduled in Phase 3 next to categories + alternatives because it reuses the same category data and averages. The Phase 2 seed import stores each product's general score, rules version, and avoid-additive flag (schema change in Phase 2). Added to the D10 cut order as item 5 (filters → plain sorted list) | User |
 | D32 | Cosmetics scoring is post-deadline | Cosmetics and personal care scoring (Open Beauty Facts) goes to backlog B7: it needs a separate rule set (INCI names, skin/inhalation exposure, FDA cosmetics rules), its own research and fixtures, and must never be mixed with food scores | User |
 | D33 | Unreviewed additives are flagged (rules v0.3.2) | Implements the §5.1 scoring principle: ingredients that look like additives, sweeteners, colors, preservatives or processing aids (curated `additiveLike` list in `ingredient-terms.json`, sweetener lists, or an E-number) but have no entry in the dictionary in use get one 0-point `P-ADDITIVE-UNREVIEWED` note line and appear in `unreviewedAdditives`, so the author can add them to the dictionary. No point values changed; all 20 golden fixture scores unchanged. Version bumped because the breakdown output changed (hard rule 3). Matching is term-based, so unusual names may still be missed | User |
+| D34 | Allergen detection rules (rules v0.3.3) | Big 9 from curated synonyms (`src/data/allergens.json`), sub-ingredients included; "Contains:" and cross-contact statements read from the structured statement **and** the ingredient text. Highly refined **soybean and peanut oil** (FDA labeling exemption) → not detected + may contain, amber note; other allergen oils (e.g. sesame oil) stay detected. **Coconut** is not a tree nut (FDA Edition 5, 2025) → amber note only. No ingredient list (or an empty one) → every allergen unknown, except allergens named in a Contains statement. The parser now stops at cross-contact statements so they aren't scored as ingredients (version bump; no fixture score changed) | User |
 
 **Rejected review suggestions** (all: *out of scope for a 1-week course project*):
 

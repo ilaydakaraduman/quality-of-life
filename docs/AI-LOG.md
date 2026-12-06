@@ -309,3 +309,17 @@ Items marked **[author: …]** must be completed or verified by the author. Scre
 - **Rejected / changed:** **[author]**
 - **Verification:** Full suite, lint and typecheck green; golden scores compared before and after; CI checked after push. **[author]**
 - **Lesson:** A principle in the spec isn't real until the engine enforces it; a 0-point note made the gap visible without changing any score.
+
+### AI-0019: 2026-12-06: Big 9 allergen detection (Phase 1, part 1 of 3)
+- **Tool:** Claude Code (CLI)
+- **Model:** Claude Opus 5.5
+- **Phase / story:** Phase 1 / C3 hard warnings, SPEC §5.6, §5.9 (D34)
+- **Prompt(s):** "Next: finish Phase 1 in core/ from SPEC §5, test-first, in three parts. Show me each part's results before starting the next: 1. Allergen detection: the 9 major US allergens from ingredients and "may contain" statements. Unknown must stay unknown, never "safe". … If a rule in the SPEC is ambiguous, ask me instead of guessing. Keep core/ pure. Add AI-LOG entries and commit each part locally; push only after I review."
+- **Screenshot(s):** `screenshots/AI-0019-allergens.png` **[author: verify]**
+- **Output summary:** Claude asked three questions the SPEC didn't settle (highly refined soybean/peanut oil, coconut, "may contain" phrases in the ingredient text) and applied the author's answers. Tests were written first from C1/C3/§5.6/§5.9 and the decisions (232 tests, including one per curated synonym and false friends such as peanut butter, cocoa butter, almondmilk, eggplant, buckwheat), shown failing against a stub, then `detectAllergens` was implemented in `core/ingredients/allergens.ts` with curated data in `src/data/allergens.json` and a statement extractor (`statements.ts`). `ScoreResult.allergens` lists all nine, also when there is no Health Score. The parser now stops at cross-contact statements, so "May contain peanuts" isn't read as an ingredient (rules v0.3.3; no golden score changed). Results on the 20 golden products agree with the Open Food Facts allergen tags for every Big 9 allergen, except soy from refined oil, which is amber by decision. 418 tests total, core branch coverage 98.5 %.
+- **Decisions (author):** refined soybean/peanut oil → not detected + may contain with an amber note; coconut → amber note only (not a tree nut); "may contain" read from both the structured statement and the ingredient text.
+- **Errors fixed:** the shell collapsed doubled backslashes in two regex lines written through a heredoc (TypeScript syntax errors), rewritten with the Edit tool; Zod 4 `z.record` with enum keys requires every key, so `refinedOilBases` uses `z.partialRecord`.
+- **Accepted:** **[author]**
+- **Rejected / changed:** **[author]**
+- **Verification:** Full suite, lint and typecheck green; golden products' allergens compared with Open Food Facts tags. **[author]**
+- **Lesson:** "Unknown is never safe" needed an explicit rule for empty or unreadable lists, and the parser had to learn where the ingredient list ends, or a "may contain" warning would have become a detected allergen.

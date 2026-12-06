@@ -67,3 +67,19 @@ describe("normalizeName", () => {
     expect(normalizeName("whey (milk)*")).toBe("whey (milk)");
   });
 });
+
+describe("cross-contact statements (D34)", () => {
+  it.each([
+    "rice, salt. May contain peanuts.",
+    "rice, salt. Made in a facility that also processes peanuts.",
+    "rice, salt, processed on shared equipment with peanuts",
+  ])("%j stops before the statement", (text) => {
+    expect(parseIngredients(text).map((i) => i.name)).toEqual(["rice", "salt"]);
+  });
+
+  it("'may contain one or more of the following' is an ingredient group, not a statement", () => {
+    expect(parseIngredients("flour, may contain one or more of the following: canola oil, soybean oil").map((i) => i.name)).toEqual([
+      "flour", "canola oil", "soybean oil",
+    ]);
+  });
+});

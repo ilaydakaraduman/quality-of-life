@@ -28,6 +28,7 @@ export function makeProduct(
     serving?: number | null;
     fvl?: number | null;
     source?: "off" | "manual";
+    allergenStatement?: NormalizedProduct["allergenStatement"];
   } = {},
 ): NormalizedProduct {
   const type = opts.type ?? "general";
@@ -65,7 +66,7 @@ export function makeProduct(
         : { value: opts.serving ?? 100, unit: type === "beverage" ? "ml" : "g", source: "off" },
     nutrients,
     ingredients: text === null ? null : { text, parsed: parseIngredients(text), source: "off" },
-    allergenStatement: null,
+    allergenStatement: opts.allergenStatement ?? null,
     nova: opts.nova ?? { status: "official", group: 1, source: "off" },
     fvlPercent: opts.fvl === undefined || opts.fvl === null ? null : { value: opts.fvl, source: "off" },
     claims: [],

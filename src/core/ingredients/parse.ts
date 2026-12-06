@@ -4,10 +4,12 @@
  * - Splits on commas/semicolons and sentence breaks (". ") at bracket depth 0.
  * - Text inside top-level brackets ( [ { becomes sub-ingredients, parsed recursively.
  * - Drops group labels ("contains 2% or less of:", "vitamins and minerals:") and
- *   stops at a trailing allergen statement ("Contains: wheat, soy.").
+ *   stops at a trailing allergen statement ("Contains: wheat, soy.") or a cross-contact
+ *   statement ("May contain peanuts.", "Made in a facility that processes milk.").
  * - Normalizes to lowercase, collapses whitespace, strips list noise ("and", "*", ".").
  */
 import type { ParsedIngredient } from "@/core/types";
+import { CONTAINS_START, CROSS_CONTACT_START } from "./statements";
 
 const OPEN = new Set(["(", "[", "{"]);
 const CLOSE = new Set([")", "]", "}"]);
@@ -56,7 +58,6 @@ function splitNameAndInner(segment: string): { name: string; inner: string[] } {
   return { name, inner };
 }
 
-const ALLERGEN_STATEMENT = /^contains\s*:/;
 const LEADING_NOISE = /^(?:ingredients\s*:\s*|and\/or\s+|and\s+|or\s+)+/;
 
 export function normalizeName(raw: string): string {
@@ -73,7 +74,8 @@ export function parseIngredients(text: string): ParsedIngredient[] {
   const result: ParsedIngredient[] = [];
   for (const segment of splitTopLevel(text)) {
     const trimmed = segment.trim().toLowerCase();
-    if (ALLERGEN_STATEMENT.test(trimmed)) break; // rest is the allergen statement, not ingredients
+    // The rest is an allergen or cross-contact statement, not ingredients.
+    if (CONTAINS_START.test(trimmed) || CROSS_CONTACT_START.test(trimmed)) break;
     const { name: rawName, inner } = splitNameAndInner(segment);
     const subIngredients = inner.flatMap((t) => parseIngredients(t));
     const name = normalizeName(rawName);

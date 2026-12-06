@@ -1,5 +1,6 @@
 /** Output contract (SPEC §5.9). Personal score, claims and allergens are added in later steps. */
 import type { EvidenceLevel, RegulatoryStatus, RiskTier } from "@/core/ingredients/additives";
+import type { AllergenResult } from "@/core/ingredients/allergens";
 import type { FieldSource, NovaGroup, ProductType } from "@/core/types";
 import type { Band } from "./rules";
 
@@ -37,6 +38,8 @@ export interface ScoreResult {
   /** null when required data is missing (SPEC §5.8, B3): no Health Score. */
   general: { score: number; band: Band; lines: BreakdownLine[] } | null;
   nova: { status: "official" | "estimated" | "unknown"; group?: NovaGroup; markers?: string[] };
+  /** Big 9, always all nine (C3, D34). Independent of the Health Score: computed even when general is null. */
+  allergens: AllergenResult[];
   additives: AdditiveResult[];
   banners: Banner[];
   /** Additive-like ingredients not covered by the dictionary in use: flagged for review, 0 points (D33). */
