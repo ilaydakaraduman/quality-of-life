@@ -135,6 +135,22 @@ Items marked **[author: …]** must be completed or verified by the author. Scre
 - **Verification:** Commands above run locally by Claude; lint rules verified with probe files (9/9 violations caught, allowed imports pass). **[author: your own review, e.g., ran `npm run dev` and opened the page]**
 - **Lesson:** Generators and CLIs now write AI-agent files (Next.js `AGENTS.md`, Prisma skills). Review what a scaffold adds before committing, since those files steer future AI sessions. Testing a lint rule with deliberately bad code caught two bugs that a passing `npm run lint` would have hidden.
 
+### AI-0009: 2026-12-06: Add .gitattributes, set remote, push, check CI
+- **Tool:** Claude Code (CLI)
+- **Model:** Claude Opus 5.5
+- **Phase / story:** Phase 0 / setup
+- **Prompt:** "Yes, add .gitattributes with "* text=auto eol=lf" and commit it. Then add the remote https://github.com/ilaydakaraduman/quality-of-life.git as origin and push main. After pushing, check the GitHub Actions CI run with gh (if gh is available) and report whether it passed. If it fails, show me the error before fixing anything."
+- **Screenshot(s):** `screenshots/AI-0009-push-and-ci.png` **[author: verify]**
+- **Output summary:**
+  - Added `.gitattributes` (`* text=auto eol=lf`) and ran `git add --renormalize .`; no other files changed (the index already stored LF). Commit `56b5167`.
+  - Added `origin` and pushed `main` (first push; `main` now tracks `origin/main`).
+  - `gh` was **not installed** (not on the Bash PATH, and no Windows install found). Since the repo is public, Claude read the CI status from the **public GitHub REST API** without authentication (`/repos/.../actions/runs` and `/runs/{id}/jobs`), using a background polling loop until the run completed.
+  - Result: CI run 47676011581 **passed**. Every step succeeded: checkout, setup-node, `npm ci` (incl. `prisma generate`), lint, typecheck, unit tests with the `core/` coverage gate.
+- **Accepted:** **[author]**
+- **Rejected / changed:** **[author]**
+- **Verification:** Job and step conclusions read from the GitHub API; run visible at https://github.com/ilaydakaraduman/quality-of-life/actions/runs/47676011581. **[author: optionally confirm in the Actions tab]**
+- **Lesson:** When the requested tool (`gh`) was missing, the AI found a fallback that worked without credentials (the public API) instead of stopping or asking for a token. The fallback only works because the repo is public; a private repo would need `gh auth login` or a token.
+
 ### AI-0010: 2026-12-06: First Prisma migration against Neon
 - **Tool:** Claude Code (CLI)
 - **Model:** Claude Opus 5.5
