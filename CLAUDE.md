@@ -77,7 +77,7 @@ CI (`.github/workflows/ci.yml`) runs install → lint → typecheck → unit tes
 - **Security** (`docs/security.md`): server-side ownership check on every user resource; review uniqueness via DB constraint; strip EXIF before upload; never log images or health-profile values; render review text as plain text.
 - Validate all external data (FDC, OFF, OCR, forms) with Zod.
 - Accounts are optional; first sign-in = **one-time migration**, de-duplicated by `productId`. No two-way sync.
-- Wording: claim verdicts say "inconsistent with FDA definition/policy", never accuse. Additive tiers carry the "heuristic, not medical risk" disclaimer.
+- Wording: claim verdicts say "inconsistent with FDA definition/policy", never accuse. Additive tiers carry the disclaimer "…not a medical risk assessment" (SPEC §5.5). Additive points depend only on `riskTier` + `regulatoryStatus` (SPEC §5.5, §5.11); CSPI ratings are shown separately and never affect points.
 - Conventional commits (`feat:`, `fix:`, `docs:`, `test:`, `chore:`). One feature branch per phase; don't push or merge without the user's go-ahead.
 
 ## Scope discipline

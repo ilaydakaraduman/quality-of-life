@@ -115,7 +115,7 @@ Format: _As a [persona], I want [goal] so that [benefit]._ Acceptance criteria a
 - If total sugars were used instead of added sugars, the sugar line says so.
 - Bonuses and penalties are visually distinct and sorted by absolute impact.
 - Each rule links to a short plain-language rationale.
-- The rules version (e.g., `scoring v0.1.0`) is displayed and stored with history entries.
+- The rules version (e.g., `scoring v0.2.0`) is displayed and stored with history entries.
 
 **B3. Insufficient data.** _As any user, I want to be told when a score can't be computed reliably._
 - Given any required nutrient (energy, sugars, saturated fat, sodium) is missing, then no Health Score is shown. Instead the app shows "Not enough data" plus whatever partial checks are possible, and offers photo/manual entry.
@@ -203,8 +203,10 @@ Format: _As a [persona], I want [goal] so that [benefit]._ Acceptance criteria a
 
 **J1. Look up additive.** _As Priya, I want to know what "E471" or "Red 40" means._
 - Searchable by E-code, US name, or synonym (e.g., "Red 40", "Allura Red AC", "E129", "FD&C Red No. 40").
-- Each entry shows: plain-language explanation (≤80 words), function (e.g., emulsifier), risk tier with a short justification, vegan status, and source links (FDA, EFSA, etc.).
-- Every tier is shown with the disclaimer "heuristic based on regulatory status, not a medical risk assessment" (§5.5).
+- Each entry shows the fields of §5.11: risk tier, evidence level, US regulatory status (with dates where relevant), affected population, health concern, plain-language explanation (≤ 80 words), and source links. It also shows function (e.g., emulsifier) and vegan status.
+- The CSPI rating, if present, is shown in a separate, clearly labeled "CSPI (consumer advocacy group) rating" row, never merged with FDA/EFSA status.
+- Revoked / no-longer-GRAS entries show the strong banner text (§5.5).
+- Every tier is shown with the disclaimer "Additive tiers summarize public regulatory and scientific assessments; they are not a medical risk assessment." (§5.5).
 - Additives on a product's score page link to their dictionary entry.
 
 ### Epic K: Accounts
@@ -217,10 +219,10 @@ Format: _As a [persona], I want [goal] so that [benefit]._ Acceptance criteria a
 
 ---
 
-## 5. Scoring Rules: v0.1.0 (pre-calibration)
+## 5. Scoring Rules: v0.2.0 (pre-calibration)
 
 > **Hard rule:** The score is computed by a pure, deterministic TypeScript function with no network, LLM, randomness, or clock access:
-> `score(product: NormalizedProduct, profile?: Profile, rules = RULES_V0_1_0) → ScoreResult`
+> `score(product: NormalizedProduct, profile?: Profile, rules = RULES_V0_2_0) → ScoreResult`
 > All thresholds below live in a versioned rules table in code. `docs/SCORING.md` is generated from that table so docs and code cannot drift apart.
 >
 > All numbers here are **v0 drafts** to be calibrated against the reference fixture set (§5.10).
@@ -240,7 +242,7 @@ There is exactly **one** pipeline. Every step that changes the score emits its o
 | 0. Base | Start at 100 | — |
 | 1. Nutrient penalties | `N-*` rules (§5.4.1, §5.4.3) | One line per rule |
 | 2. Bonuses | `B-*` rules (§5.4.2), including protein gating based on step 1 | One line per rule |
-| 3. Processing & additives | `P-NOVA`, `P-ADDITIVE` (§5.5) | One line per rule |
+| 3. Processing & additives | `P-NOVA` (product-level), then additives by tier (§5.5): `P-ADDITIVE` per avoid-tier additive, `P-ADDITIVE-CAP` if their total exceeds −30, `P-REVOKED` per revoked / no-longer-GRAS ingredient (never capped). Caution and limit tiers add 0-point warning/note lines | One line per rule / additive |
 | 4. Caps | Collect every applicable cap; the **lowest cap wins**. If the running total exceeds it, emit `CAP-<id>` with `points = cap − running total` (negative). Other applicable caps appear as 0-point notes | `CAP-*` line (+ notes) |
 | — | **General score:** go to step 6 with the step-4 total | |
 | 5. Profile adjustments _(personal score only)_ | Start from the **unrounded step-4 total**. Each adjustment is computed from the **original general penalty/bonus lines** of steps 1–2 (e.g., diabetic sugar × 1.5 adds `0.5 × N-SUGAR`), never from capped or already-adjusted values. Then the **+5 limit**: if the total exceeds general step-4 total + 5, emit `PR-LIMIT` bringing it down to exactly +5 | `PR-*` lines, `PR-LIMIT` |
@@ -334,7 +336,7 @@ Determined from the mapped category:
 | `N-SATFAT` | Saturated fat | 1.5 g | 5 g → −12 | 10 g | −20 | |
 | `N-SODIUM` | Sodium | 120 mg | 600 mg → −12 | 1,200 mg | −20 | |
 | `N-ENERGY` | Energy | 100 kcal | 300 kcal → −5 | 550 kcal | −10 | |
-| `N-TRANS` | Trans fat | — | — | ≥ 0.2 g | −10 flat | |
+| `N-TRANS` | Trans fat | — | — | ≥ 0.2 g | −10 flat | **Skipped** (0-point note line) when a `P-REVOKED` line for partially hydrogenated oils applies, so the same harm isn't counted twice (D19) |
 
 Maximum nutrient penalty: −80.
 
@@ -349,23 +351,30 @@ Maximum nutrient penalty: −80.
 Maximum bonus: +28.
 
 #### 5.4.3 Type-specific overrides
-- **Beverages (per 100 mL):** `N-SUGAR` 0 at ≤ 1 g, −20 at 5 g, max −40 at ≥ 10 g. `N-ENERGY` 0 at ≤ 5 kcal, max −15 at ≥ 45 kcal. **`N-SWEETENER`:** −10 if any non-nutritive sweetener is present (aspartame, sucralose, acesulfame-K, stevia glycosides, etc.). `B-PROTEIN` is disabled for beverages, except dairy/soy milk.
+- **Beverages (per 100 mL):** `N-SUGAR` 0 at ≤ 1 g, −20 at 5 g, max −40 at ≥ 10 g. `N-ENERGY` 0 at ≤ 5 kcal, max −15 at ≥ 45 kcal. **`N-SWEETENER`:** −10 if any non-nutritive sweetener is present (aspartame, sucralose, acesulfame-K, stevia glycosides, etc.). **Beverages only**; sugar alcohols (sorbitol, maltitol, erythritol, xylitol) do not trigger it (D24). `B-PROTEIN` is disabled for beverages, except **dairy milk and soy milk only**; other plant milks (oat, almond, rice, etc.) get no protein bonus (D23).
 - **Fats, oils, nuts & seeds:** `N-SATFAT` uses the ratio sat fat / total fat: 0 at ≤ 10 %, −12 at 30 %, max −20 at ≥ 64 %. `N-ENERGY` max is halved (−5).
 
 ### 5.5 Processing, additives, caps
 
 | Rule ID | Rule | Points |
 |---|---|---|
-| `P-NOVA` | NOVA group 1 / 2 / 3 / 4 | 0 / 0 / −5 / −12 |
-| `P-ADDITIVE` | Per additive by risk tier: none / low / moderate / high | 0 / 0 / −3 / −8; total capped at **−20** |
-| `C-BEV-SWEET` | Beverage containing any sugar or sweetener | Score **capped at 60** |
+| `P-NOVA` | NOVA group 1 / 2 / 3 / 4 (product-level processing; separate from additive tiers) | 0 / 0 / −5 / −12 |
+| _(safe tier)_ | Additive with no significant identified concern | 0, no line |
+| _(caution tier)_ | Additive with unresolved, mixed, or population-specific concerns (incl. **sugar alcohols**, D24) | **0 points** + warning line naming the affected population (e.g., "Sulfites: may trigger asthma symptoms in sensitive people") |
+| _(limit tier)_ | Ingredient harmful mainly in excess (added sugars, salt, phosphates) | **0 additive points**: already handled through nutrient amounts (`N-SUGAR`, `N-SODIUM`). Shown as a 0-point note |
+| `P-ADDITIVE` | Per **avoid**-tier additive | **−8** each + warning showing the evidence level |
+| `P-ADDITIVE-CAP` | Avoid-tier total exceeds **−30** | Line bringing the avoid total back to −30 |
+| `P-REVOKED` | Ingredient **revoked by FDA** (`regulatoryStatus: "revoked"`, e.g., BVO, Red No. 3) **or no longer GRAS** (`"no_longer_gras"`, e.g., partially hydrogenated oils) | **−25** each, **outside the −30 cap** (always applied in full) + strong red banner |
+| `C-BEV-SWEET` | Beverage containing added sugars, **sugars from fruit juice** (100 % juice, juice concentrate; WHO counts these as free sugars, D22), or any sweetener. Lactose in plain dairy milk does not count | Score **capped at 60** |
 | `C-BEV-OTHER` | Any beverage that is not plain water / unsweetened tea / black coffee / plain milk | Capped at 85 |
-| _(water)_ | Plain water (no additives) | No special rule: it has no penalties and is exempt from beverage caps, so it scores 100 through the normal pipeline |
+| _(water)_ | Plain water, **still or carbonated** (unflavored, no additives; incl. sparkling water / seltzer, D21) | No special rule: it has no penalties and is exempt from beverage caps, so it scores 100 through the normal pipeline |
 
 - **Caps are applied at pipeline step 4** (§5.1). When several apply (e.g., `C-BEV-SWEET` 60 and `C-BEV-OTHER` 85), **the lower cap wins**.
 - **NOVA status:** `official` = Open Food Facts `nova_group`; `estimated` = our deterministic classifier; `unknown` = no ingredient list (then no Health Score is computed anyway). The breakdown always shows the status. The classifier: NOVA 4 if any "ultra-processing marker" from a curated list is in the ingredients (e.g., high-fructose corn syrup, hydrolyzed protein, maltodextrin, modified starch, flavor enhancers, emulsifiers, artificial colors/sweeteners). NOVA 3 if it contains added sugar/salt/oil plus ≥ 2 ingredients. Otherwise NOVA 1. The breakdown shows which source and which markers were used.
-- **Additive risk tiers** are assigned per additive in the dictionary data, with a written justification and source. Default criteria: **high**: IARC Group 2B or higher, an EFSA opinion with exposure concern, or restricted/banned in the EU (e.g., titanium dioxide E171, potassium bromate). **Moderate**: EFSA overexposure risk for some groups, or an ongoing safety review. **Low/none**: everything else. Tier assignments are human-reviewed (§12).
-- **Disclaimer (shown in the dictionary, on every additive line in the breakdown, and in `docs/SCORING.md`):** "Additive tiers are a simple heuristic based on public regulatory status, not a medical or toxicological risk assessment." (Detailed toxicology rationale was rejected as out of scope, R3.)
+- **Additive tiers** come from the additive dictionary (§5.11). **Points depend only on `riskTier` and `regulatoryStatus`**; `evidenceLevel` and `cspiRating` are displayed but never change points. Evidence basis: `docs/research/additives-evidence.md`, but only for claims confirmed against primary sources (see `docs/research/verification-checklist.md`).
+- **Revoked vs no longer GRAS:** both trigger `P-REVOKED`. The banner wording differs: "No longer authorized by FDA for use in food" (revoked) vs "FDA determined this is no longer generally recognized as safe" (no longer GRAS). PHOs have `riskTier: "avoid"` and `regulatoryStatus: "no_longer_gras"`; they score through `P-REVOKED` (not `P-ADDITIVE`), and `N-TRANS` is skipped (D19).
+- **Ingredient Score (§5.8)** uses the same additive points.
+- **Disclaimer (shown in the dictionary, on every additive line in the breakdown, and in `docs/SCORING.md`):** "Additive tiers summarize public regulatory and scientific assessments; they are not a medical risk assessment." (Detailed toxicology rationale was rejected as out of scope, R3.)
 
 ### 5.6 Profile adjustments (pipeline step 5; each a separate `PR-*` line)
 
@@ -411,7 +420,7 @@ Thresholds are per **serving / RACC**, as FDA defines them. Three verdicts only:
 ### 5.9 Output contract
 ```ts
 ScoreResult {
-  rulesVersion: "0.1.0";
+  rulesVersion: "0.2.0";
   productType: "general" | "beverage" | "fats_nuts";
   general: { score: number /*1..100*/; band: Band; lines: BreakdownLine[] };   // incl. CAP-* and CLAMP lines
   personal?: {
@@ -424,12 +433,14 @@ ScoreResult {
   allergens: { allergen: Allergen; state: "detected" | "not_detected" | "unknown"; mayContain: boolean }[];
   nova: { status: "official" | "estimated" | "unknown"; group?: 1 | 2 | 3 | 4 };
   claims: { claimId: string; verdict: "consistent" | "inconsistent" | "cant_verify"; reason: string; ruleSource: string; note?: string }[];
+  additives: { additiveId: string; riskTier: RiskTier; regulatoryStatus: RegulatoryStatus; evidenceLevel: EvidenceLevel; warning?: string }[];
+  banners: { kind: "revoked" | "no_longer_gras"; additiveId: string; message: string }[];
   confidence: { level: "high" | "medium" | "low"; reasons: string[] };
   origin: "database" | "user_provided";
   missing: string[];
 }
 BreakdownLine {
-  ruleId: string;                        // N-*, B-*, P-*, CAP-*, PR-*, PR-LIMIT, CLAMP
+  ruleId: string;                        // N-*, B-*, P-NOVA, P-ADDITIVE, P-ADDITIVE-CAP, P-REVOKED, CAP-*, PR-*, PR-LIMIT, CLAMP
   label: string;
   step: 1 | 2 | 3 | 4 | 5 | 7;           // pipeline step (§5.1)
   status: "applied" | "unknown" | "disabled" | "note";
@@ -441,10 +452,54 @@ BreakdownLine {
 ```
 
 ### 5.10 Testing & calibration of the engine
-- **Golden fixtures:** 20 real reference products (D13) (water, plain oats, Greek yogurt, cola, diet cola, potato chips, granola bar, protein bar, olive oil, almonds, white bread, breakfast cereal, frozen pizza, …), each with an **expected score range** agreed _before_ tuning. Rules are tuned until all fixtures pass, then frozen as v0.1.0. Any later rule change bumps the version and updates fixtures in the same PR.
+- **Golden fixtures:** 20 real reference products (D13) (water, plain oats, Greek yogurt, cola, diet cola, potato chips, granola bar, protein bar, olive oil, almonds, white bread, breakfast cereal, frozen pizza, …), each with an **expected score range** agreed _before_ tuning. Rules are tuned until all fixtures pass, then frozen (current version: v0.2.0, D25). Any later rule change bumps the version and updates fixtures in the same PR.
 - **Property-based tests (fast-check):** score always in 1..100; deterministic; `score = round(100 + Σ lines)` for general and personal scores, including capped, limited, and clamped cases; lower cap wins; unknown inputs never change the score versus a rule-disabled run; monotonicity (more sugar/sat fat/sodium never raises the score; more fiber never lowers it, holding the rest constant); profile score ≤ general + 5.
-- **Unit tests** per rule, per interpolation boundary, per claim rule, per allergen synonym, and for UPC normalization.
+- **Unit tests** per rule, per interpolation boundary, per claim rule, per allergen synonym, and for UPC normalization. Additive-specific: caution/limit tiers never change the score; avoid total never below −30; `P-REVOKED` is never capped; `N-TRANS` is skipped when the PHO `P-REVOKED` line applies.
+- **Dictionary data test:** every entry validates against the §5.11 schema, and every `avoid` or `revoked`/`no_longer_gras` entry has at least one **primary** source (FDA, EFSA, JECFA, WHO/IARC). A CSPI reference alone fails the test.
 - **Coverage target:** ≥ 95 % branch coverage for `scoring/`, `claims/`, and `ingredients/` packages (enforced in CI).
+
+### 5.11 Additive dictionary data model (D20)
+
+One record per additive in `src/data/additives.json`, validated with Zod. Used both for scoring (§5.5) and for the dictionary pages (J1).
+
+```ts
+type RiskTier = "safe" | "caution" | "limit" | "avoid" | "revoked";
+type EvidenceLevel = "strong" | "moderate" | "limited" | "uncertain";
+type RegulatoryStatus = "permitted" | "restricted" | "under_review" | "revoked" | "no_longer_gras";
+
+interface AdditiveEntry {
+  id: string;                              // e.g. "e129"
+  eCode: string | null;                    // US-only ingredients may have none
+  names: string[];                         // label names + synonyms: "Red 40", "Allura Red AC", "FD&C Red No. 40"
+  riskTier: RiskTier;                      // "revoked" for BVO / Red No. 3; PHOs are "avoid" + no_longer_gras
+  evidenceLevel: EvidenceLevel;
+  regulatoryStatus: {
+    us: RegulatoryStatus;
+    usEffectiveDate?: string;              // ISO date, from the FDA primary source
+    usComplianceDate?: string;             // e.g. Red No. 3 food deadline
+    eu?: "authorized" | "restricted" | "not_authorized";
+  };
+  cspiRating?: "safe" | "cut_back" | "caution" | "certain_people_should_avoid" | "avoid";
+                                           // consumer-group rating, shown separately and labeled as CSPI's;
+                                           // never presented as an FDA/EFSA finding; never affects points
+  affectedPopulation: ("general" | "sensitive_individuals" | "specific_groups")[];
+  affectedGroups?: string[];               // e.g. ["people with asthma"], ["people with PKU"]
+  healthConcern: ("cardiovascular" | "cancer" | "digestive" | "allergic" | "other")[];
+  explanation: string;                     // plain language, ≤ 80 words; preserves disagreements between authorities
+  sourceReferences: {
+    publisher: "FDA" | "EFSA" | "JECFA" | "WHO" | "IARC" | "CSPI" | "other";
+    title: string;
+    url: string;                           // a real URL, not a domain name
+    accessed: string;                      // ISO date
+  }[];
+}
+```
+
+**Rules:**
+- **Points come only from `riskTier` + `regulatoryStatus`** (§5.5).
+- **Disagreements are preserved, not averaged.** If authorities disagree (e.g., titanium dioxide: EFSA vs FDA/JECFA), the `explanation` says so and the tier follows the documented reasoning.
+- **Entries need confirmed sources:** an entry is added only after its claims pass `docs/research/verification-checklist.md`. Every `avoid`/`revoked`/`no_longer_gras` entry needs a primary source (enforced by test, §5.10).
+- Explanations may be AI-drafted from cited sources but are **human-verified** (§12).
 
 ---
 
@@ -543,7 +598,7 @@ scripts/               # seed import, category averages, docs/SCORING.md generat
 
 | Risk | Impact | Mitigation |
 |---|---|---|
-| Scoring weights feel "wrong" on real products | Credibility | Golden-fixture calibration before freezing v0.1.0; document rationale |
+| Scoring weights feel "wrong" on real products | Credibility | Golden-fixture calibration before freezing the rules version; document rationale |
 | Incomplete/incorrect source data | Wrong scores | Required-field checks, confidence label, source shown, user can correct via photo/manual |
 | OCR misreads (e.g., 0.5 g vs 5 g) | Wrong scores | Mandatory confirmation screen; sanity checks (e.g., sugars ≤ carbs, macros ≤ serving weight) flag suspicious values |
 | Scope (9 features, solo, 9 days) | **High:** missed deadline | Scoring core first; each feature has a defined "simple form"; D13 reductions; daily checkpoints; cut order agreed in advance (D10); feature freeze Sat 12-12 18:00 |
@@ -568,7 +623,7 @@ scripts/               # seed import, category averages, docs/SCORING.md generat
 | D6 | Personal vs general score | Personal score may exceed the general score by at most +5 (diabetic fiber bonus only) | Recommended default |
 | D7 | OCR model & budget | **Claude Sonnet 5.5** (`claude-sonnet-5-5`), low effort, structured outputs; $10 total project API cap, plus a daily spend cap in production. See trade-off below | User (model), default (budget) |
 | D8 | Account deletion | Deletes all server-side data, including the user's reviews | Recommended default |
-| D9 | Additive risk tiers | Keep high/moderate/low tiers with penalties, each with a written justification and cited source | Recommended default |
+| D9 | Additive risk tiers | ~~Keep high/moderate/low tiers with penalties~~ **Superseded by D18–D20** | Recommended default |
 | D10 | Cut order if late | (1) weekly summary charts → text-only stats; (2) comparison of 3 → 2; (3) review editing → delete & repost; (4) offline mode → history only | Recommended default |
 | D11 | Name | Placeholder "LabelWise" until branding is chosen | Recommended default |
 | D12 | Course artifacts | Public GitHub repo, README, CLAUDE.md, `docs/architecture.md`, `docs/security.md`, `/screenshots` of every prompt, `docs/AI-LOG.md` (§13). README has exactly 6 required sections (§13.1). No UML or sprint logs | User |
@@ -577,6 +632,14 @@ scripts/               # seed import, category averages, docs/SCORING.md generat
 | D15 | External review (ChatGPT, cross-model reviewer #1) | Accepted: canonical pipeline (§5.1); explicit unknown states (§5.8); sugar fallback flag; `NormalizedProduct` contract (§5.2.1); one-time migration instead of sync (§3); ownership checks, DB unique review constraint, EXIF stripping, no images/health values in logs (§8); comparison metric directions (H1); demo-ready vs full split (§3) | User |
 | D16 | Personal score computed client-side | `core/` runs in the browser and computes the personal score from the locally stored profile, so anonymous users' health-profile values never reach the server (see `docs/architecture.md` §4) | User (approved) |
 | D17 | Migration marker | `User.migratedAt` records that the one-time first-sign-in migration ran; once set, no further migration runs (see `docs/architecture.md` §5) | User (approved) |
+| D18 | Additive scoring (Option B) | safe 0; caution **0 + warning**; limit 0 (handled via nutrients); avoid **−8** each + warning with evidence level; avoid total capped at **−30**; revoked / no longer GRAS **−25** each, outside the cap, + strong banner. Points depend only on tier + regulatory status. Basis: `docs/research/additives-evidence.md` (§8 recommends warnings over automatic penalties; author kept penalties for avoid/revoked) | User |
+| D19 | Partially hydrogenated oils | PHOs = `riskTier: "avoid"` + `regulatoryStatus: "no_longer_gras"` (not "revoked": FDA's 2015 action was a GRAS determination). They score via `P-REVOKED` (−25); `N-TRANS` is skipped when it applies, to avoid counting the same harm twice. Banner: "FDA determined this is no longer generally recognized as safe" | User (confirmed −25 outside cap) |
+| D20 | Additive dictionary model | Fields: riskTier, evidenceLevel, regulatoryStatus (incl. `under_review`, `no_longer_gras`, dates), separate `cspiRating`, affectedPopulation, healthConcern, explanation, sourceReferences with real URLs (§5.11). Avoid/revoked entries need a primary source; entries are filled only after the verification checklist | User |
+| D21 | Sparkling water | Unflavored carbonated water counts as plain water: no beverage cap | User |
+| D22 | 100 % juice | Juice sugars count as free sugars (WHO), so 100 % juice triggers `C-BEV-SWEET` (60 cap) | User |
+| D23 | Plant-milk protein exception | `B-PROTEIN` for beverages stays dairy and soy milk only | User |
+| D24 | Sugar alcohols | Caution-tier additives (0 points + digestive warning); `N-SWEETENER` stays beverage-only. Note: the research report lists sorbitol/maltitol as "limit"; the author chose caution so they get a visible warning | User |
+| D25 | Rules version | Bumped **0.1.0 → 0.2.0** for D18, D19, D21–D24 (no golden fixtures exist yet, so none to update) | User |
 
 **Rejected review suggestions** (all: *out of scope for a 1-week course project*):
 
@@ -584,7 +647,7 @@ scripts/               # seed import, category averages, docs/SCORING.md generat
 |---|---|---|---|
 | R1 | Backup deletion policy | Out of scope for a 1-week course project | Account deletion removes live data (D8) |
 | R2 | Detailed OAuth/session configuration | Out of scope for a 1-week course project | Auth.js secure defaults |
-| R3 | Toxicology rationale for each additive tier | Out of scope for a 1-week course project | "Heuristic, not medical risk" disclaimer (§5.5, J1) |
+| R3 | Toxicology rationale for each additive tier | Out of scope for a 1-week course project | Disclaimer "…not a medical risk assessment" (§5.5, J1); evidence summarized in `docs/research/` |
 | R4 | Lighthouse measurement conditions | Out of scope for a 1-week course project | Lighthouse target stays indicative (§8) |
 
 **D7 trade-off: Sonnet 5.5 vs Opus 5.5 for label OCR.**

@@ -182,3 +182,35 @@ Items marked **[author: …]** must be completed or verified by the author. Scre
 - **Rejected / changed:** Vercel's Prisma Postgres integration and agent onboarding, which conflict with D2 (Neon). **[author: add reasoning if more]**
 - **Verification:** `curl` against the live URL (HTTP 200, title "LabelWise"). **[author: opened the site on a phone?]**
 - **Lesson:** A second platform tried to steer the stack through an "AI onboarding" flow (after Prisma's agent skills in AI-0008). Having decisions written down in SPEC (D2) made it easy to say no.
+
+### AI-0012: 2026-12-06: Suggest 20 golden reference products
+- **Tool:** Claude Code (CLI)
+- **Model:** Claude Opus 5.5
+- **Phase / story:** Phase 1 / golden fixtures (SPEC §5.10)
+- **Prompt:** "Yes, suggest 20 golden reference products spread across the 12 categories, mixing clearly healthy, clearly unhealthy, and tricky cases (e.g. diet soda, "healthy" granola, olive oil, protein bars). For each: name, category, and why it's a useful test case. Do NOT suggest score ranges; I will set them. Present it as a table."
+- **Screenshot(s):** `screenshots/AI-0012-golden-products.png` **[author: verify]**
+- **Output summary:** Table of 20 generic products (pick one real UPC each) covering all 12 seed categories plus olive oil (category null), with the scoring rules each one exercises. No score ranges were suggested. Claude also surfaced **4 spec gaps** found while choosing products: (1) does sparkling water count as plain water; (2) does natural juice sugar trigger the 60 cap; (3) does the protein exception cover all plant milks; (4) are sugar alcohols sweeteners. Tips: store label snapshots in fixtures (no live API data in tests); include one product with added sugars unknown to cover the fallback.
+- **Accepted:** **[author: which products were kept or swapped]**
+- **Rejected / changed:** **[author]**
+- **Verification:** **[author: your score ranges, set before any scoring code]**
+- **Lesson:** Choosing concrete test products exposed four ambiguities in rules that looked complete on paper. Fixture design doubles as spec review.
+
+### AI-0013: 2026-12-06: Additive research review and scoring decisions
+- **Tools / models:** ChatGPT deep research (**[author: exact model/mode]**) produced the evidence review; Claude Code + Claude Opus 5.5 analyzed it and applied the decisions.
+- **Phase / story:** Phase 1 / scoring rules (SPEC §5.5, §5.11), cross-model research
+- **Prompt(s):**
+  1. To ChatGPT: **[author: verbatim deep-research prompt]**
+  2. To Claude: "Use [docs/research/additives-evidence.md] to update SPEC §5 and the additive dictionary design" with the author's tier/penalty preferences, the dictionary field list, and "list any claims in the research that look unverifiable or possibly wrong… show me the proposed penalty numbers before editing."
+  3. To Claude: save the report verbatim to `docs/research/additives-evidence.md` (the file did not exist on the first attempt).
+  4. To Claude: the decisions below; bump rulesVersion; checklist; AI-0012/AI-0013; don't commit.
+- **Screenshot(s):** `screenshots/AI-0013-chatgpt-research.png`, `screenshots/AI-0013-claude-analysis.png`, `screenshots/AI-0013-decisions.png` **[author: verify]**
+- **Output summary:**
+  - Claude couldn't find the research file at first, said so, and proposed penalty numbers based only on the author's tier scheme without editing anything.
+  - After reading the report, Claude flagged that its §8 **recommends against automatic penalties** for caution/avoid, which conflicts with the author's "score driven by harmful ingredients" preference. It offered options A (penalize all), B (middle ground), and C (report as written).
+  - Claude listed **10 claims to verify**: unverifiable dates/studies (EFSA Sept 2026 opinion, IARC 2025 cohort figures, WHO/FAO statement, FDA 2025 reviews, JECFA 2023 wording), possibly wrong items (CSPI ratings for nitrite/aspartame/propylparaben/BHT, BVO compliance date, PHOs labeled "revoked" vs "no longer GRAS", phosphate E-numbers), and vague citations (domain names only).
+  - Applied to SPEC (rules **v0.2.0**): additive tiers + `P-ADDITIVE` / `P-ADDITIVE-CAP` / `P-REVOKED` lines, `N-TRANS` skip for PHOs, beverage rule clarifications, new §5.11 dictionary model with separate `cspiRating`, J1 update, output contract additions, new tests, decisions D18–D25 (D9 superseded). Also `RULES_VERSION` 0.2.0 in code + test, CLAUDE.md, architecture.md, and `docs/research/verification-checklist.md`.
+- **Decisions (author):** Option B: caution 0 + warning, avoid −8 + evidence-level warning, revoked/no-longer-GRAS −25 outside the −30 cap; PHOs = avoid + `no_longer_gras`, scored via `P-REVOKED` with `N-TRANS` skipped; sparkling water = plain water; 100 % juice → 60 cap (WHO free sugars); plant-milk protein exception dairy/soy only; sugar alcohols caution tier, `N-SWEETENER` beverage-only.
+- **Accepted:** **[author]**
+- **Rejected / changed:** Departed from the report's §8 by keeping penalties for avoid/revoked; departed from its "limit" tier for sugar alcohols. **[author: reasoning]**
+- **Verification:** The 10 claims are **not yet verified**; tracked in `docs/research/verification-checklist.md`. No dictionary entries may use them until checked. **[author]**
+- **Lesson:** The deep-research report was well structured but mixed confirmed facts with unverifiable dates and possibly wrong secondary ratings, and its citations were domain names only. Cross-checking with a second model caught these, but only primary sources can settle them. The report's own recommendation also conflicted with the author's preference, which had to be decided explicitly rather than silently merged.
