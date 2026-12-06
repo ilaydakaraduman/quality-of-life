@@ -575,6 +575,8 @@ scripts/               # seed import, category averages, docs/SCORING.md generat
 | D13 | Schedule-driven scope sizing | Because of the 9-day window: golden fixtures **20** (not 30); seed catalog **~1,500 products** across the 12 categories (not 3–8k); OCR test set **10 photos** (not 20); E2E tests cover the 5 core flows only (scan, paste, photo, profile warning, review). No feature is removed. Original sizes move to the post-deadline backlog (§15) | User (accepted) |
 | D14 | AI tools per SDLC phase | Multiple tools/models with distinct roles, as in §14 | Recommended default (course requirement) |
 | D15 | External review (ChatGPT, cross-model reviewer #1) | Accepted: canonical pipeline (§5.1); explicit unknown states (§5.8); sugar fallback flag; `NormalizedProduct` contract (§5.2.1); one-time migration instead of sync (§3); ownership checks, DB unique review constraint, EXIF stripping, no images/health values in logs (§8); comparison metric directions (H1); demo-ready vs full split (§3) | User |
+| D16 | Personal score computed client-side | `core/` runs in the browser and computes the personal score from the locally stored profile, so anonymous users' health-profile values never reach the server (see `docs/architecture.md` §4) | User (approved) |
+| D17 | Migration marker | `User.migratedAt` records that the one-time first-sign-in migration ran; once set, no further migration runs (see `docs/architecture.md` §5) | User (approved) |
 
 **Rejected review suggestions** (all: *out of scope for a 1-week course project*):
 

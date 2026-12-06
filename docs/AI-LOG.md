@@ -1,0 +1,117 @@
+# AI Interaction Log
+
+Every AI interaction during development is recorded here (course requirement; format from [SPEC §13.2](SPEC.md)). Each entry has a matching screenshot in [`/screenshots`](../screenshots), with a filename starting with the entry ID. Runtime OCR calls made by the app are **not** logged here (see `docs/architecture.md`).
+
+Items marked **[author: …]** must be completed or verified by the author. Screenshot paths are proposed names; verify that each file exists.
+
+## Entry template
+
+```markdown
+### AI-NNNN: YYYY-MM-DD: Short title
+- **Tool:**
+- **Model:**
+- **Phase / story:**
+- **Prompt:** <verbatim prompt, or a summary + link to the screenshot>
+- **Screenshot(s):** `screenshots/AI-NNNN-<slug>.png`
+- **Output summary:** what the AI produced
+- **Accepted:** what was kept, and why
+- **Rejected / changed:** what was modified or discarded, and why
+- **Verification:** how the output was checked (tests run, sources compared, manual review)
+- **Lesson (optional):** a prompting insight or failure worth citing in README §4–5
+```
+
+---
+
+## Entries
+
+### AI-0001: 2026-12-05: Draft product specification
+- **Tool:** Claude Code (CLI)
+- **Model:** Claude Opus 5.5
+- **Phase / story:** Phase 0 / spec
+- **Prompt:** Role prompt ("You are a senior software architect"), asking for `docs/SPEC.md` for a food health-score PWA: problem statement, personas, user stories with acceptance criteria, MVP vs later scope, scoring rules draft, data sources, NFRs, and open questions. Hard rule: the score is computed by deterministic code, never by an LLM; AI only reads label photos. The prompt invited a challenge to the suggested stack and asked for clarifying questions before finalizing; no code yet.
+  Claude asked 4 clarifying questions (project context, scoring basis, where-to-buy approach, account model). Answers: course final project, solo, all 9 features in simple form; custom Nutri-Score-inspired scoring; retailer search links; optional accounts.
+- **Screenshot(s):** `screenshots/AI-0001-spec-prompt.png`, `screenshots/AI-0001-clarifying-answers.png` **[author: verify]**
+- **Output summary:** `docs/SPEC.md` v0.1: personas, user stories with Given/When/Then criteria, scoring rules v0.1.0 (start at 100, piecewise-linear nutrient penalties/bonuses, NOVA and additive penalties, beverage caps, profile adjustments), claim rules based on FDA 21 CFR, data sources, NFRs, milestones, 12 open questions. Stack challenges: Postgres instead of SQLite (Vercel has no persistent disk); USDA FoodData Central as primary US data source; plus zxing-wasm, Serwist, Dexie, Auth.js, Zod, fast-check, MSW.
+- **Accepted:** Overall structure, personas, stories, scoring approach, USDA FDC as primary source, Postgres recommendation (confirmed in AI-0002). **[author: add reasoning]**
+- **Rejected / changed:** OCR model default (Claude Opus 5.5) later changed to Sonnet 5.5 for cost (AI-0002). **[author: add anything else changed]**
+- **Verification:** **[author: e.g., read the full spec; spot-checked FDA claim thresholds and OFF/FDC limits]**
+- **Lesson:** Asking for clarifying questions *before* the draft produced decisions (scope, accounts, where-to-buy) that shaped the whole spec, instead of a generic document.
+
+### AI-0002: 2026-12-05: Answer open questions, finalize spec v1.0
+- **Tool:** Claude Code (CLI)
+- **Model:** Claude Opus 5.5
+- **Phase / story:** Phase 0 / spec
+- **Prompt:** Answers to open questions: deadline placeholder "[DATE]"; host on Vercel with Prisma + Postgres on Neon; partial Ingredient Score OK if clearly labeled; use Claude Sonnet 5.5 for OCR and note the trade-off; course artifacts (public repo, README, CLAUDE.md, architecture.md, security.md, screenshots of every prompt, `docs/AI-LOG.md`). Use defaults for the rest and list them as decisions; finalize; don't commit.
+- **Screenshot(s):** `screenshots/AI-0002-open-question-answers.png` **[author: verify]**
+- **Output summary:** Spec v1.0: decisions log D1–D12, Sonnet 5.5 vs Opus 5.5 trade-off (≈ half the cost; possibly more misreads on hard photos, mitigated by validation + user confirmation + `OCR_MODEL` env var), Ingredient Score labeling rules, new §13 course deliverables with the AI-LOG template, public-repo secret safeguards.
+- **Accepted:** **[author]**
+- **Rejected / changed:** Claude did not invent milestone dates from the "[DATE]" placeholder; it left them pending and flagged the gap. **[author: anything else]**
+- **Verification:** **[author]**
+- **Lesson:** The AI flagged unfilled placeholders ("[X] weeks", "[DATE]") instead of guessing values. Worth checking prompts for leftover placeholders before sending.
+
+### AI-0003: 2026-12-05: Deadline, README sections, AI tools per SDLC phase
+- **Tool:** Claude Code (CLI)
+- **Model:** Claude Opus 5.5
+- **Phase / story:** Phase 0 / spec
+- **Prompt:** Deadline Sunday 2026-12-13, fill in milestone dates; README must contain exactly 6 specified sections (update §13.1); add a section proposing which AI tool/model to use for each SDLC phase (planning, requirements, UI design, implementation, testing, documentation) and why.
+- **Screenshot(s):** `screenshots/AI-0003-deadline-readme-tools.png` **[author: verify]**
+- **Output summary:** §9 day-by-day plan (12-05 → 12-13, feature freeze Sat 12-12 18:00, daily checkpoint rule); §13.1 README with the 6 sections; new §14 mapping tools to phases (Claude Code + Opus 5.5 for planning/requirements/core code, Sonnet 5.5 for routine code/tests/docs, v0 for UI, GitHub Copilot for inline completions, a non-Anthropic model as cross-model reviewer, `/code-review` and `/security-review`). Claude flagged the 9-day schedule as high risk and proposed D13 (smaller fixture, seed, OCR test, and E2E sets, with no features removed).
+- **Accepted:** **[author]**
+- **Rejected / changed:** **[author]**
+- **Verification:** **[author]**
+- **Lesson:** **[author: optional]**
+
+### AI-0004: 2026-12-06: Accept D13, add post-deadline backlog
+- **Tool:** Claude Code (CLI)
+- **Model:** Claude Opus 5.5
+- **Phase / story:** Phase 0 / spec
+- **Prompt:** Accept D13, but keep the original sizes as a backlog: add a "Post-deadline backlog" section listing 30 golden fixtures, 3–8k seed products, 20 OCR test photos, full E2E coverage, and user-submitted missing products. Don't commit.
+- **Screenshot(s):** `screenshots/AI-0004-backlog.png` **[author: verify]**
+- **Output summary:** New §15 with backlog items B1–B5 (deadline size vs target vs "done when"); D13 marked as accepted by the user.
+- **Accepted:** D13 scope reductions, keeping the original sizes in the backlog. **[author: reasoning]**
+- **Rejected / changed:** **[author]**
+- **Verification:** **[author]**
+
+### AI-0005: [author: date]: External cross-model review of SPEC.md
+- **Tool:** ChatGPT
+- **Model:** **[author: exact model/version as shown in ChatGPT]**
+- **Phase / story:** Phase 0 / requirements, cross-model reviewer #1 (SPEC §14)
+- **Prompt:** **[author: verbatim prompt given to ChatGPT]**
+- **Screenshot(s):** `screenshots/AI-0005-chatgpt-review.png` **[author: verify]**
+- **Output summary:** Review of SPEC.md identifying gaps in scoring-pipeline consistency, missing-data handling, data contracts, sync design, security, and comparison semantics, plus suggestions judged out of scope. **[author: add anything not listed below]**
+- **Accepted** (applied in AI-0006, logged as SPEC D15):
+  1. One canonical scoring pipeline (penalties → bonuses → processing/additives → caps → profile → round → clamp); caps and profile adjustments as breakdown lines; lower cap wins; diabetic multipliers on original penalties; +5 limit before clamp.
+  2. Missing data is never zero: tri-state allergens, claims, and NOVA; disable B-FVL when the source lacks it.
+  3. Flag the total-sugar fallback and lower confidence.
+  4. A `NormalizedProduct` contract (required/optional fields, unit, basis, source).
+  5. One-time migration on first sign-in instead of sync, de-duplicated by `productId`.
+  6. Security: ownership checks, DB unique review constraint, EXIF stripping, no images/health values in logs.
+  7. Comparison metric directions.
+  8. Split §3 into demo-ready vs full acceptance criteria.
+- **Rejected** (SPEC R1–R4), all *out of scope for a 1-week course project*: backup deletion policy; detailed OAuth/session configuration; toxicology rationale for additive tiers (replaced by a "heuristic, not medical risk" disclaimer); Lighthouse measurement conditions.
+- **Verification:** Each accepted item was checked against the spec before applying. **[author: confirm/expand]**
+- **Lesson:** The independent model caught real defects the primary model introduced in AI-0001. The v0.1 structure clamped *before* applying caps and profile adjustments, which broke the sum invariant, and B-FVL scored "0 if unknown", which treated missing data as zero. Cross-model review earned its place in the process.
+
+### AI-0006: 2026-12-06: Apply accepted review changes, first commit
+- **Tool:** Claude Code (CLI)
+- **Model:** Claude Opus 5.5
+- **Phase / story:** Phase 0 / spec
+- **Prompt:** Apply only the 8 accepted review changes (listed in AI-0005); log the rejected ones in the decisions table with the reason "out of scope for a 1-week course project"; don't commit. Follow-ups: (a) confirmed two judgment calls Claude flagged; (b) "commit docs/SPEC.md as the first commit with a conventional commit message. Don't push."
+- **Screenshot(s):** `screenshots/AI-0006-apply-review.png`, `screenshots/AI-0006-confirm-and-commit.png` **[author: verify]**
+- **Output summary:** Rewrote §5.1 as a 7-step canonical pipeline with the sum invariant `score = round(100 + Σ lines)`; added §5.2.1 `NormalizedProduct` TypeScript contract + required/optional table; tri-state unknowns; sugar-fallback flag; confidence high/medium/low separate from data origin; one-time migration (§3, K1); security controls (A3, G1, §8); comparison direction table (H1); §3 three-column split; D15 + R1–R4; backlog B6. Commit `f569e5c` `docs: add product specification for food health score app` (not pushed).
+- **Accepted:** All changes. Claude flagged two calls it made beyond the review: (1) "Natural" claims use "Inconsistent (with FDA policy)" since only three verdicts remain; (2) the demo dictionary is reduced to ~50 additives to fit the schedule. The author confirmed both.
+- **Rejected / changed:** None. **[author: confirm]**
+- **Verification:** Claude grepped the spec for stale terms (e.g., "Contradicted", "Questionable", "sync") after editing. **[author: your own review]**
+- **Lesson:** Asking the AI to surface its own judgment calls separately made them easy to approve or reject explicitly.
+
+### AI-0007: 2026-12-06: Create project context files
+- **Tool:** Claude Code (CLI)
+- **Model:** Claude Opus 5.5
+- **Phase / story:** Phase 0 / setup
+- **Prompt:** Using `docs/SPEC.md` as the single source of truth, create the project context files with no application code: `CLAUDE.md` (under ~150 lines, summary, folder layout, placeholder commands, 6 hard rules), `docs/architecture.md` (Mermaid diagrams, module layout, data flow, data model, integrations, decisions linked to SPEC IDs, testing strategy, empty traceability table), `docs/security.md` (STRIDE-lite + vulnerability reporting), `docs/AI-LOG.md` (template + AI-0001 to AI-0006), `README.md` skeleton with the 6 required headings, `screenshots/.gitkeep`, and a Next.js `.gitignore` including `.env*`. Follow-up: approve two design choices, record them in SPEC, add this entry, commit.
+- **Screenshot(s):** `screenshots/AI-0007-context-files.png`, `screenshots/AI-0007-approve-and-commit.png` **[author: verify]**
+- **Output summary:** All files created. CLAUDE.md is 77 lines. architecture.md has 4 Mermaid diagrams (context, components, sequence, ER). security.md has 14 threats (T1–T14) and a Phase 5 checklist, and uses GitHub private vulnerability reporting (no personal email). AI-LOG entries were drafted from the conversation, with `[author: …]` placeholders where only the author knows the reasoning or the ChatGPT details.
+- **Accepted:** All files. Claude flagged two design choices beyond the spec: (1) personal score computed client-side so anonymous health profiles never reach the server; (2) `User.migratedAt` as the one-time migration marker. The author approved both; recorded as SPEC D16 and D17.
+- **Rejected / changed:** None. **[author: confirm]**
+- **Verification:** **[author: e.g., read each file; checked that the Mermaid diagrams render on GitHub]**
+- **Lesson:** Claude didn't invent the parts of the log it couldn't know (the ChatGPT prompt and model, the author's reasoning); it left them as explicit placeholders.
