@@ -71,6 +71,7 @@ CI (`.github/workflows/ci.yml`) runs install → lint → typecheck → unit tes
 
 ## Other rules (from SPEC)
 
+- **Scoring principle** (SPEC §5.1): "Ingredient chemistry matters as much as nutrients. Additives, sweeteners, colors, preservatives and processing aids must always be evaluated, not just sugar, fat and sodium. When unsure about an additive, flag it for the author instead of ignoring it." Points still follow the tier rules (SPEC §5.5); "evaluated" means matched, reported, and given a warning or points.
 - **Canonical scoring pipeline** (SPEC §5.1): base 100 → nutrient penalties → bonuses → processing/additives → caps (lowest wins) → profile adjustments → round → clamp. Caps, `PR-LIMIT`, and `CLAMP` are breakdown lines, so `score = round(100 + Σ lines)` always holds.
 - Every input path produces a `NormalizedProduct` (SPEC §5.2.1), validated with Zod before it reaches `core/`.
 - OCR output is never scored until the **user confirms** it. AI never computes scores, claims, or explanations.

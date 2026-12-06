@@ -233,6 +233,8 @@ A custom system inspired by Nutri-Score (2023 revision), adapted for the US:
 - uses thresholds aligned with UK FSA traffic-light "low/high" values and FDA claim definitions,
 - adds explicit **processing (NOVA)** and **additive** components, which Nutri-Score lacks.
 
+**Scoring principle:** Ingredient chemistry matters as much as nutrients. Additives, sweeteners, colors, preservatives and processing aids must always be evaluated, not just sugar, fat and sodium. When unsure about an additive, flag it for the author instead of ignoring it. Every additive in the ingredient list is evaluated against the dictionary (§5.11) and appears in the result with its tier; points still follow the tier rules (§5.5), so caution-tier additives produce warnings rather than points. An additive the dictionary doesn't cover, or whose tier is uncertain, is flagged for the author rather than silently skipped.
+
 #### Canonical scoring pipeline
 
 There is exactly **one** pipeline. Every step that changes the score emits its own breakdown line. Internal values keep 1 decimal until the round step.
