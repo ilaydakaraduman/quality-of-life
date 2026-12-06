@@ -163,7 +163,7 @@ erDiagram
 | Account deletion | Deletes all server-side data incl. reviews | D8 |
 | Additive scoring & dictionary | safe/caution 0 (+warning), limit via nutrients, avoid −8 (cap −30), revoked/no-longer-GRAS −25 uncapped; dictionary with separate CSPI rating and primary sources | D18–D20, R3 |
 | Beverage & sweetener rules | Sparkling water = plain water; 100 % juice capped at 60; protein exception dairy/soy only; sugar alcohols caution | D21–D24 |
-| Rules version | 0.3.0 (calibrated) | D25, D27, D28 |
+| Rules version | 0.3.1 (calibrated) | D25, D27, D28, D30 |
 | Unverified additive entries are calibration-only | Production scoring uses verified entries only | D29 |
 | Scope sizing | 20 fixtures, ~1,500 seed products, 10 OCR photos, 5 E2E flows | D13 |
 | AI tools per phase | Multiple tools with distinct roles | D14 |

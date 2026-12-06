@@ -1,6 +1,6 @@
 {
   "$comment": "Golden reference products (SPEC §5.10, D13). Expected ranges and rationales are human-authored by the project author and must never be changed to make code pass (CLAUDE.md hard rule 5). Candidate products come from Open Food Facts (ODbL, https://world.openfoodfacts.org) and were approved by the author on 2026-12-06. labelSnapshot holds per-100 g/ml values from OFF (sodium converted to mg); author-approved label corrections are marked source 'manual' and listed under corrections.",
-  "rulesVersion": "0.3.0",
+  "rulesVersion": "0.3.1",
   "authoredBy": "author",
   "fixtures": [
     {
@@ -483,10 +483,10 @@
       "id": "G07",
       "description": "Chocolate sandwich cookie",
       "expectedScore": {
-        "min": 5,
+        "min": 1,
         "max": 20
       },
-      "rationale": "Sugar plus saturated fat, emulsifiers, ultra-processed.",
+      "rationale": "Among the worst products; the floor shouldn't block it.",
       "candidate": {
         "upc": "0044000060237",
         "name": "Oreo Chocolate Sandwich Cookies",
@@ -555,7 +555,30 @@
           "status": "official",
           "group": 4
         }
-      }
+      },
+      "rangeRevisions": [
+        {
+          "date": "2026-12-06",
+          "rulesVersion": "0.3.1",
+          "changedBy": "author",
+          "afterCalibration": true,
+          "from": {
+            "expectedScore": {
+              "min": 5,
+              "max": 20
+            },
+            "rationale": "Sugar plus saturated fat, emulsifiers, ultra-processed."
+          },
+          "to": {
+            "expectedScore": {
+              "min": 1,
+              "max": 20
+            },
+            "rationale": "Among the worst products; the floor shouldn't block it."
+          },
+          "reason": "Pre-authorized by the author for this case: with the refined-grain penalty raised to −12 (v0.3.1), Oreo scores 1 (raw total 0.6). The author decided the range floor should not block one of the worst products. Author decision, not changed to make code pass."
+        }
+      ]
     },
     {
       "id": "G08",
@@ -722,10 +745,10 @@
       "id": "G10",
       "description": "White sandwich bread",
       "expectedScore": {
-        "min": 45,
-        "max": 65
+        "min": 40,
+        "max": 55
       },
-      "rationale": "Label nutrients nearly match whole wheat; refined flour is the main difference.",
+      "rationale": "Refined flour, HFCS and dough conditioners; should clearly trail whole wheat.",
       "candidate": {
         "upc": "0072250013482",
         "name": "Classic White Enriched Bread",
@@ -832,6 +855,27 @@
             "rationale": "Label nutrients nearly match whole wheat; refined flour is the main difference."
           },
           "reason": "Calibration against rules v0.3.0 showed Wonder's per-100 g label (246 kcal, 8.8 g sugar, 316 mg sodium, NOVA 4) almost matches G09 whole wheat (279 kcal, 9.3 g sugar, 314 mg sodium, NOVA 4); only fiber and protein differ. The original 35–55 range required a gap the label data cannot support. Author decision, not changed to make code pass."
+        },
+        {
+          "date": "2026-12-06",
+          "rulesVersion": "0.3.1",
+          "changedBy": "author",
+          "afterCalibration": true,
+          "from": {
+            "expectedScore": {
+              "min": 45,
+              "max": 65
+            },
+            "rationale": "Label nutrients nearly match whole wheat; refined flour is the main difference."
+          },
+          "to": {
+            "expectedScore": {
+              "min": 40,
+              "max": 55
+            },
+            "rationale": "Refined flour, HFCS and dough conditioners; should clearly trail whole wheat."
+          },
+          "reason": "Author judgment that white bread at 58 was too generous; made together with the v0.3.1 rule change (refined-grain penalty −8 → −12; whole wheat unaffected). Author decision, not changed to make code pass."
         }
       ]
     },
@@ -993,10 +1037,10 @@
       "id": "G13",
       "description": "Diet cola",
       "expectedScore": {
-        "min": 25,
-        "max": 45
+        "min": 20,
+        "max": 40
       },
-      "rationale": "No sugar, but artificial sweeteners and fully ultra-processed.",
+      "rationale": "Zero sugar, but artificial sweeteners, caramel color and full ultra-processing; diet drinks shouldn't look moderately healthy.",
       "candidate": {
         "upc": "0049000050110",
         "name": "Diet Coke (2 L)",
@@ -1062,7 +1106,30 @@
           "status": "official",
           "group": 4
         }
-      }
+      },
+      "rangeRevisions": [
+        {
+          "date": "2026-12-06",
+          "rulesVersion": "0.3.1",
+          "changedBy": "author",
+          "afterCalibration": true,
+          "from": {
+            "expectedScore": {
+              "min": 25,
+              "max": 45
+            },
+            "rationale": "No sugar, but artificial sweeteners and fully ultra-processed."
+          },
+          "to": {
+            "expectedScore": {
+              "min": 20,
+              "max": 40
+            },
+            "rationale": "Zero sugar, but artificial sweeteners, caramel color and full ultra-processing; diet drinks shouldn't look moderately healthy."
+          },
+          "reason": "Author judgment that zero-sugar drinks with artificial sweeteners scored too favorably; made together with the v0.3.1 rule change (N-SWEETENER −15, sweetener-drink cap 35). Aspartame stays caution (warning only), consistent with the research. Author decision, not changed to make code pass."
+        }
+      ]
     },
     {
       "id": "G14",

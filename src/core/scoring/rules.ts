@@ -36,8 +36,9 @@ export type Band = "Excellent" | "Good" | "Fair" | "Poor" | "Very Poor";
  * v0.3.0 (D28): nutrient penalties × 1.5 (each rule max −30), fiber max +5, protein max +4,
  * fiber/protein halved for NOVA 4, NOVA 3 −15, NOVA 4 −20, refined-grain −8, sugary-drink cap 40,
  * sweetener-drink cap 45, full energy penalty for fats & nuts, drink sugar up to −60.
+ * v0.3.1 (D30): N-SWEETENER −15, sweetener-drink cap 35, refined grain −12.
  */
-export const RULES_V0_3_0: Rules = {
+export const RULES_V0_3_1: Rules = {
   version: RULES_VERSION,
   general: {
     sugar: [[5, 0], [22.5, -18], [45, -30]],
@@ -49,7 +50,7 @@ export const RULES_V0_3_0: Rules = {
     // × 1.5 of v0.2: −30 at 5 g, −60 at 10 g (exempt from the −30 per-rule maximum, D28).
     sugar: [[1, 0], [5, -30], [10, -60]],
     energy: [[5, 0], [45, -22.5]],
-    sweetenerPenalty: -10,
+    sweetenerPenalty: -15, // v0.3.1 (D30)
   },
   fatsNuts: {
     satFatRatioPercent: [[10, 0], [30, -18], [64, -30]],
@@ -65,9 +66,9 @@ export const RULES_V0_3_0: Rules = {
     nova4Factor: 0.5,
   },
   nova: { 1: 0, 2: 0, 3: -15, 4: -20 },
-  refinedGrain: -8,
+  refinedGrain: -12, // v0.3.1 (D30)
   additive: { avoidEach: -8, avoidCapTotal: -30, revokedEach: -25 },
-  caps: { beverageSugar: 40, beverageSweetener: 45, beverageOther: 85 },
+  caps: { beverageSugar: 40, beverageSweetener: 35, beverageOther: 85 },
   bands: [
     { min: 80, band: "Excellent" },
     { min: 60, band: "Good" },

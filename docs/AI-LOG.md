@@ -262,3 +262,18 @@ Items marked **[author: …]** must be completed or verified by the author. Scre
 - **Rejected / changed:** BHT → avoid and dyes → avoid were proposed as options and rejected (inconsistent with the research). **[author]**
 - **Verification:** Golden table re-run after each round; Lay's checked by hand; full suite, lint and typecheck green before commit. Additive tiers remain unverified. **[author]**
 - **Lesson:** The draft thresholds from the spec were far too lenient for the author's expectations, and the fixtures exposed it immediately. Two ranges were revised, but only after the breakdown showed why: the labels could not support them (G10), or they assumed points the author chose not to give (G02). Keeping range changes explicit and recorded keeps the fixtures from silently bending to the code.
+
+### AI-0016: 2026-12-06: Rules v0.3.1 (zero-sugar drinks, refined grain)
+- **Tool:** Claude Code (CLI)
+- **Model:** Claude Opus 5.5
+- **Phase / story:** Phase 1 / scoring rules calibration (SPEC §5.4.3, §5.5, D30)
+- **Prompt(s):**
+  1. "I want to revise Diet Coke… Proposal (rules v0.3.1): N-SWEETENER -10 -> -15 and the sweetener-drink cap 45 -> 35. Aspartame stays caution… Revise my G13 range to 20-40… Also: white bread feels too generous at 58. Raise the refined-grain penalty from -8 to -12… Revise my G10 Wonder range to 40-55… If Oreo drops below 5, revise G07 to 1-20… Re-run all 20 fixtures and show me the table before committing; if anything else moves out of range, stop and show me."
+  2. "Approved, including the sweetener cap side effect. Do the SPEC v0.3.1 update, D30, architecture.md and AI-0016 in one commit, then push both commits and check CI."
+- **Screenshot(s):** `screenshots/AI-0016-v031-table.png` **[author: verify]**
+- **Output summary:** Claude applied the three rule changes, bumped `RULES_VERSION` to 0.3.1 and the fixtures' `rulesVersion`, recorded the G13 and G10 range revisions, re-ran all 20 fixtures, and showed the before/after table. Oreo fell to 1 (raw total 0.6), so the author's pre-authorized G07 revision (1–20) was applied and recorded; no other fixture left its range. Claude flagged a side effect for approval: the sweetener cap (35) is now below the sugary-drink cap (40), so a drink with both is capped at 35. Unit tests were updated to the new values (167 passing, core branch coverage 98.1 %). After approval: SPEC v0.3.1 and D30, architecture.md, this entry.
+- **Decisions (author):** v0.3.1 rule changes; side effect accepted; aspartame stays caution; range revisions G13 25–45 → 20–40, G10 45–65 → 40–55, G07 5–20 → 1–20, each recorded in the fixture file with old values, date and reason.
+- **Accepted:** **[author]**
+- **Rejected / changed:** **[author]**
+- **Verification:** Golden table re-run before committing; full suite, lint and typecheck green; CI checked after push. **[author]**
+- **Lesson:** Ranges are the author's judgment and can change, but each change is now tied to a rules version and a written reason, so the fixtures still act as an independent check rather than drifting with the code. Several fixtures now sit exactly on a range edge (Oreo 1, Coca-Cola 1, Lay's 40, OJ 40), which makes the next rule change likely to need another calibration pass.

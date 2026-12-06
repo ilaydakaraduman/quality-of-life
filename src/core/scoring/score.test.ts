@@ -1,11 +1,11 @@
 /**
- * Unit tests per rule, from SPEC §5.1–§5.9 (numbers taken from the spec tables, v0.3.0).
+ * Unit tests per rule, from SPEC §5.1–§5.9 (numbers taken from the spec tables, v0.3.1).
  */
 import { describe, expect, it } from "vitest";
 import { entry } from "./__fixtures__/additive";
 import { makeProduct, type NutrientValues } from "./__fixtures__/product";
 import { roundHalfUp, sumPoints } from "./math";
-import { RULES_V0_3_0 } from "./rules";
+import { RULES_V0_3_1 } from "./rules";
 import { ADDITIVE_DICTIONARY, DEFAULT_ADDITIVES, bandFor, score } from "./score";
 import type { BreakdownLine, ScoreResult } from "./types";
 
@@ -24,7 +24,7 @@ describe("baseline", () => {
   it("a neutral product scores 100 with a line per rule", () => {
     const r = general({});
     expect(r.general!.score).toBe(100);
-    expect(r.rulesVersion).toBe("0.3.0");
+    expect(r.rulesVersion).toBe("0.3.1");
     expect(lines(r).map((l) => l.ruleId)).toEqual([
       "N-SUGAR", "N-SATFAT", "N-SODIUM", "N-ENERGY", "N-TRANS", "B-FIBER", "B-PROTEIN", "B-FVL", "P-NOVA",
     ]);
@@ -96,8 +96,8 @@ describe("type-specific overrides (§5.4.3)", () => {
     expect(pts(bev({ energy: 45 }), "N-ENERGY")).toBe(-22.5);
   });
 
-  it("N-SWEETENER: −10 for non-nutritive sweeteners in beverages only; sugar alcohols don't count (D24)", () => {
-    expect(pts(bev({ energy: 0 }, "carbonated water, aspartame"), "N-SWEETENER")).toBe(-10);
+  it("N-SWEETENER: −15 for non-nutritive sweeteners in beverages only; sugar alcohols don't count (D24, D30)", () => {
+    expect(pts(bev({ energy: 0 }, "carbonated water, aspartame"), "N-SWEETENER")).toBe(-15);
     expect(pts(bev({ energy: 0 }, "water, erythritol"), "N-SWEETENER")).toBe(0);
     expect(pts(general({}, { ingredients: "oats, sucralose" }), "N-SWEETENER")).toBeUndefined();
   });
@@ -246,11 +246,11 @@ describe("step 3: processing & additives (§5.5)", () => {
 });
 
 describe("step 3: P-REFINED-GRAIN (D28)", () => {
-  it("−8 when the first grain or starch is refined, with the grain named", () => {
+  it("−12 when the first grain or starch is refined, with the grain named (D30)", () => {
     const r = general({}, { ingredients: "unbleached enriched flour (wheat flour, niacin), sugar" });
-    expect(lineOf(r, "P-REFINED-GRAIN")).toMatchObject({ step: 3, status: "applied", points: -8 });
+    expect(lineOf(r, "P-REFINED-GRAIN")).toMatchObject({ step: 3, status: "applied", points: -12 });
     expect(lineOf(r, "P-REFINED-GRAIN")!.label).toMatch(/wheat flour/);
-    expect(r.general!.score).toBe(92);
+    expect(r.general!.score).toBe(88);
   });
   it("no line when the first grain is whole, or there is no grain", () => {
     expect(lineOf(general({}, { ingredients: "whole wheat flour, enriched flour" }), "P-REFINED-GRAIN")).toBeUndefined();
@@ -291,17 +291,18 @@ describe("step 4: caps (§5.5)", () => {
   it.each([
     ["a non-nutritive sweetener", "carbonated water, sucralose"],
     ["a sugar alcohol", "water, erythritol"],
-  ] as const)("C-BEV-SWEETENER (cap 45) triggers from %s (D28)", (_, ing) => {
+  ] as const)("C-BEV-SWEETENER (cap 35) triggers from %s (D28, D30)", (_, ing) => {
     const r = bev({ energy: 0 }, ing);
-    expect(r.general!.score).toBe(45);
+    expect(r.general!.score).toBe(35);
     expect(lineOf(r, "CAP-C-BEV-SWEETENER")!.status).toBe("applied");
     expect(lineOf(r, "CAP-C-BEV-SWEET")).toBeUndefined();
   });
 
-  it("a drink with both sugar and sweetener gets the sugary-drink cap (lowest wins)", () => {
+  it("a drink with both sugar and sweetener gets the lower (sweetener) cap; the other is a note", () => {
     const r = bev({ energy: 0 }, "water, sugar, sucralose");
-    expect(r.general!.score).toBe(40);
-    expect(lineOf(r, "CAP-C-BEV-SWEETENER")).toMatchObject({ status: "note", points: 0 });
+    expect(r.general!.score).toBe(35);
+    expect(lineOf(r, "CAP-C-BEV-SWEETENER")!.status).toBe("applied");
+    expect(lineOf(r, "CAP-C-BEV-SWEET")).toMatchObject({ status: "note", points: 0 });
   });
 
   it("lactose in plain dairy milk does not trigger C-BEV-SWEET", () => {
@@ -352,7 +353,7 @@ describe("steps 6–7: round half up, clamp (§5.1)", () => {
 describe("bands (B1)", () => {
   it.each([[100, "Excellent"], [80, "Excellent"], [79, "Good"], [60, "Good"], [59, "Fair"], [40, "Fair"], [39, "Poor"], [20, "Poor"], [19, "Very Poor"], [1, "Very Poor"]] as const)(
     "%d → %s",
-    (s, band) => expect(bandFor(s, RULES_V0_3_0)).toBe(band),
+    (s, band) => expect(bandFor(s, RULES_V0_3_1)).toBe(band),
   );
 });
 

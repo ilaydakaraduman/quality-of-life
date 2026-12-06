@@ -10,7 +10,7 @@ import { normalizedProductSchema, type NormalizedProduct } from "@/core/types";
 import additivesData from "@/data/additives.json";
 import { analyzeIngredients, productNova } from "./analyze";
 import { roundHalfUp, sumPoints } from "./math";
-import { RULES_V0_3_0, type Band, type Rules } from "./rules";
+import { RULES_V0_3_1, type Band, type Rules } from "./rules";
 import {
   additiveLines,
   applicableCaps,
@@ -45,7 +45,7 @@ export function bandFor(score: number, rules: Rules): Band {
 }
 
 export function score(input: NormalizedProduct, options: ScoreOptions = {}): ScoreResult {
-  const rules = options.rules ?? RULES_V0_3_0;
+  const rules = options.rules ?? RULES_V0_3_1;
   const lex = options.lexicon ?? LEXICON;
   const dictionary = options.additives ?? DEFAULT_ADDITIVES;
   const product = normalizedProductSchema.parse(input); // Zod at the core boundary (§5.2.1)
