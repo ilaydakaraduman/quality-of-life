@@ -277,3 +277,35 @@ Items marked **[author: …]** must be completed or verified by the author. Scre
 - **Rejected / changed:** **[author]**
 - **Verification:** Golden table re-run before committing; full suite, lint and typecheck green; CI checked after push. **[author]**
 - **Lesson:** Ranges are the author's judgment and can change, but each change is now tied to a rules version and a written reason, so the fixtures still act as an independent check rather than drifting with the code. Several fixtures now sit exactly on a range edge (Oreo 1, Coca-Cola 1, Lay's 40, OJ 40), which makes the next rule change likely to need another calibration pass.
+
+### AI-0017: 2026-12-06: Scoring principle, Browse by category (D31), cosmetics backlog (D32)
+- **Tool:** Claude Code (CLI)
+- **Model:** Claude Opus 5.5
+- **Phase / story:** Phase 0–1 / spec maintenance (SPEC §3, §4 E2, §5.1, §9, §11, §15)
+- **Prompt(s):**
+  1. "Add this as a scoring principle to CLAUDE.md and SPEC §5: "Ingredient chemistry matters as much as nutrients…" Commit and push."
+  2. "Add "Cosmetics and personal care scoring (Open Beauty Facts, separate rule set)" to the post-deadline backlog in SPEC §15 with a short note on why it's out of MVP scope. Commit with the next change."
+  3. "Add a new MVP feature to SPEC: "Browse by category"… Add a user story with acceptance criteria, put it in the demo-ready column, and place it in the schedule where it fits… Record both as decisions, then commit and push."
+- **Screenshot(s):** `screenshots/AI-0017-spec-updates.png` **[author: verify]**
+- **Output summary:**
+  - **Scoring principle:** added verbatim to CLAUDE.md and SPEC §5.1 (commit `b973bde`), with one clarifying sentence: "evaluated" means matched, reported, and given a warning or points, so caution-tier warnings stay consistent with the tier rules. Claude pointed out that the engine didn't follow it yet (unknown additives were silently skipped); see AI-0018.
+  - **Browse by category (D31):** feature 10 in the §3 scope table (demo-ready), story E2 with acceptance criteria (12 categories with count and average using E1's 20-product rule; products sorted by general score, ties by name; minimum-score and no-avoid-additive filters in the URL; unscorable products left out and counted; empty state; rules version shown), Phase 3 next to categories + alternatives (reuses D5 category data), seed import in Phase 2 stores score data, D10 cut order item 5, architecture traceability row (commit `fb1b752`).
+  - **Cosmetics (D32):** backlog B7, out of MVP scope because cosmetics need a separate rule set (INCI names, skin/inhalation exposure, FDA cosmetics rules), research and fixtures; never mixed with food scores.
+  - Claude flagged two consequences: the avoid-additive filter removes nothing until dictionary entries are verified (D29), and the `Product` schema needs score fields in Phase 2.
+- **Accepted:** **[author]**
+- **Rejected / changed:** **[author]**
+- **Verification:** Docs-only changes; diffs reviewed. **[author]**
+- **Lesson:** Adding a feature late is cheaper when it reuses existing data (D5 categories, E1 averages) and gets a place in the cut order at the same time.
+
+### AI-0018: 2026-12-06: Unreviewed additives flagged (rules v0.3.2, D33)
+- **Tool:** Claude Code (CLI)
+- **Model:** Claude Opus 5.5
+- **Phase / story:** Phase 1 / scoring core (SPEC §5.1 principle, §5.5, §5.9)
+- **Prompt(s):** "Yes, also add the unreviewed-additive change. Then add one AI-LOG entry covering the scoring principle, Browse by category (D31) and the cosmetics backlog (D32). Commit and push, and confirm CI passed for the v0.3.1 commit and this one."
+- **Screenshot(s):** `screenshots/AI-0018-unreviewed-additives.png` **[author: verify]**
+- **Output summary:** New `findUnreviewedAdditives` in `core/ingredients/unreviewed.ts` (curated `additiveLike` term list, sweetener lists, E-number pattern), a 0-point `P-ADDITIVE-UNREVIEWED` note line and an `unreviewedAdditives` result field. Additives covered by the dictionary in use are scored, not flagged. 13 new unit tests (180 total, core branch coverage 98.2 %). All 20 golden scores unchanged; Claude listed what gets flagged per fixture in production and calibration. Rules version bumped to 0.3.2 because the breakdown output changed. SPEC §5.5 / §5.9 / D33 and architecture.md updated.
+- **Errors fixed:** the edit script's exact-match check failed on the fixture file (the version string also appears inside `rangeRevisions`), fixed by updating only the top-level `rulesVersion`; one new test caught that terms within one ingredient name weren't reported in text order, fixed in the code.
+- **Accepted:** **[author]**
+- **Rejected / changed:** **[author]**
+- **Verification:** Full suite, lint and typecheck green; golden scores compared before and after; CI checked after push. **[author]**
+- **Lesson:** A principle in the spec isn't real until the engine enforces it; a 0-point note made the gap visible without changing any score.

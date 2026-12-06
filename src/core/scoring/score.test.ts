@@ -1,5 +1,5 @@
 /**
- * Unit tests per rule, from SPEC §5.1–§5.9 (numbers taken from the spec tables, v0.3.1).
+ * Unit tests per rule, from SPEC §5.1–§5.9 (numbers taken from the spec tables, v0.3.2).
  */
 import { describe, expect, it } from "vitest";
 import { entry } from "./__fixtures__/additive";
@@ -24,7 +24,7 @@ describe("baseline", () => {
   it("a neutral product scores 100 with a line per rule", () => {
     const r = general({});
     expect(r.general!.score).toBe(100);
-    expect(r.rulesVersion).toBe("0.3.1");
+    expect(r.rulesVersion).toBe("0.3.2");
     expect(lines(r).map((l) => l.ruleId)).toEqual([
       "N-SUGAR", "N-SATFAT", "N-SODIUM", "N-ENERGY", "N-TRANS", "B-FIBER", "B-PROTEIN", "B-FVL", "P-NOVA",
     ]);
@@ -406,6 +406,42 @@ describe("determinism", () => {
   it("every line keeps at most one decimal", () => {
     const r = general({ sugarsAdded: 7.77, saturatedFat: 3.33, sodium: 333, energy: 222, fiber: 2.22, protein: 5.55 });
     for (const l of lines(r) as BreakdownLine[]) expect(Math.round(l.points * 10)).toBeCloseTo(l.points * 10, 9);
+  });
+});
+
+describe("step 3: P-ADDITIVE-UNREVIEWED (§5.1 principle, D33)", () => {
+  it("adds one 0-point note naming additives with no dictionary entry; the score doesn't change", () => {
+    const plain = general({}, { ingredients: "oats, salt" });
+    const r = general({}, { ingredients: "oats, salt, gellan gum, calcium peroxide" });
+    expect(lineOf(r, "P-ADDITIVE-UNREVIEWED")).toMatchObject({ step: 3, status: "note", points: 0, rationaleKey: "additive.unreviewed" });
+    expect(lineOf(r, "P-ADDITIVE-UNREVIEWED")!.label).toBe("Not yet reviewed (no points): gellan gum, calcium peroxide");
+    expect(r.unreviewedAdditives).toEqual(["gellan gum", "calcium peroxide"]);
+    expect(r.general!.score).toBe(plain.general!.score);
+    expectInvariant(r);
+  });
+
+  it("no line and an empty list when nothing is unreviewed", () => {
+    const r = general({}, { ingredients: "oats, salt" });
+    expect(lineOf(r, "P-ADDITIVE-UNREVIEWED")).toBeUndefined();
+    expect(r.unreviewedAdditives).toEqual([]);
+  });
+
+  it("an additive covered by the dictionary in use is scored, not flagged", () => {
+    const additives = [entry({ id: "e320", names: ["bha"], riskTier: "avoid" })];
+    const r = score(makeProduct({}, { ingredients: "oats, bha, xanthan gum" }), { additives });
+    expect(pts(r, "P-ADDITIVE")).toBe(-8);
+    expect(r.unreviewedAdditives).toEqual(["xanthan gum"]);
+  });
+
+  it("production (verified entries only) flags additives whose entries are still unverified", () => {
+    const r = score(makeProduct({}, { ingredients: "oats, bha" }), { additives: DEFAULT_ADDITIVES });
+    expect(r.unreviewedAdditives).toContain("bha");
+  });
+
+  it("flags additives even when required data is missing (no Health Score)", () => {
+    const r = score(makeProduct({ sodium: null }, { ingredients: "oats, xanthan gum" }));
+    expect(r.general).toBeNull();
+    expect(r.unreviewedAdditives).toEqual(["xanthan gum"]);
   });
 });
 

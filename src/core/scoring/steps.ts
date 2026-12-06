@@ -330,6 +330,21 @@ export function refinedGrainLines(facts: IngredientFacts, rules: Rules): Breakdo
   ];
 }
 
+/** P-ADDITIVE-UNREVIEWED (D33): one 0-point note listing additives with no dictionary entry. */
+export function unreviewedLine(names: string[]): BreakdownLine[] {
+  if (names.length === 0) return [];
+  return [
+    {
+      ruleId: "P-ADDITIVE-UNREVIEWED",
+      label: `Not yet reviewed (no points): ${names.join(", ")}`,
+      step: 3,
+      status: "note",
+      points: 0,
+      rationaleKey: "additive.unreviewed",
+    },
+  ];
+}
+
 export const isRevoked = (e: AdditiveEntry) =>
   e.riskTier === "revoked" || e.regulatoryStatus.us === "revoked" || e.regulatoryStatus.us === "no_longer_gras";
 

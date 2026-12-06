@@ -39,6 +39,8 @@ export interface ScoreResult {
   nova: { status: "official" | "estimated" | "unknown"; group?: NovaGroup; markers?: string[] };
   additives: AdditiveResult[];
   banners: Banner[];
+  /** Additive-like ingredients not covered by the dictionary in use: flagged for review, 0 points (D33). */
+  unreviewedAdditives: string[];
   confidence: { level: "high" | "medium" | "low"; reasons: string[] };
   origin: "database" | "user_provided";
   missing: string[];

@@ -5,6 +5,7 @@
  */
 import { additiveDictionarySchema, type AdditiveDictionary } from "@/core/ingredients/additives";
 import { LEXICON, type Lexicon } from "@/core/ingredients/lexicon";
+import { findUnreviewedAdditives } from "@/core/ingredients/unreviewed";
 import { per100 } from "@/core/normalize/per100";
 import { normalizedProductSchema, type NormalizedProduct } from "@/core/types";
 import additivesData from "@/data/additives.json";
@@ -20,6 +21,7 @@ import {
   isRevoked,
   novaLine,
   refinedGrainLines,
+  unreviewedLine,
   nutrientPenalties,
   type NutrientInputs,
 } from "./steps";
@@ -82,6 +84,7 @@ export function score(input: NormalizedProduct, options: ScoreOptions = {}): Sco
     ...(e.riskTier === "caution" || e.riskTier === "avoid" ? { warning: e.explanation } : {}),
   }));
   const banners = facts.additives.filter(isRevoked).map(bannerFor);
+  const unreviewedAdditives = findUnreviewedAdditives(facts.names, lex, dictionary);
 
   const reasons: string[] = [];
   if (n.sugarsAdded.kind !== "value" && n.sugarsTotal.kind === "value") reasons.push("sugars_total_fallback");
@@ -103,6 +106,7 @@ export function score(input: NormalizedProduct, options: ScoreOptions = {}): Sco
     nova,
     additives,
     banners,
+    unreviewedAdditives,
     confidence,
     origin,
     missing,
@@ -120,6 +124,7 @@ export function score(input: NormalizedProduct, options: ScoreOptions = {}): Sco
     novaLine({ status: novaStatus, group: nova.group!, markers: nova.markers }, rules),
     ...refinedGrainLines(facts, rules),
     ...additiveLines(facts.additives, rules),
+    ...unreviewedLine(unreviewedAdditives),
   ];
   const lines: BreakdownLine[] = [...step1, ...step2, ...step3];
 

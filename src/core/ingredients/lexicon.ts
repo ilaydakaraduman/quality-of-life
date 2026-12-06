@@ -19,6 +19,8 @@ export const lexiconSchema = z.object({
   novaCulinary: terms,
   grainOrStarch: terms,
   wholeGrainMarkers: terms,
+  /** Names that are additives or processing aids, for the unreviewed-additive note (D33). */
+  additiveLike: terms,
 });
 
 export type Lexicon = z.infer<typeof lexiconSchema>;
