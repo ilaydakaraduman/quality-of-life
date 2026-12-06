@@ -115,3 +115,22 @@ Items marked **[author: …]** must be completed or verified by the author. Scre
 - **Rejected / changed:** None. **[author: confirm]**
 - **Verification:** **[author: e.g., read each file; checked that the Mermaid diagrams render on GitHub]**
 - **Lesson:** Claude didn't invent the parts of the log it couldn't know (the ChatGPT prompt and model, the author's reasoning); it left them as explicit placeholders.
+
+### AI-0008: 2026-12-06: Scaffold Phase 0
+- **Tool:** Claude Code (CLI)
+- **Model:** Claude Opus 5.5
+- **Phase / story:** Phase 0 / setup
+- **Prompt:** Scaffold Phase 0 per SPEC and CLAUDE.md, with the existing GitHub repo (no new repo, no push): Next.js App Router + strict TypeScript + Tailwind + ESLint in the repo root without overwriting docs; CLAUDE.md folder layout with an empty pure `core/`; Vitest with one trivial `core/` test; Playwright with a home-page smoke test; Prisma for Postgres (Neon) with the architecture.md data model + `.env.example`; GitHub Actions CI (install, lint, typecheck, unit tests); real commands in CLAUDE.md. Show the plan first, run checks locally, add this entry, commit.
+- **Screenshot(s):** `screenshots/AI-0008-scaffold-phase0.png` **[author: verify]**
+- **Output summary:** Next.js 16.5 / React 19.3 / Tailwind 4.3 / ESLint 10 scaffold (generated in a scratch folder, then copied in so existing docs stayed untouched); folder layout with `.gitkeep`s; `src/core/scoring/version.ts` (`RULES_VERSION = "0.1.0"`) + test; ESLint rules making `core/` pure (blocks app/server/client/generated imports, Next/React, Prisma, AI SDKs, network libs, Node I/O, `fetch`, `process`, `Math.random`, `Date.now`, `new Date()`); Vitest 5 with a 95 % branch coverage gate on `core/`; Playwright 1.65 smoke test on desktop + Pixel 7 viewports; Prisma 7.10.1 schema (User with `migratedAt`, Profile, Category, Product, ScanHistory, Favorite, Review with `@@unique([userId, productId])`); `.env.example`; CI workflow; `.nvmrc` (Node 24); CLAUDE.md commands; security.md known-exception entry.
+- **Local results:** lint ✅, typecheck ✅, unit tests 1/1 ✅ (core coverage 100 %), Playwright smoke 2/2 ✅, `next build` ✅. CI simulated locally (`npm ci` without `.env`, then lint/typecheck/tests) ✅.
+- **Issues found and handled during the step:**
+  - Install conflict: Vitest 5 needs `@types/node` ≥ 22; bumped to ^24 to match Node 24.
+  - npm 11 blocks dependency install scripts; approved only `prisma` and `@prisma/engines` (pinned) in `package.json` → `allowScripts`.
+  - `prisma init` downloaded third-party "agent skills" into `.agents/`, `.claude/skills/`, `.windsurf/`, plus `skills-lock.json` (unrequested; one promoted Prisma's own hosting, conflicting with D2). Claude removed them.
+  - `npm audit`: 3 high (ReDoS in `effect`, a dev-only Prisma CLI dependency). The fix would downgrade Prisma; documented as an accepted exception in security.md §4.
+  - Claude's first version of the ESLint folder rule was buggy: it also matched `@prisma/client`, then had a JS string-escape mistake (`\.` = any character) so `ab/app/thing` was wrongly blocked. Both were caught by deliberately bad probe files and fixed (`[.]`).
+- **Accepted:** **[author]**
+- **Rejected / changed:** **[author]**
+- **Verification:** Commands above run locally by Claude; lint rules verified with probe files (9/9 violations caught, allowed imports pass). **[author: your own review, e.g., ran `npm run dev` and opened the page]**
+- **Lesson:** Generators and CLIs now write AI-agent files (Next.js `AGENTS.md`, Prisma skills). Review what a scaffold adds before committing, since those files steer future AI sessions. Testing a lint rule with deliberately bad code caught two bugs that a passing `npm run lint` would have hidden.

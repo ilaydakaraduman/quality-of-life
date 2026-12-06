@@ -29,34 +29,43 @@ src/
     db/           # Prisma client, repositories (ownership checks live here)
   client/         # Dexie store, first-sign-in migration, barcode scanner
 scripts/          # seed import, category averages, docs/SCORING.md generator
+prisma/           # schema.prisma (data model from docs/architecture.md §5)
 tests/
   fixtures/       # golden products + expected score ranges (human-authored)
   e2e/            # Playwright
+# Unit tests sit next to the code: src/**/*.test.ts
 docs/             # SPEC, architecture, security, AI-LOG, SCORING (generated)
 screenshots/      # screenshot of every AI prompt (course requirement)
 ```
 
 ## Commands
 
-> Placeholders until the project is scaffolded. Update this section when `package.json` exists.
+Node 24 (`.nvmrc`). Copy `.env.example` → `.env` for local work (gitignored).
 
 | Task | Command |
 |---|---|
-| Install | `npm install` _(TBD)_ |
-| Dev server | `npm run dev` _(TBD)_ |
-| Lint + typecheck | `npm run lint && npm run typecheck` _(TBD)_ |
-| Unit + property tests | `npm test` _(TBD)_ |
-| Coverage (core ≥ 95 % branches) | `npm run test:coverage` _(TBD)_ |
-| E2E | `npm run test:e2e` _(TBD)_ |
-| DB migrate | `npx prisma migrate dev` _(TBD)_ |
-| Generate scoring docs | `npm run docs:scoring` _(TBD)_ |
+| Install (also runs `prisma generate`) | `npm install` (CI: `npm ci`) |
+| Dev server | `npm run dev` → http://localhost:3000 |
+| Production build | `npm run build` |
+| Lint (incl. `core/` purity rules) | `npm run lint` |
+| Typecheck (Next route types + `tsc`) | `npm run typecheck` |
+| Unit + property tests | `npm test` (watch: `npm run test:watch`) |
+| Coverage (`core/` ≥ 95 % branches) | `npm run test:coverage` |
+| E2E (Playwright, starts dev server) | `npm run test:e2e` (first time: `npx playwright install chromium`) |
+| Prisma client / validate schema | `npm run db:generate` / `npm run db:validate` |
+| DB migration (dev, needs `DATABASE_URL`) | `npm run db:migrate` (deploy: `npm run db:deploy`) |
+| Generate scoring docs | _TBD (Phase 1)_ |
+
+CI (`.github/workflows/ci.yml`) runs install → lint → typecheck → unit tests with the coverage gate.
+
+**Tooling notes:** Next.js 16 and Prisma 7 differ from older versions. Read `AGENTS.md` (Next.js notes) and check `node_modules/next/dist/docs/` before using Next APIs. Prisma config lives in `prisma7.config.ts` (Prisma 7's default name); the generated client is in `src/generated/prisma` (gitignored). npm install scripts are allow-listed in `package.json` → `allowScripts`; approve new ones explicitly, never with `--all`.
 
 ## Hard rules
 
 1. **`src/core/` is pure TypeScript.** No network, no LLM/AI SDKs, no database, no filesystem, no randomness (`Math.random`, UUIDs), no clock (`Date.now`, `new Date()`). Same input + same `rulesVersion` → identical output. `core/` must not import from `server/`, `app/`, `client/`, or any I/O package (enforced by an ESLint import rule).
 2. **Never treat missing data as zero.** `null` = unknown, `0` = measured zero. Unknown inputs produce a breakdown line with status `unknown` and 0 points, labeled as unknown. Allergens: detected / not detected / unknown. Claims: consistent / inconsistent / can't verify. NOVA: official / estimated / unknown. Don't guess FVL %; disable `B-FVL` instead (SPEC §5.8).
 3. **Any scoring rule change bumps `rulesVersion`** and updates the golden fixtures **in the same commit**. `docs/SCORING.md` is generated from the rules table; never edit it by hand.
-4. **Never commit secrets.** Only `.env.example` (names, no values) is committed. Real keys live in `.env.local` and Vercel env settings. Never paste keys into code, tests, logs, or docs.
+4. **Never commit secrets.** Only `.env.example` (names, no values) is committed. Real keys live in `.env` (gitignored) and Vercel env settings. Never paste keys into code, tests, logs, or docs.
 5. **Tests come from the spec, not from the implementation.** Write tests from SPEC §4 acceptance criteria and §5 rules. Golden fixture expected ranges are human-authored; never adjust a fixture to make failing code pass. Ask the user instead.
 6. **Remind the user to add an AI-LOG entry** (`docs/AI-LOG.md`, template in SPEC §13.2) and a screenshot in `screenshots/` after any significant piece of work.
 

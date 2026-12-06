@@ -48,7 +48,13 @@
 - [ ] `npm audit` clean or exceptions documented (T13)
 - [ ] Claude Code `/security-review` run and findings resolved; cross-model review of this document logged in AI-LOG
 
-## 4. Reporting a vulnerability
+## 4. Known exceptions
+
+| Date | Item | Assessment | Revisit |
+|---|---|---|---|
+| 2026-12-06 | `npm audit`: 3 high, all from `effect` ≤ 3.22.0 (ReDoS in `Schema.TemplateLiteral`, GHSA-7589-6fvf-x4pw), pulled in by `prisma` 7.10.1 → `@prisma/config` | Dev-time CLI dependency only: not in the deployed app bundle and never processes user input. The suggested fix (`npm audit fix --force`) downgrades to Prisma 6, a breaking change. **Accepted** | When Prisma releases a version with patched `effect`; re-check in Phase 5 |
+
+## 5. Reporting a vulnerability
 
 Please **do not open a public issue** for security problems.
 

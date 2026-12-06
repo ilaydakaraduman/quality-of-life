@@ -1,0 +1,109 @@
+// Data model from docs/architecture.md §5 (SPEC D2, D8, D15, D17).
+// Auth.js adapter tables (Account, Session, VerificationToken) are added in Phase 4.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id         String    @id @default(cuid())
+  email      String    @unique
+  createdAt  DateTime  @default(now())
+  /// Set once the one-time local → server migration has run (SPEC D17). Never re-run when set.
+  migratedAt DateTime?
+
+  profile     Profile?
+  scanHistory ScanHistory[]
+  favorites   Favorite[]
+  reviews     Review[]
+}
+
+/// Exists only if the user consented to upload it during first-sign-in migration (SPEC §3, K1).
+/// Never log these values (docs/security.md T6).
+model Profile {
+  userId    String   @id
+  presets   String[]
+  allergens String[]
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Category {
+  id       String  @id
+  name     String
+  type     String // "general" | "beverage" | "fats_nuts"
+  avgScore Float?
+  count    Int     @default(0)
+
+  products Product[]
+}
+
+model Product {
+  /// GTIN-13, or "adhoc:<sha256>" for paste/photo products (SPEC §5.2.1)
+  productId  String   @id
+  gtin       String?  @unique
+  name       String
+  brand      String?
+  categoryId String?
+  /// Full NormalizedProduct (SPEC §5.2.1). null = unknown, 0 = measured zero.
+  normalized Json
+  source     String // "fdc" | "off" | "merged" | "ocr_confirmed" | "manual"
+  fetchedAt  DateTime @default(now())
+
+  category    Category?     @relation(fields: [categoryId], references: [id])
+  scanHistory ScanHistory[]
+  favorites   Favorite[]
+  reviews     Review[]
+
+  @@index([categoryId])
+}
+
+model ScanHistory {
+  id            String   @id @default(cuid())
+  userId        String
+  productId     String?
+  /// Snapshot for ad hoc products not stored in Product
+  adhocSnapshot Json?
+  generalScore  Int?
+  personalScore Int?
+  rulesVersion  String
+  scannedAt     DateTime @default(now())
+
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product? @relation(fields: [productId], references: [productId])
+
+  @@index([userId, scannedAt])
+}
+
+model Favorite {
+  userId    String
+  productId String
+  createdAt DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [productId])
+
+  @@id([userId, productId])
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  rating    Int // 1–5, validated with Zod
+  text      String // 10–1,000 chars, rendered as plain text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [productId])
+
+  /// One review per user per product, enforced by the database (SPEC D15, security.md T2)
+  @@unique([userId, productId])
+  @@index([productId, createdAt])
+}
