@@ -134,3 +134,19 @@ Items marked **[author: …]** must be completed or verified by the author. Scre
 - **Rejected / changed:** **[author]**
 - **Verification:** Commands above run locally by Claude; lint rules verified with probe files (9/9 violations caught, allowed imports pass). **[author: your own review, e.g., ran `npm run dev` and opened the page]**
 - **Lesson:** Generators and CLIs now write AI-agent files (Next.js `AGENTS.md`, Prisma skills). Review what a scaffold adds before committing, since those files steer future AI sessions. Testing a lint rule with deliberately bad code caught two bugs that a passing `npm run lint` would have hidden.
+
+### AI-0010: 2026-12-06: First Prisma migration against Neon
+- **Tool:** Claude Code (CLI)
+- **Model:** Claude Opus 5.5
+- **Phase / story:** Phase 0 / setup
+- **Prompt:** "I created .env with a Neon DATABASE_URL. Do not print or log its value. Run the first Prisma migration (name it "init") against it, confirm the tables exist, and make sure .env is gitignored and not staged. Add the AI-0010 entry, then commit and push."
+- **Screenshot(s):** `screenshots/AI-0010-init-migration.png` **[author: verify]**
+- **Output summary:**
+  - Verified before running: `.env` is matched by `.gitignore` (`.env*`), not tracked, not staged, and contains `DATABASE_URL`. The value was never displayed.
+  - Ran `prisma migrate dev --name init` → migration `20261206172906_init` created and applied. Prisma prints the database name/host in its output, so all Prisma output went through a redaction filter.
+  - Confirmed: `prisma migrate status` reports "Database schema is up to date"; introspecting the live database (`prisma db pull --print`, read-only) shows all 7 tables (User, Profile, Category, Product, ScanHistory, Favorite, Review), including `User.migratedAt` and the unique (`userId`, `productId`) index on Review.
+  - Scanned the migration files for connection details before committing (none found).
+- **Accepted:** **[author]**
+- **Rejected / changed:** **[author]**
+- **Verification:** Migration status + live-database introspection as above. **[author: optionally check the tables in the Neon console]**
+- **Lesson:** Asking explicitly for a secret never to be printed led to concrete safeguards (redacted CLI output, checking `.gitignore` before acting, scanning generated files). Without that instruction, Prisma's normal output would have shown the database host in the transcript.
