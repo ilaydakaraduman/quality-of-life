@@ -115,7 +115,7 @@ Format: _As a [persona], I want [goal] so that [benefit]._ Acceptance criteria a
 - If total sugars were used instead of added sugars, the sugar line says so.
 - Bonuses and penalties are visually distinct and sorted by absolute impact.
 - Each rule links to a short plain-language rationale.
-- The rules version (e.g., `scoring v0.2.0`) is displayed and stored with history entries.
+- The rules version (e.g., `scoring v0.2.1`) is displayed and stored with history entries.
 
 **B3. Insufficient data.** _As any user, I want to be told when a score can't be computed reliably._
 - Given any required nutrient (energy, sugars, saturated fat, sodium) is missing, then no Health Score is shown. Instead the app shows "Not enough data" plus whatever partial checks are possible, and offers photo/manual entry.
@@ -219,10 +219,10 @@ Format: _As a [persona], I want [goal] so that [benefit]._ Acceptance criteria a
 
 ---
 
-## 5. Scoring Rules: v0.2.0 (pre-calibration)
+## 5. Scoring Rules: v0.2.1 (pre-calibration)
 
 > **Hard rule:** The score is computed by a pure, deterministic TypeScript function with no network, LLM, randomness, or clock access:
-> `score(product: NormalizedProduct, profile?: Profile, rules = RULES_V0_2_0) → ScoreResult`
+> `score(product: NormalizedProduct, profile?: Profile, rules = RULES_V0_2_1) → ScoreResult`
 > All thresholds below live in a versioned rules table in code. `docs/SCORING.md` is generated from that table so docs and code cannot drift apart.
 >
 > All numbers here are **v0 drafts** to be calibrated against the reference fixture set (§5.10).
@@ -420,7 +420,7 @@ Thresholds are per **serving / RACC**, as FDA defines them. Three verdicts only:
 ### 5.9 Output contract
 ```ts
 ScoreResult {
-  rulesVersion: "0.2.0";
+  rulesVersion: "0.2.1";
   productType: "general" | "beverage" | "fats_nuts";
   general: { score: number /*1..100*/; band: Band; lines: BreakdownLine[] };   // incl. CAP-* and CLAMP lines
   personal?: {
@@ -452,7 +452,7 @@ BreakdownLine {
 ```
 
 ### 5.10 Testing & calibration of the engine
-- **Golden fixtures:** 20 real reference products (D13) (water, plain oats, Greek yogurt, cola, diet cola, potato chips, granola bar, protein bar, olive oil, almonds, white bread, breakfast cereal, frozen pizza, …), each with an **expected score range** agreed _before_ tuning. Rules are tuned until all fixtures pass, then frozen (current version: v0.2.0, D25). Any later rule change bumps the version and updates fixtures in the same PR.
+- **Golden fixtures:** 20 real reference products (D13) (water, plain oats, Greek yogurt, cola, diet cola, potato chips, granola bar, protein bar, olive oil, almonds, white bread, breakfast cereal, frozen pizza, …), each with an **expected score range** agreed _before_ tuning. Rules are tuned until all fixtures pass, then frozen (current version: v0.2.1, D27). Any later rule change bumps the version and updates fixtures in the same PR.
 - **Property-based tests (fast-check):** score always in 1..100; deterministic; `score = round(100 + Σ lines)` for general and personal scores, including capped, limited, and clamped cases; lower cap wins; unknown inputs never change the score versus a rule-disabled run; monotonicity (more sugar/sat fat/sodium never raises the score; more fiber never lowers it, holding the rest constant); profile score ≤ general + 5.
 - **Unit tests** per rule, per interpolation boundary, per claim rule, per allergen synonym, and for UPC normalization. Additive-specific: caution/limit tiers never change the score; avoid total never below −30; `P-REVOKED` is never capped; `N-TRANS` is skipped when the PHO `P-REVOKED` line applies.
 - **Dictionary data test:** every entry validates against the §5.11 schema, and every `avoid` or `revoked`/`no_longer_gras` entry has at least one **primary** source (FDA, EFSA, JECFA, WHO/IARC). A CSPI reference alone fails the test.
@@ -640,7 +640,8 @@ scripts/               # seed import, category averages, docs/SCORING.md generat
 | D23 | Plant-milk protein exception | `B-PROTEIN` for beverages stays dairy and soy milk only | User |
 | D24 | Sugar alcohols | Caution-tier additives (0 points + digestive warning); `N-SWEETENER` stays beverage-only. Note: the research report lists sorbitol/maltitol as "limit"; the author chose caution so they get a visible warning | User |
 | D25 | Rules version | Bumped **0.1.0 → 0.2.0** for D18, D19, D21–D24 (no golden fixtures exist yet, so none to update) | User |
-| D26 | `C-BEV-SWEET` detection | The cap triggers from the nutrient value **or** from the ingredient list, so an unknown `sugarsAdded` doesn't bypass it. Clarifies the existing "beverage containing added sugars" wording; no behavior change, so no `rulesVersion` bump. Golden fixture G18 (Silk vanilla oat milk, added sugars unknown) asserts it | User |
+| D26 | `C-BEV-SWEET` detection | The cap triggers from the nutrient value **or** from the ingredient list, so an unknown `sugarsAdded` doesn't bypass it. Clarifies the existing "beverage containing added sugars" wording; versioned as a rule change (D27). Golden fixture G18 (Silk vanilla oat milk, added sugars unknown) asserts it | User |
+| D27 | Rules version | Bumped **0.2.0 → 0.2.1** for D26; golden fixtures updated to 0.2.1 in the same commit | User |
 
 **Rejected review suggestions** (all: *out of scope for a 1-week course project*):
 
