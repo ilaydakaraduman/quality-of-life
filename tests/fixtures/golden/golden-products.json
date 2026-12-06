@@ -1,0 +1,1623 @@
+{
+  "$comment": "Golden reference products (SPEC §5.10, D13). Expected ranges and rationales are human-authored by the project author and must never be changed to make code pass (CLAUDE.md hard rule 5). Candidate products come from Open Food Facts (ODbL, https://world.openfoodfacts.org) and were approved by the author on 2026-12-06. labelSnapshot holds per-100 g/ml values from OFF (sodium converted to mg); author-approved label corrections are marked source 'manual' and listed under corrections.",
+  "rulesVersion": "0.2.0",
+  "authoredBy": "author",
+  "fixtures": [
+    {
+      "id": "G01",
+      "description": "Plain rolled oats",
+      "expectedScore": {
+        "min": 85,
+        "max": 100
+      },
+      "rationale": "Single whole ingredient, high fiber, no additives.",
+      "candidate": {
+        "upc": "0030000010402",
+        "name": "Old Fashioned Oats",
+        "brand": "Quaker",
+        "status": "approved"
+      },
+      "categoryId": "breakfast_cereals",
+      "productType": "general",
+      "labelSnapshot": {
+        "source": "openfoodfacts",
+        "offLastModified": 1786378299,
+        "basis": "per100g",
+        "servingSize": {
+          "text": "1/2 cup dry (40 g)",
+          "value": 40.0,
+          "unit": "g"
+        },
+        "nutrients": {
+          "energy": {
+            "value": 375.0,
+            "source": "off"
+          },
+          "sugarsTotal": {
+            "value": 2.5,
+            "source": "off"
+          },
+          "sugarsAdded": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "saturatedFat": {
+            "value": 1.25,
+            "source": "off"
+          },
+          "sodium": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "totalFat": {
+            "value": 7.5,
+            "source": "off"
+          },
+          "transFat": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "totalCarbs": {
+            "value": 67.5,
+            "source": "off"
+          },
+          "fiber": {
+            "value": 10.0,
+            "source": "off"
+          },
+          "protein": {
+            "value": 12.5,
+            "source": "off"
+          }
+        },
+        "ingredientsText": "whole grain rolled oats",
+        "allergensOff": [],
+        "nova": {
+          "status": "official",
+          "group": 1
+        }
+      }
+    },
+    {
+      "id": "G02",
+      "description": "Frosted colored kids' cereal",
+      "expectedScore": {
+        "min": 5,
+        "max": 25
+      },
+      "rationale": "High added sugar, artificial colors, ultra-processed.",
+      "candidate": {
+        "upc": "0038000991608",
+        "name": "Froot Loops",
+        "brand": "Kellogg's",
+        "status": "approved"
+      },
+      "categoryId": "breakfast_cereals",
+      "productType": "general",
+      "labelSnapshot": {
+        "source": "openfoodfacts",
+        "offLastModified": 1791998129,
+        "basis": "per100g",
+        "servingSize": {
+          "text": "1 serving (39 g)",
+          "value": 39.0,
+          "unit": "g"
+        },
+        "nutrients": {
+          "energy": {
+            "value": 384.615,
+            "source": "off"
+          },
+          "sugarsTotal": {
+            "value": 30.769,
+            "source": "off"
+          },
+          "sugarsAdded": {
+            "value": 30.769,
+            "source": "off"
+          },
+          "saturatedFat": {
+            "value": 1.282,
+            "source": "off"
+          },
+          "sodium": {
+            "value": 538.462,
+            "source": "off"
+          },
+          "totalFat": {
+            "value": 3.846,
+            "source": "off"
+          },
+          "transFat": null,
+          "totalCarbs": {
+            "value": 87.179,
+            "source": "off"
+          },
+          "fiber": {
+            "value": 5.128,
+            "source": "off"
+          },
+          "protein": {
+            "value": 5.128,
+            "source": "off"
+          }
+        },
+        "ingredientsText": "Corn flour blend (whole grain yellow corn flour, degerminated yellow corn flour), sugar, wheat flour, whole grain oat flour, modified food starch, contains 2% or less of hydrogenated vegetable oil (coconut, soybean and/or cottonseed), oat fiber, salt, soluble corn fiber, natural flavor, red 40, turmeric extract color, blue 1, yellow 6, annatto extract color, bht for freshness. vitamins and minerals: vitamin c (sodium ascorbate and ascorbic acid), niacinamide, reduced iron, zinc oxide, vitamin b6 (pyridoxine hydrochloride), vitamin b2 (riboflavin), vitamin b1 (thiamin hydrochloride), vitamin a palmitate, folic acid, vitamin b12, vitamin d3.",
+        "allergensOff": [
+          "gluten",
+          "soybeans"
+        ],
+        "nova": {
+          "status": "official",
+          "group": 4
+        }
+      },
+      "notes": "Contains fully hydrogenated vegetable oil (not partially hydrogenated): must NOT match the PHO rule."
+    },
+    {
+      "id": "G03",
+      "description": "\"Healthy\" honey-almond granola",
+      "expectedScore": {
+        "min": 35,
+        "max": 55
+      },
+      "rationale": "Healthy image, but high added sugar offsets fiber and nuts.",
+      "candidate": {
+        "upc": "0085239045930",
+        "name": "Organic Honey Almond Granola",
+        "brand": "Good & Gather",
+        "status": "approved"
+      },
+      "categoryId": "breakfast_cereals",
+      "productType": "general",
+      "labelSnapshot": {
+        "source": "openfoodfacts",
+        "offLastModified": 1779134913,
+        "basis": "per100g",
+        "servingSize": {
+          "text": "1 portion (61 g)",
+          "value": 61.0,
+          "unit": "g"
+        },
+        "nutrients": {
+          "energy": {
+            "value": 442.623,
+            "source": "off"
+          },
+          "sugarsTotal": {
+            "value": 24.59,
+            "source": "off"
+          },
+          "sugarsAdded": {
+            "value": 24.59,
+            "source": "off"
+          },
+          "saturatedFat": {
+            "value": 1.639,
+            "source": "off"
+          },
+          "sodium": {
+            "value": 213.115,
+            "source": "off"
+          },
+          "totalFat": {
+            "value": 13.115,
+            "source": "off"
+          },
+          "transFat": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "totalCarbs": {
+            "value": 72.131,
+            "source": "off"
+          },
+          "fiber": {
+            "value": 6.557,
+            "source": "off"
+          },
+          "protein": {
+            "value": 9.836,
+            "source": "off"
+          }
+        },
+        "ingredientsText": "organic whole rolled oats, organic milled cane sugar, organic rice flour, organic expeller pressed canola oil, organic whole oat flour, organic molasses, organic almonds, organic honey, organic natural flavor, salt, organic barley malt syrup, mixed tocopherols (natural vitamin e to maintain freshness),",
+        "allergensOff": [
+          "gluten",
+          "nuts"
+        ],
+        "nova": {
+          "status": "official",
+          "group": 4
+        }
+      }
+    },
+    {
+      "id": "G04",
+      "description": "Protein bar",
+      "expectedScore": {
+        "min": 30,
+        "max": 50
+      },
+      "rationale": "Protein can't hide sweeteners, sugar alcohols and heavy processing.",
+      "candidate": {
+        "upc": "0888849000005",
+        "name": "Cookies & Cream Protein Bar",
+        "brand": "Quest",
+        "status": "approved"
+      },
+      "categoryId": "bars",
+      "productType": "general",
+      "labelSnapshot": {
+        "source": "openfoodfacts",
+        "offLastModified": 1796480525,
+        "basis": "per100g",
+        "servingSize": {
+          "text": "1 bar (60 g)",
+          "value": 60.0,
+          "unit": "g"
+        },
+        "nutrients": {
+          "energy": {
+            "value": 316.667,
+            "source": "off"
+          },
+          "sugarsTotal": {
+            "value": 1.667,
+            "source": "off"
+          },
+          "sugarsAdded": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "saturatedFat": {
+            "value": 4.167,
+            "source": "off"
+          },
+          "sodium": {
+            "value": 500.0,
+            "source": "off"
+          },
+          "totalFat": {
+            "value": 11.667,
+            "source": "off"
+          },
+          "transFat": null,
+          "totalCarbs": {
+            "value": 36.667,
+            "source": "off"
+          },
+          "fiber": {
+            "value": 21.667,
+            "source": "off"
+          },
+          "protein": {
+            "value": 35.0,
+            "source": "off"
+          }
+        },
+        "ingredientsText": "Protein blend (milk protein isolate, whey protein isolate), soluble corn fiber, almonds, water, cocoa butter, natural flavors, erythritol, cocoa processed with alkali. contains less than 2% of the following: coconut oil, sea salt, sodium caseinate, sunflower lecithin, baking soda, steviol glycosides (stevia), xanthan gum, sucralose.",
+        "allergensOff": [
+          "milk",
+          "nuts"
+        ],
+        "nova": {
+          "status": "official",
+          "group": 4
+        }
+      }
+    },
+    {
+      "id": "G05",
+      "description": "Classic salted potato chips",
+      "expectedScore": {
+        "min": 20,
+        "max": 40
+      },
+      "rationale": "Few ingredients but high sodium, fat and calories.",
+      "candidate": {
+        "upc": "0028400199148",
+        "name": "Classic Potato Chips",
+        "brand": "Lay's",
+        "status": "approved"
+      },
+      "categoryId": "chips",
+      "productType": "general",
+      "labelSnapshot": {
+        "source": "openfoodfacts",
+        "offLastModified": 1779742528,
+        "basis": "per100g",
+        "servingSize": {
+          "text": "15 chips (28 g)",
+          "value": 28.0,
+          "unit": "g"
+        },
+        "nutrients": {
+          "energy": {
+            "value": 571.429,
+            "source": "off"
+          },
+          "sugarsTotal": {
+            "value": 3.571,
+            "source": "off"
+          },
+          "sugarsAdded": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "saturatedFat": {
+            "value": 5.357,
+            "source": "off"
+          },
+          "sodium": {
+            "value": 500.0,
+            "source": "off"
+          },
+          "totalFat": {
+            "value": 35.714,
+            "source": "off"
+          },
+          "transFat": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "totalCarbs": {
+            "value": 53.571,
+            "source": "off"
+          },
+          "fiber": {
+            "value": 3.571,
+            "source": "off"
+          },
+          "protein": {
+            "value": 7.143,
+            "source": "off"
+          }
+        },
+        "ingredientsText": "POTATOES, VEGETABLE OIL (CANOLA, CORN, SOYBEAN AND/OR SUNFLOWER OIL), AND SALT",
+        "allergensOff": [
+          "soybeans"
+        ],
+        "nova": {
+          "status": "official",
+          "group": 3
+        }
+      }
+    },
+    {
+      "id": "G06",
+      "description": "Veggie straws",
+      "expectedScore": {
+        "min": 20,
+        "max": 40
+      },
+      "rationale": "Mostly starch and oil; the vegetable image is misleading, score like chips.",
+      "candidate": {
+        "upc": "0829515302009",
+        "name": "Garden Veggie Straws Sea Salt",
+        "brand": "Sensible Portions",
+        "status": "approved"
+      },
+      "categoryId": "chips",
+      "productType": "general",
+      "labelSnapshot": {
+        "source": "openfoodfacts",
+        "offLastModified": 1763416936,
+        "basis": "per100g",
+        "servingSize": {
+          "text": "38 straws (28 g)",
+          "value": 28.0,
+          "unit": "g"
+        },
+        "nutrients": {
+          "energy": {
+            "value": 464.0,
+            "source": "off"
+          },
+          "sugarsTotal": {
+            "value": 3.571,
+            "source": "off"
+          },
+          "sugarsAdded": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "saturatedFat": {
+            "value": 1.789,
+            "source": "off"
+          },
+          "sodium": {
+            "value": 750.0,
+            "source": "off"
+          },
+          "totalFat": {
+            "value": 25.0,
+            "source": "off"
+          },
+          "transFat": null,
+          "totalCarbs": {
+            "value": 53.57,
+            "source": "off"
+          },
+          "fiber": {
+            "value": 3.6,
+            "source": "off"
+          },
+          "protein": {
+            "value": 3.57,
+            "source": "off"
+          }
+        },
+        "ingredientsText": "veggie straws (potato starch, potato flour, corn starch, tomato paste, spinach powder, salt, potassium chloride, sugar, beetroot powder [color], turmeric, canola oil and/or safflower oil and/or sunflower oil, sea salt),",
+        "allergensOff": [],
+        "nova": {
+          "status": "official",
+          "group": 4
+        }
+      }
+    },
+    {
+      "id": "G07",
+      "description": "Chocolate sandwich cookie",
+      "expectedScore": {
+        "min": 5,
+        "max": 20
+      },
+      "rationale": "Sugar plus saturated fat, emulsifiers, ultra-processed.",
+      "candidate": {
+        "upc": "0044000060237",
+        "name": "Oreo Chocolate Sandwich Cookies",
+        "brand": "Nabisco",
+        "status": "approved"
+      },
+      "categoryId": "cookies",
+      "productType": "general",
+      "labelSnapshot": {
+        "source": "openfoodfacts",
+        "offLastModified": 1793498420,
+        "basis": "per100g",
+        "servingSize": {
+          "text": "1 serving (34 g)",
+          "value": 34.0,
+          "unit": "g"
+        },
+        "nutrients": {
+          "energy": {
+            "value": 470.588,
+            "source": "off"
+          },
+          "sugarsTotal": {
+            "value": 41.176,
+            "source": "off"
+          },
+          "sugarsAdded": {
+            "value": 38.235,
+            "source": "off"
+          },
+          "saturatedFat": {
+            "value": 5.882,
+            "source": "off"
+          },
+          "sodium": {
+            "value": 382.353,
+            "source": "off"
+          },
+          "totalFat": {
+            "value": 20.588,
+            "source": "off"
+          },
+          "transFat": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "totalCarbs": {
+            "value": 73.529,
+            "source": "off"
+          },
+          "fiber": {
+            "value": 2.941,
+            "source": "off"
+          },
+          "protein": {
+            "value": 2.941,
+            "source": "off"
+          }
+        },
+        "ingredientsText": "Unbleached enriched flour (wheat flour, reduced iron, thiamine mononitrate, vitamin B1, riboflavin, vitamin B2, folic acid), sugar, palm oil, soybean and/or canola oil, cocoa processed with alkali, high fructose corn syrup, leavening (baking soda and/or calcium phosphate), salt, soy lecithin, chocolate, artificial flavor. Contains: wheat, soy.",
+        "allergensOff": [
+          "gluten",
+          "soybeans"
+        ],
+        "nova": {
+          "status": "official",
+          "group": 4
+        }
+      }
+    },
+    {
+      "id": "G08",
+      "description": "Plain nonfat Greek yogurt",
+      "expectedScore": {
+        "min": 80,
+        "max": 100
+      },
+      "rationale": "High protein, no added sugar (lactose only).",
+      "candidate": {
+        "upc": "0689544083016",
+        "name": "Total 0% Plain Greek Strained Yogurt",
+        "brand": "Fage",
+        "status": "approved"
+      },
+      "categoryId": "yogurt",
+      "productType": "general",
+      "labelSnapshot": {
+        "source": "openfoodfacts",
+        "offLastModified": 1795915064,
+        "basis": "per100g",
+        "servingSize": {
+          "text": "170.0g",
+          "value": 170.0,
+          "unit": "g"
+        },
+        "nutrients": {
+          "energy": {
+            "value": 52.941,
+            "source": "off"
+          },
+          "sugarsTotal": {
+            "value": 2.941,
+            "source": "off"
+          },
+          "sugarsAdded": {
+            "value": 0,
+            "source": "manual"
+          },
+          "saturatedFat": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "sodium": {
+            "value": 24.118,
+            "source": "off"
+          },
+          "totalFat": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "transFat": null,
+          "totalCarbs": {
+            "value": 2.941,
+            "source": "off"
+          },
+          "fiber": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "protein": {
+            "value": 10.588,
+            "source": "off"
+          }
+        },
+        "ingredientsText": "grade A pasteurized skimmed milk, live active yogurt cultures (L. bulgaricus, S. thermophilus, L. acidophilus, bifidus, L. casei)",
+        "allergensOff": [
+          "milk"
+        ],
+        "nova": {
+          "status": "official",
+          "group": 1
+        },
+        "corrections": {
+          "reason": "OFF listed 2.6 g added sugars; US label shows 0 g added (sugar is lactose).",
+          "changes": [
+            {
+              "field": "sugarsAdded",
+              "from": 2.648,
+              "to": 0
+            }
+          ],
+          "approvedBy": "author"
+        }
+      }
+    },
+    {
+      "id": "G09",
+      "description": "100% whole wheat bread",
+      "expectedScore": {
+        "min": 65,
+        "max": 85
+      },
+      "rationale": "Whole grain and fiber, some sodium.",
+      "candidate": {
+        "upc": "0014100085997",
+        "name": "Whole Grain 100% Whole Wheat Bread",
+        "brand": "Pepperidge Farm",
+        "status": "approved"
+      },
+      "categoryId": "bread",
+      "productType": "general",
+      "labelSnapshot": {
+        "source": "openfoodfacts",
+        "offLastModified": 1771685092,
+        "basis": "per100g",
+        "servingSize": {
+          "text": "1 slice (43 g)",
+          "value": 43.0,
+          "unit": "g"
+        },
+        "nutrients": {
+          "energy": {
+            "value": 279.07,
+            "source": "off"
+          },
+          "sugarsTotal": {
+            "value": 9.302,
+            "source": "off"
+          },
+          "sugarsAdded": {
+            "value": 6.977,
+            "source": "off"
+          },
+          "saturatedFat": {
+            "value": 1.163,
+            "source": "off"
+          },
+          "sodium": {
+            "value": 313.953,
+            "source": "off"
+          },
+          "totalFat": {
+            "value": 3.488,
+            "source": "off"
+          },
+          "transFat": null,
+          "totalCarbs": {
+            "value": 48.837,
+            "source": "off"
+          },
+          "fiber": {
+            "value": 6.977,
+            "source": "off"
+          },
+          "protein": {
+            "value": 11.628,
+            "source": "off"
+          }
+        },
+        "ingredientsText": "whole wheat flour, water, whole wheat, wheat gluten, sugar, yeast, molasses, soybean oil, contains 2% or less of: sugarcane fiber, salt, calcium propionate and sorbic acid to extend freshness, monoglycerides, datem, soy lecithin, whey (milk)*,",
+        "allergensOff": [
+          "gluten",
+          "milk",
+          "soybeans"
+        ],
+        "nova": {
+          "status": "official",
+          "group": 4
+        }
+      }
+    },
+    {
+      "id": "G10",
+      "description": "White sandwich bread",
+      "expectedScore": {
+        "min": 35,
+        "max": 55
+      },
+      "rationale": "Refined flour, dough conditioners, sodium.",
+      "candidate": {
+        "upc": "0072250013482",
+        "name": "Classic White Enriched Bread",
+        "brand": "Wonder",
+        "status": "approved"
+      },
+      "categoryId": "bread",
+      "productType": "general",
+      "labelSnapshot": {
+        "source": "openfoodfacts",
+        "offLastModified": 1772129855,
+        "basis": "per100g",
+        "servingSize": {
+          "text": "2 ONZ (57 g)",
+          "value": 57.0,
+          "unit": "g"
+        },
+        "nutrients": {
+          "energy": {
+            "value": 246.0,
+            "source": "off"
+          },
+          "sugarsTotal": {
+            "value": 8.8,
+            "source": "manual"
+          },
+          "sugarsAdded": {
+            "value": 8.8,
+            "source": "manual"
+          },
+          "saturatedFat": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "sodium": {
+            "value": 316.0,
+            "source": "off"
+          },
+          "totalFat": {
+            "value": 2.63,
+            "source": "off"
+          },
+          "transFat": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "totalCarbs": {
+            "value": 50.88,
+            "source": "off"
+          },
+          "fiber": {
+            "value": 3.5,
+            "source": "off"
+          },
+          "protein": {
+            "value": 7.02,
+            "source": "off"
+          }
+        },
+        "ingredientsText": "Unbleached enriched flour (wheat flour, malted barley flour, niacin, reduced iron, thiamin mononitrate, riboflavin, folic acid), water, high fructose corn syrup, yeast, contains 2% or less of each of the following: calcium carbonate soybean oil, wheat gluten, salt, dough conditioners (contains one or more of the following: sodium stearoyl lactylate, calcium, stearoyl lactylate, monoglycerides, mono - and diglycerides, distilled monoglycerides, calcium peroxide, calcium iodate, datem, ethoxylated mono-and diglycerides, enzymes, ascorbic acid), vinegar, monocalcium phosphate, yeast extract, modified corn starch, sucrose, sugar, soy lecithin, cholecalciferol (vitamin d3), soy flour, ammonium sulfate, calcium sulfate, calcium propionate (to retard spoilage).",
+        "allergensOff": [
+          "gluten",
+          "soybeans"
+        ],
+        "nova": {
+          "status": "official",
+          "group": 4
+        },
+        "corrections": {
+          "reason": "OFF added sugars (11.9) exceeded total sugars (8.77), which is impossible; label: 5 g total and 5 g added per 57 g.",
+          "changes": [
+            {
+              "field": "sugarsTotal",
+              "from": 8.77,
+              "to": 8.8
+            },
+            {
+              "field": "sugarsAdded",
+              "from": 11.908,
+              "to": 8.8
+            }
+          ],
+          "approvedBy": "author"
+        }
+      }
+    },
+    {
+      "id": "G11",
+      "description": "\"Made with whole grain\" crackers",
+      "expectedScore": {
+        "min": 30,
+        "max": 50
+      },
+      "rationale": "Refined flour first; the whole-grain claim is misleading.",
+      "candidate": {
+        "upc": "0044000054953",
+        "name": "Premium Whole Grain Saltine Crackers",
+        "brand": "Nabisco",
+        "status": "approved"
+      },
+      "categoryId": "crackers",
+      "productType": "general",
+      "labelSnapshot": {
+        "source": "openfoodfacts",
+        "offLastModified": 1735423836,
+        "basis": "per100g",
+        "servingSize": {
+          "text": "5 crackers (16 g)",
+          "value": 16.0,
+          "unit": "g"
+        },
+        "nutrients": {
+          "energy": {
+            "value": 438.0,
+            "source": "off"
+          },
+          "sugarsTotal": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "sugarsAdded": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "saturatedFat": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "sodium": {
+            "value": 781.25,
+            "source": "off"
+          },
+          "totalFat": {
+            "value": 12.5,
+            "source": "off"
+          },
+          "transFat": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "totalCarbs": {
+            "value": 75.0,
+            "source": "off"
+          },
+          "fiber": {
+            "value": 3.119,
+            "source": "off"
+          },
+          "protein": {
+            "value": 6.25,
+            "source": "off"
+          }
+        },
+        "ingredientsText": "unbleached enriched flour (wheat flour, niacin, reduced iron, thiamine mononitrate {vitamin b1}, riboflavin {vitamin b2}, folic acid), whole grain wheat flour, canola oil, palm oil, refiner's syrup, sea salt, baking soda, malted barley flour, calcium carbonate, potassium bicarbonate, salt, yeast,",
+        "allergensOff": [
+          "gluten"
+        ],
+        "nova": {
+          "status": "official",
+          "group": 3
+        }
+      },
+      "notes": "Enriched (refined) flour is listed before whole grain wheat flour."
+    },
+    {
+      "id": "G12",
+      "description": "Regular cola",
+      "expectedScore": {
+        "min": 1,
+        "max": 15
+      },
+      "rationale": "Pure added sugar, caramel color, no nutritional value.",
+      "candidate": {
+        "upc": "0049000050103",
+        "name": "Coca-Cola (12 fl oz)",
+        "brand": "Coca-Cola",
+        "status": "approved"
+      },
+      "categoryId": "soft_drinks",
+      "productType": "beverage",
+      "labelSnapshot": {
+        "source": "openfoodfacts",
+        "offLastModified": 1792089564,
+        "basis": "per100ml",
+        "servingSize": {
+          "text": "12 fl oz (360 ml)",
+          "value": 360.0,
+          "unit": "ml"
+        },
+        "nutrients": {
+          "energy": {
+            "value": 38.889,
+            "source": "off"
+          },
+          "sugarsTotal": {
+            "value": 10.833,
+            "source": "off"
+          },
+          "sugarsAdded": {
+            "value": 10.833,
+            "source": "off"
+          },
+          "saturatedFat": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "sodium": {
+            "value": 12.5,
+            "source": "off"
+          },
+          "totalFat": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "transFat": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "totalCarbs": {
+            "value": 10.833,
+            "source": "off"
+          },
+          "fiber": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "protein": {
+            "value": 0.0,
+            "source": "off"
+          }
+        },
+        "ingredientsText": "CARBONATED WATER HIGH FRUCTOSE CORN SYRUP CARAMEL COLOR PHOSPHORIC ACID, NATURAL FLAVORS, CAFFEINE CAFFEINE CONTENT:34 mg/12fl oz",
+        "allergensOff": [],
+        "nova": {
+          "status": "official",
+          "group": 4
+        }
+      },
+      "notes": "OFF ingredient text is missing commas between the first ingredients; kept verbatim as a parser stress test."
+    },
+    {
+      "id": "G13",
+      "description": "Diet cola",
+      "expectedScore": {
+        "min": 25,
+        "max": 45
+      },
+      "rationale": "No sugar, but artificial sweeteners and fully ultra-processed.",
+      "candidate": {
+        "upc": "0049000050110",
+        "name": "Diet Coke (2 L)",
+        "brand": "Coca-Cola",
+        "status": "approved"
+      },
+      "categoryId": "soft_drinks",
+      "productType": "beverage",
+      "labelSnapshot": {
+        "source": "openfoodfacts",
+        "offLastModified": 1780286050,
+        "basis": "per100ml",
+        "servingSize": {
+          "text": "1 serving (12 fl oz)",
+          "value": 354.882,
+          "unit": "ml"
+        },
+        "nutrients": {
+          "energy": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "sugarsTotal": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "sugarsAdded": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "saturatedFat": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "sodium": {
+            "value": 11.271,
+            "source": "off"
+          },
+          "totalFat": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "transFat": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "totalCarbs": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "fiber": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "protein": {
+            "value": 0.0,
+            "source": "off"
+          }
+        },
+        "ingredientsText": "carbonated water, caramel color, aspartame, phosphoric acid, potassium benzoate, natural flavors, citric acid, caffeine",
+        "allergensOff": [],
+        "nova": {
+          "status": "official",
+          "group": 4
+        }
+      }
+    },
+    {
+      "id": "G14",
+      "description": "Plain sparkling water",
+      "expectedScore": {
+        "min": 90,
+        "max": 100
+      },
+      "rationale": "Just water and carbonation.",
+      "candidate": {
+        "upc": "0071537001204",
+        "name": "Seltzer Water, Original",
+        "brand": "Polar",
+        "status": "approved"
+      },
+      "categoryId": null,
+      "productType": "beverage",
+      "labelSnapshot": {
+        "source": "openfoodfacts",
+        "offLastModified": 1754741951,
+        "basis": "per100ml",
+        "servingSize": {
+          "text": "1 can (355 ml)",
+          "value": 355.0,
+          "unit": "ml"
+        },
+        "nutrients": {
+          "energy": {
+            "value": 0,
+            "source": "manual"
+          },
+          "sugarsTotal": {
+            "value": 0,
+            "source": "manual"
+          },
+          "sugarsAdded": {
+            "value": 0,
+            "source": "manual"
+          },
+          "saturatedFat": {
+            "value": 0,
+            "source": "manual"
+          },
+          "sodium": {
+            "value": 0,
+            "source": "manual"
+          },
+          "totalFat": {
+            "value": 0,
+            "source": "manual"
+          },
+          "transFat": {
+            "value": 0,
+            "source": "manual"
+          },
+          "totalCarbs": {
+            "value": 0,
+            "source": "manual"
+          },
+          "fiber": {
+            "value": 0,
+            "source": "manual"
+          },
+          "protein": {
+            "value": 0,
+            "source": "manual"
+          }
+        },
+        "ingredientsText": "CARBONATED WATER",
+        "allergensOff": [],
+        "nova": {
+          "status": "official",
+          "group": 1
+        },
+        "corrections": {
+          "reason": "OFF left sugars, fat, sodium and fiber missing; label shows 0 for every nutrient.",
+          "changes": [
+            {
+              "field": "energy",
+              "from": 0.0,
+              "to": 0
+            },
+            {
+              "field": "sugarsTotal",
+              "from": null,
+              "to": 0
+            },
+            {
+              "field": "sugarsAdded",
+              "from": null,
+              "to": 0
+            },
+            {
+              "field": "saturatedFat",
+              "from": null,
+              "to": 0
+            },
+            {
+              "field": "sodium",
+              "from": null,
+              "to": 0
+            },
+            {
+              "field": "totalFat",
+              "from": 0.0,
+              "to": 0
+            },
+            {
+              "field": "transFat",
+              "from": null,
+              "to": 0
+            },
+            {
+              "field": "totalCarbs",
+              "from": 0.0,
+              "to": 0
+            },
+            {
+              "field": "fiber",
+              "from": null,
+              "to": 0
+            },
+            {
+              "field": "protein",
+              "from": 0.0,
+              "to": 0
+            }
+          ],
+          "approvedBy": "author"
+        }
+      }
+    },
+    {
+      "id": "G15",
+      "description": "100% orange juice",
+      "expectedScore": {
+        "min": 40,
+        "max": 60
+      },
+      "rationale": "Natural but high free sugar and no fiber.",
+      "candidate": {
+        "upc": "0048500018316",
+        "name": "Pure Premium Orange Juice Grovestand Lots of Pulp",
+        "brand": "Tropicana",
+        "status": "approved"
+      },
+      "categoryId": "juices",
+      "productType": "beverage",
+      "labelSnapshot": {
+        "source": "openfoodfacts",
+        "offLastModified": 1749327395,
+        "basis": "per100ml",
+        "servingSize": {
+          "text": "8 OZA (240 ml)",
+          "value": 240.0,
+          "unit": "ml"
+        },
+        "nutrients": {
+          "energy": {
+            "value": 46.0,
+            "source": "off"
+          },
+          "sugarsTotal": {
+            "value": 9.17,
+            "source": "off"
+          },
+          "sugarsAdded": {
+            "value": 0,
+            "source": "manual"
+          },
+          "saturatedFat": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "sodium": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "totalFat": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "transFat": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "totalCarbs": {
+            "value": 10.83,
+            "source": "off"
+          },
+          "fiber": {
+            "value": 0,
+            "source": "manual"
+          },
+          "protein": {
+            "value": 0.83,
+            "source": "off"
+          }
+        },
+        "ingredientsText": "100% ORANGE JUICE",
+        "allergensOff": [],
+        "nova": {
+          "status": "official",
+          "group": 1
+        },
+        "corrections": {
+          "reason": "OFF left added sugars and fiber missing; US label shows 0 g added sugars and 0 g fiber.",
+          "changes": [
+            {
+              "field": "sugarsAdded",
+              "from": null,
+              "to": 0
+            },
+            {
+              "field": "fiber",
+              "from": null,
+              "to": 0
+            }
+          ],
+          "approvedBy": "author"
+        }
+      }
+    },
+    {
+      "id": "G16",
+      "description": "Frozen pepperoni pizza",
+      "expectedScore": {
+        "min": 5,
+        "max": 25
+      },
+      "rationale": "Very high sodium and saturated fat, processed meat, many additives.",
+      "candidate": {
+        "upc": "0071921050498",
+        "name": "Deep Dish Pepperoni Pizza",
+        "brand": "DiGiorno",
+        "status": "approved"
+      },
+      "categoryId": "frozen_meals",
+      "productType": "general",
+      "labelSnapshot": {
+        "source": "openfoodfacts",
+        "offLastModified": 1712478738,
+        "basis": "per100g",
+        "servingSize": {
+          "text": "0.5 PIZZA (106 g)",
+          "value": 106.0,
+          "unit": "g"
+        },
+        "nutrients": {
+          "energy": {
+            "value": 283.0,
+            "source": "off"
+          },
+          "sugarsTotal": {
+            "value": 3.77,
+            "source": "off"
+          },
+          "sugarsAdded": null,
+          "saturatedFat": {
+            "value": 6.6,
+            "source": "off"
+          },
+          "sodium": {
+            "value": 443.0,
+            "source": "off"
+          },
+          "totalFat": {
+            "value": 16.04,
+            "source": "off"
+          },
+          "transFat": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "totalCarbs": {
+            "value": 24.53,
+            "source": "off"
+          },
+          "fiber": {
+            "value": 0.9,
+            "source": "off"
+          },
+          "protein": {
+            "value": 11.32,
+            "source": "off"
+          }
+        },
+        "ingredientsText": "Water, enriched wheat flour (wheat flour niacin, reduced iron, thiamin mononitrate, riboflavin, folic acid), low-moisture part-skim mozzarella cheese with modified food starch (low-moisture part-skim mozzarella cheese [milk, cheese cultures, salt, enzymes], modified food starch, nonfat milk, natural flavors, annatto [color]), low-moisture part-skim mozzarella cheese (part-skim milk, cheese cultures, salt, enzymes), tomato paste, pepperoni (pork, beef, salt, spices, dextrose, lactic acid starter culture, oleoresin of paprika, flavoring, sodium ascorbate, natural smoke flavor, sodium nitrite, bha, bht, citric acid), shortening (canola oil, palm oil, hydrogenated soybean oil and phytosterol esters), shortening (palm oil, natural butter flavor, beta carotene [color]), contains less than 2% of yeast, bread crumbs (bleached wheat flour, yeast, sugar, salt), vegetable oil (soybean oil), spice blend (sugar, spices, salt, dried garlic, l-glutamic acid, konjac gum, modified food starch, citric acid), dough conditioner (whey, l-cysteine), sugar, salt, guar, mono-and diglycerides, dough conditioner (wheat flour, enzymes), sucralose.",
+        "allergensOff": [
+          "beef",
+          "gluten",
+          "milk",
+          "pork",
+          "soybeans"
+        ],
+        "nova": {
+          "status": "official",
+          "group": 4
+        }
+      },
+      "notes": "OFF values kept as-is by author decision (added sugars missing). Pepperoni contains sodium nitrite, BHA, BHT; shortening contains fully hydrogenated soybean oil (not a PHO)."
+    },
+    {
+      "id": "G17",
+      "description": "Natural peanut butter",
+      "expectedScore": {
+        "min": 60,
+        "max": 80
+      },
+      "rationale": "Whole food, calorie-dense but healthy fats and protein.",
+      "candidate": {
+        "upc": "0051500068243",
+        "name": "Natural Peanut Butter Creamy",
+        "brand": "Smucker's",
+        "status": "approved"
+      },
+      "categoryId": "nut_butters",
+      "productType": "fats_nuts",
+      "labelSnapshot": {
+        "source": "openfoodfacts",
+        "offLastModified": 1792410533,
+        "basis": "per100g",
+        "servingSize": {
+          "text": "2 tbsp (32 g)",
+          "value": 32.0,
+          "unit": "g"
+        },
+        "nutrients": {
+          "energy": {
+            "value": 593.75,
+            "source": "off"
+          },
+          "sugarsTotal": {
+            "value": 6.25,
+            "source": "off"
+          },
+          "sugarsAdded": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "saturatedFat": {
+            "value": 9.375,
+            "source": "off"
+          },
+          "sodium": {
+            "value": 343.75,
+            "source": "off"
+          },
+          "totalFat": {
+            "value": 50.0,
+            "source": "off"
+          },
+          "transFat": null,
+          "totalCarbs": {
+            "value": 21.875,
+            "source": "off"
+          },
+          "fiber": {
+            "value": 9.375,
+            "source": "off"
+          },
+          "protein": {
+            "value": 25.0,
+            "source": "off"
+          }
+        },
+        "ingredientsText": "Peanuts, Salt",
+        "allergensOff": [
+          "peanuts"
+        ],
+        "nova": {
+          "status": "official",
+          "group": 3
+        }
+      }
+    },
+    {
+      "id": "G18",
+      "description": "Sweetened vanilla oat milk",
+      "expectedScore": {
+        "min": 25,
+        "max": 45
+      },
+      "rationale": "Added sugar in a drink, processed, low protein.",
+      "candidate": {
+        "upc": "0036632071224",
+        "name": "Oatmilk, Vanilla",
+        "brand": "Silk",
+        "status": "approved"
+      },
+      "categoryId": "plant_milks",
+      "productType": "beverage",
+      "labelSnapshot": {
+        "source": "openfoodfacts",
+        "offLastModified": 1718831526,
+        "basis": "per100ml",
+        "servingSize": {
+          "text": "1 cup (240 ml)",
+          "value": 240.0,
+          "unit": "ml"
+        },
+        "nutrients": {
+          "energy": {
+            "value": 45.833,
+            "source": "off"
+          },
+          "sugarsTotal": {
+            "value": 2.917,
+            "source": "off"
+          },
+          "sugarsAdded": null,
+          "saturatedFat": {
+            "value": 0.208,
+            "source": "off"
+          },
+          "sodium": {
+            "value": 41.667,
+            "source": "off"
+          },
+          "totalFat": {
+            "value": 2.083,
+            "source": "off"
+          },
+          "transFat": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "totalCarbs": {
+            "value": 6.25,
+            "source": "off"
+          },
+          "fiber": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "protein": {
+            "value": 0.417,
+            "source": "off"
+          }
+        },
+        "ingredientsText": "oatmilk (filtered water, oat extract), cane sugar, sunflower oil, vitamin and mineral blend (calcium carbonate, vitamin a palmitate, vitamin d2, riboflavin [b2], vitamin b12), malt extract, dipotassium phosphate, sea salt, gellan gum, sunflower lecithin, locust bean gum, natural flavor, ascorbic acid (to protect freshness),",
+        "allergensOff": [],
+        "nova": {
+          "status": "official",
+          "group": 4
+        }
+      },
+      "notes": "Added sugars intentionally left unknown (unknown-added-sugar test case); N-SUGAR uses the total-sugars fallback.",
+      "expectations": [
+        {
+          "ruleId": "C-BEV-SWEET",
+          "applies": true,
+          "reason": "Sugary-drink cap must trigger from \"cane sugar\" in the ingredient list even though sugarsAdded is unknown (author requirement)."
+        }
+      ]
+    },
+    {
+      "id": "G19",
+      "description": "Unsweetened almond milk",
+      "expectedScore": {
+        "min": 60,
+        "max": 80
+      },
+      "rationale": "Low in everything, but thickeners and little nutrition.",
+      "candidate": {
+        "upc": "0041570054130",
+        "name": "Almond Breeze Unsweetened Original",
+        "brand": "Blue Diamond",
+        "status": "approved"
+      },
+      "categoryId": "plant_milks",
+      "productType": "beverage",
+      "labelSnapshot": {
+        "source": "openfoodfacts",
+        "offLastModified": 1786209567,
+        "basis": "per100ml",
+        "servingSize": {
+          "text": "1 portion (1 cup)",
+          "value": 240.0,
+          "unit": "ml"
+        },
+        "nutrients": {
+          "energy": {
+            "value": 12.5,
+            "source": "off"
+          },
+          "sugarsTotal": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "sugarsAdded": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "saturatedFat": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "sodium": {
+            "value": 70.833,
+            "source": "off"
+          },
+          "totalFat": {
+            "value": 1.042,
+            "source": "off"
+          },
+          "transFat": null,
+          "totalCarbs": {
+            "value": 0.417,
+            "source": "off"
+          },
+          "fiber": {
+            "value": 0.417,
+            "source": "off"
+          },
+          "protein": {
+            "value": 0.417,
+            "source": "off"
+          }
+        },
+        "ingredientsText": "ALMONDMILK (FILTERED WATER, ALMONDS), CALCIUM CARBONATE, SEA SALT, POTASSIUM CITRATE, SUNFLOWER LECITHIN, GELLAN GUM, NATURAL FLAVORS, D ALPHA TOCOPHEROL (NATURAL VITAMIN E).",
+        "allergensOff": [
+          "nuts"
+        ],
+        "nova": {
+          "status": "official",
+          "group": 4
+        }
+      }
+    },
+    {
+      "id": "G20",
+      "description": "Extra-virgin olive oil",
+      "expectedScore": {
+        "min": 65,
+        "max": 85
+      },
+      "rationale": "Pure fat but healthy fats, minimally processed.",
+      "candidate": {
+        "upc": "0850687100056",
+        "name": "Global Medium Extra Virgin Olive Oil",
+        "brand": "California Olive Ranch",
+        "status": "approved"
+      },
+      "categoryId": null,
+      "productType": "fats_nuts",
+      "labelSnapshot": {
+        "source": "openfoodfacts",
+        "offLastModified": 1771024815,
+        "basis": "per100g",
+        "servingSize": {
+          "text": "1 Tbsp (15 ml)",
+          "value": 15.0,
+          "unit": "g"
+        },
+        "nutrients": {
+          "energy": {
+            "value": 867.0,
+            "source": "off"
+          },
+          "sugarsTotal": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "sugarsAdded": null,
+          "saturatedFat": {
+            "value": 13.33,
+            "source": "off"
+          },
+          "sodium": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "totalFat": {
+            "value": 93.33,
+            "source": "off"
+          },
+          "transFat": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "totalCarbs": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "fiber": {
+            "value": 0.0,
+            "source": "off"
+          },
+          "protein": {
+            "value": 0.0,
+            "source": "off"
+          }
+        },
+        "ingredientsText": "Extra virgin olive oil.",
+        "allergensOff": [],
+        "nova": {
+          "status": "official",
+          "group": 2
+        }
+      }
+    }
+  ]
+}

@@ -214,3 +214,27 @@ Items marked **[author: …]** must be completed or verified by the author. Scre
 - **Rejected / changed:** Departed from the report's §8 by keeping penalties for avoid/revoked; departed from its "limit" tier for sugar alcohols. **[author: reasoning]**
 - **Verification:** The 10 claims are **not yet verified**; tracked in `docs/research/verification-checklist.md`. No dictionary entries may use them until checked. **[author]**
 - **Lesson:** The deep-research report was well structured but mixed confirmed facts with unverifiable dates and possibly wrong secondary ratings, and its citations were domain names only. Cross-checking with a second model caught these, but only primary sources can settle them. The report's own recommendation also conflicted with the author's preference, which had to be decided explicitly rather than silently merged.
+
+### AI-0014: 2026-12-06: Pick real products for the 20 golden fixtures
+- **Tool:** Claude Code (CLI)
+- **Model:** Claude Opus 5.5
+- **Phase / story:** Phase 1 / golden fixtures (SPEC §5.10)
+- **Prompt(s):**
+  1. The author's 20 expected score ranges with a one-line rationale each: "Store my rationale with each fixture. For each product, pick one real US product with a UPC from Open Food Facts that matches the description and show me name + UPC + key label data for approval. Don't write scoring code yet."
+  2. "All 20 picks approved. Apply your label corrections… add the per-100 g label snapshots, mark all fixtures approved, add the AI-0014 entry…, then commit and push. Still no scoring code."
+- **Screenshot(s):** `screenshots/AI-0014-fixture-picks.png`, `screenshots/AI-0014-approval.png` **[author: verify]**
+- **Output summary:** Claude queried Open Food Facts with throwaway scripts (generic User-Agent, no personal data, paced for rate limits). It showed a table of 20 US products with UPC, per-100 g nutrients and notable ingredients. It saved `tests/fixtures/golden/golden-products.json` with the author's ranges and rationales verbatim, then (after approval) per-100 g/ml label snapshots, category, product type, and notes.
+  - **Open Food Facts reliability:** the legacy search endpoint returned **HTTP 503 (Service Temporarily Unavailable)** for many queries, even with 7 → 25 s pauses. Claude switched to the newer search service (`search.openfoodfacts.org`, which ignored the US filter) plus direct product lookups by UPC.
+  - **Data errors caught in Open Food Facts records:**
+    - Fage Total 0% listed 2.6 g added sugar (label: 0 g; the sugar is lactose).
+    - Wonder listed added sugar (11.9) greater than total sugar (8.77), which is impossible.
+    - Polar Seltzer and Tropicana OJ had sugar, sodium, fiber (and added sugar for OJ) missing, not zero.
+    - Unit errors in rejected candidates: Kroger seltzer sodium "15 g/100 g" and Oatly sodium "41.7 g/100 g" (mg values in a g field).
+    - Coca-Cola's ingredient text is missing commas.
+    - DiGiorno sodium looked low for the rationale; the author kept the Open Food Facts values.
+  - Initial weak candidates were replaced: Fage (no sugar/ingredient data), Wegmans seltzer (no data), and Planet Oat vanilla (no ingredients, little sugar).
+- **Decisions (author):** all 20 picks approved; corrections applied for Fage, Wonder, Polar, Tropicana (marked `source: "manual"` with the old value recorded); DiGiorno kept as-is; Silk's added sugar left unknown on purpose, with an explicit expectation that `C-BEV-SWEET` still triggers from "cane sugar" in the ingredient list. That expectation was written into SPEC as clarification D26 (no rules change).
+- **Accepted:** **[author]**
+- **Rejected / changed:** **[author]**
+- **Verification:** Every label correction is from the author's check of the package label. **[author: confirm you checked labels]**
+- **Lesson:** Open, crowd-sourced data needs a human check before it becomes test truth: 4 of 20 chosen records had wrong or missing label values, and two rejected candidates had unit errors. Unknown values had to stay unknown unless the label showed otherwise.

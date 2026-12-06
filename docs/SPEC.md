@@ -365,7 +365,7 @@ Maximum bonus: +28.
 | `P-ADDITIVE` | Per **avoid**-tier additive | **−8** each + warning showing the evidence level |
 | `P-ADDITIVE-CAP` | Avoid-tier total exceeds **−30** | Line bringing the avoid total back to −30 |
 | `P-REVOKED` | Ingredient **revoked by FDA** (`regulatoryStatus: "revoked"`, e.g., BVO, Red No. 3) **or no longer GRAS** (`"no_longer_gras"`, e.g., partially hydrogenated oils) | **−25** each, **outside the −30 cap** (always applied in full) + strong red banner |
-| `C-BEV-SWEET` | Beverage containing added sugars, **sugars from fruit juice** (100 % juice, juice concentrate; WHO counts these as free sugars, D22), or any sweetener. Lactose in plain dairy milk does not count | Score **capped at 60** |
+| `C-BEV-SWEET` | Beverage containing added sugars, **sugars from fruit juice** (100 % juice, juice concentrate; WHO counts these as free sugars, D22), or any sweetener. Lactose in plain dairy milk does not count. Detected from `sugarsAdded` > 0 **or** from an added-sugar/juice/sweetener ingredient in the list (e.g., "cane sugar"), so it also applies when `sugarsAdded` is unknown (D26) | Score **capped at 60** |
 | `C-BEV-OTHER` | Any beverage that is not plain water / unsweetened tea / black coffee / plain milk | Capped at 85 |
 | _(water)_ | Plain water, **still or carbonated** (unflavored, no additives; incl. sparkling water / seltzer, D21) | No special rule: it has no penalties and is exempt from beverage caps, so it scores 100 through the normal pipeline |
 
@@ -640,6 +640,7 @@ scripts/               # seed import, category averages, docs/SCORING.md generat
 | D23 | Plant-milk protein exception | `B-PROTEIN` for beverages stays dairy and soy milk only | User |
 | D24 | Sugar alcohols | Caution-tier additives (0 points + digestive warning); `N-SWEETENER` stays beverage-only. Note: the research report lists sorbitol/maltitol as "limit"; the author chose caution so they get a visible warning | User |
 | D25 | Rules version | Bumped **0.1.0 → 0.2.0** for D18, D19, D21–D24 (no golden fixtures exist yet, so none to update) | User |
+| D26 | `C-BEV-SWEET` detection | The cap triggers from the nutrient value **or** from the ingredient list, so an unknown `sugarsAdded` doesn't bypass it. Clarifies the existing "beverage containing added sugars" wording; no behavior change, so no `rulesVersion` bump. Golden fixture G18 (Silk vanilla oat milk, added sugars unknown) asserts it | User |
 
 **Rejected review suggestions** (all: *out of scope for a 1-week course project*):
 
