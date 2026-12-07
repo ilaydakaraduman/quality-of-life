@@ -31,6 +31,8 @@ export interface Rules {
   /** Profile adjustments, pipeline step 5 (§5.6). Factors apply to the original general line. */
   profile: {
     diabeticSugarFactor: number;
+    /** Drinks: PR-SUGAR uses the sugar penalty on total sugars, not only added sugars (D38). */
+    diabeticBeverageTotalSugars: boolean;
     diabeticNetCarb: Anchors;
     diabeticFiberFactor: number;
     lowSodiumFactor: number;
@@ -50,6 +52,7 @@ export type Band = "Excellent" | "Good" | "Fair" | "Poor" | "Very Poor";
  * v0.3.4 (D35): adds the claim checker (claims never affect the score); no point values changed.
  * v0.3.5 (D36): fiber claim thresholds from the 28 g Daily Value; no point values changed.
  * v0.4.0 (D37): personal score (profile adjustments, step 5); the general score is unchanged.
+ * v0.4.1 (D38): diabetic PR-SUGAR for drinks uses total sugars; the general score is unchanged.
  */
 export const RULES_V0_4_0: Rules = {
   version: RULES_VERSION,
@@ -91,6 +94,7 @@ export const RULES_V0_4_0: Rules = {
   ],
   profile: {
     diabeticSugarFactor: 0.5, // PR-SUGAR = 0.5 × N-SUGAR (sugar × 1.5)
+    diabeticBeverageTotalSugars: true, // drinks: 0.5 × penalty on total sugars (D38)
     diabeticNetCarb: [
       [10, 0],
       [50, -10],

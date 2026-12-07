@@ -89,6 +89,41 @@ describe("diabetic (§5.6)", () => {
   });
 });
 
+describe("diabetic drinks use total sugars (D38)", () => {
+  const drink = (v: NutrientValues, ingredients = "water, orange juice") =>
+    run({ energy: 0, ...v }, { type: "beverage", ingredients }, diabetic);
+
+  it("PR-SUGAR = 0.5 × the drink sugar penalty on TOTAL sugars (juice sugar counts)", () => {
+    const r = drink({ sugarsTotal: 7.5, sugarsAdded: 0 });
+    expect(generalLine(r, "N-SUGAR").points).toBe(0); // general score still uses added sugars
+    expect(line(r, "PR-SUGAR")).toMatchObject({ status: "applied", points: -22.5 }); // 0.5 × −45
+    expect(line(r, "PR-SUGAR")!.label).toMatch(/total sugars/i);
+    invariant(r);
+  });
+
+  it("when added = total, the line is the same as before", () => {
+    expect(line(drink({ sugarsTotal: 7.5, sugarsAdded: 7.5 }, "water, sugar"), "PR-SUGAR")!.points).toBe(-22.5);
+  });
+
+  it("falls back to the added-sugar line, labeled, when total sugars are unknown", () => {
+    const l = line(drink({ sugarsTotal: null, sugarsAdded: 7.5 }, "water, sugar"), "PR-SUGAR")!;
+    expect(l).toMatchObject({ status: "applied", points: -22.5 });
+    expect(l.label).toMatch(/total sugars unknown; added sugars used/i);
+  });
+
+  it("non-drinks keep 0.5 × N-SUGAR (added sugars)", () => {
+    const r = run({ sugarsTotal: 30, sugarsAdded: 5 }, {}, diabetic);
+    expect(generalLine(r, "N-SUGAR").points).toBe(0);
+    expect(line(r, "PR-SUGAR")!.points).toBe(0);
+  });
+
+  it("the general score of a drink never changes", () => {
+    const v = { sugarsTotal: 9.17, sugarsAdded: 0, energy: 46 };
+    const o = { type: "beverage" as const, ingredients: "100% pure squeezed orange juice" };
+    expect(run(v, o, diabetic).general).toEqual(score(makeProduct(v, o)).general);
+  });
+});
+
 describe("low-sodium (§5.6)", () => {
   it("PR-SODIUM = 0.5 × the original N-SODIUM points", () => {
     const r = run({ sodium: 600 }, {}, profile(["low_sodium"]));

@@ -135,12 +135,37 @@ function netCarbLine(product: NormalizedProduct, rules: Rules): BreakdownLine {
   return prLine("PR-NETCARB", label, round1(interpolate(net, rules.profile.diabeticNetCarb)), key);
 }
 
+/**
+ * PR-SUGAR = factor × the sugar penalty. Drinks use TOTAL sugars (juice sugar raises blood glucose like
+ * added sugar, D38); if total sugars are unknown, the added-sugar line is used and labeled.
+ */
+function diabeticSugarLine(product: NormalizedProduct, base: BreakdownLine[], rules: Rules): BreakdownLine[] {
+  const p = rules.profile;
+  const key = "profile.diabetic.sugar";
+  if (product.productType === "beverage" && p.diabeticBeverageTotalSugars) {
+    const total = per100(product.nutrients.sugarsTotal, product.servingSize);
+    if (total.kind === "value") {
+      const penalty = round1(interpolate(total.value, rules.beverage.sugar));
+      return [
+        prLine(
+          "PR-SUGAR",
+          `Diabetic: total sugars count 1.5× (${round1(total.value)} g per 100 mL)`,
+          round1(p.diabeticSugarFactor * penalty),
+          key,
+        ),
+      ];
+    }
+    return scaled(base, "N-SUGAR", "PR-SUGAR", p.diabeticSugarFactor, "Diabetic: sugar counts 1.5× (total sugars unknown; added sugars used)", key);
+  }
+  return scaled(base, "N-SUGAR", "PR-SUGAR", p.diabeticSugarFactor, "Diabetic: sugar counts 1.5×", key);
+}
+
 function profileLines(product: NormalizedProduct, presets: Set<Preset>, base: BreakdownLine[], rules: Rules): BreakdownLine[] {
   const p = rules.profile;
   const lines: BreakdownLine[] = [];
   // Multipliers per nutrient: the max over the selected presets (§5.6), applied once.
   if (presets.has("diabetic")) {
-    lines.push(...scaled(base, "N-SUGAR", "PR-SUGAR", p.diabeticSugarFactor, "Diabetic: sugar counts 1.5×", "profile.diabetic.sugar"));
+    lines.push(...diabeticSugarLine(product, base, rules));
     lines.push(netCarbLine(product, rules));
     lines.push(...scaled(base, "B-FIBER", "PR-FIBER", p.diabeticFiberFactor, "Diabetic: fiber counts 1.25×", "profile.diabetic.fiber"));
   }

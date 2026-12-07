@@ -354,3 +354,16 @@ Items marked **[author: …]** must be completed or verified by the author. Scre
 - **Rejected / changed:** **[author]**
 - **Verification:** Full suite, lint and typecheck green; personal results on the golden products reviewed by the author. **[author]**
 - **Lesson:** The SPEC's profile table looked complete but left seven real decisions open; asking first kept every rule traceable to the author instead of to the implementation.
+
+### AI-0022: 2026-12-06: Diabetic drinks use total sugars (rules v0.4.1, D38)
+- **Tool:** Claude Code (CLI)
+- **Model:** Claude Opus 5.5
+- **Phase / story:** Phase 1 / C2 personal score, SPEC §5.6 (D38)
+- **Prompt(s):** "Push. Points 2, 3 and 4 are fine as they are. Point 1 needs a rule change: for the diabetic profile, beverages use total sugars (not just added sugars) for the diabetic sugar line, because juice sugar raises blood glucose like added sugar. Record it as a decision, bump the rules version, test-first, never change my fixture ranges for the general score. Show me the new diabetic column for the drinks, commit, push, check CI. Then do the docs/SCORING.md generator."
+- **Screenshot(s):** `screenshots/AI-0022-diabetic-drinks.png` **[author: verify]**
+- **Output summary:** Claude asked which of two formulas was meant (0.5 × penalty on total sugars vs. the full penalty on total sugars) and what to do when total sugars are unknown; the author chose 0.5 × penalty on total sugars with an added-sugar fallback. Five tests were written first (two failed as expected), then `PR-SUGAR` for drinks was changed and a flag added to the rules table (rules v0.4.1). General scores and fixture ranges unchanged; Tropicana's diabetic score went from 40 to 12, the other drinks were unchanged. 751 tests, core branch coverage 98.9 %.
+- **Decisions (author):** D38 and the two clarifications above.
+- **Accepted:** **[author]**
+- **Rejected / changed:** **[author]**
+- **Verification:** Full suite, lint and typecheck green; diabetic column for the golden drinks reviewed; CI checked after push. **[author]**
+- **Lesson:** "Use total sugars" had two plausible formulas a factor of three apart for orange juice; one question settled it before any code.
