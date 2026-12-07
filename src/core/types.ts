@@ -110,6 +110,12 @@ export const claimInputSchema = z
   });
 export type ClaimInput = z.infer<typeof claimInputSchema>;
 
+/** Personal profile (SPEC C1). Stored on the device; the personal score is computed client-side (D16). */
+export const presetSchema = z.enum(["diabetic", "low_sodium", "vegan", "vegetarian", "gluten_free"]);
+export type Preset = z.infer<typeof presetSchema>;
+export const profileSchema = z.object({ presets: z.array(presetSchema), allergens: z.array(allergenSchema) });
+export type Profile = z.infer<typeof profileSchema>;
+
 export const normalizedProductSchema = z.object({
   productId: z.string().min(1),
   gtin: z.string().nullable(),

@@ -9,11 +9,12 @@ import { findUnreviewedAdditives } from "@/core/ingredients/unreviewed";
 import { detectAllergens } from "@/core/ingredients/allergens";
 import { checkClaims } from "@/core/claims/check";
 import { per100 } from "@/core/normalize/per100";
-import { normalizedProductSchema, type NormalizedProduct } from "@/core/types";
+import { normalizedProductSchema, profileSchema, type NormalizedProduct, type Profile } from "@/core/types";
 import additivesData from "@/data/additives.json";
 import { analyzeIngredients, productNova } from "./analyze";
 import { roundHalfUp, sumPoints } from "./math";
-import { RULES_V0_3_1, type Band, type Rules } from "./rules";
+import { personalResult } from "./personal";
+import { RULES_V0_4_0, type Band, type Rules } from "./rules";
 import {
   additiveLines,
   applicableCaps,
@@ -42,6 +43,8 @@ export interface ScoreOptions {
   /** Defaults to DEFAULT_ADDITIVES (verified entries only). */
   additives?: AdditiveDictionary;
   lexicon?: Lexicon;
+  /** Personal profile (C1). Omitted or empty → no personal result. */
+  profile?: Profile;
 }
 
 export function bandFor(score: number, rules: Rules): Band {
@@ -49,7 +52,7 @@ export function bandFor(score: number, rules: Rules): Band {
 }
 
 export function score(input: NormalizedProduct, options: ScoreOptions = {}): ScoreResult {
-  const rules = options.rules ?? RULES_V0_3_1;
+  const rules = options.rules ?? RULES_V0_4_0;
   const lex = options.lexicon ?? LEXICON;
   const dictionary = options.additives ?? DEFAULT_ADDITIVES;
   const product = normalizedProductSchema.parse(input); // Zod at the core boundary (§5.2.1)
@@ -116,7 +119,12 @@ export function score(input: NormalizedProduct, options: ScoreOptions = {}): Sco
     origin,
     missing,
   } as const;
-  if (missing.length > 0 || nova.status === "unknown") return { ...base, general: null };
+  const profile = options.profile === undefined ? null : profileSchema.parse(options.profile);
+  const personalFor = (general: { lines: BreakdownLine[] } | null) =>
+    profile !== null && (profile.presets.length > 0 || profile.allergens.length > 0)
+      ? { personal: personalResult(product, profile, general, allergens, rules) }
+      : {};
+  if (missing.length > 0 || nova.status === "unknown") return { ...base, general: null, ...personalFor(null) };
   const novaStatus: "official" | "estimated" = nova.status;
 
   // Steps 1–3
@@ -152,5 +160,9 @@ export function score(input: NormalizedProduct, options: ScoreOptions = {}): Sco
     });
   }
 
-  return { ...base, general: { score: clamped, band: bandFor(clamped, rules), lines } };
+  return {
+    ...base,
+    general: { score: clamped, band: bandFor(clamped, rules), lines },
+    ...personalFor({ lines }),
+  };
 }

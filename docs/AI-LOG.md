@@ -340,3 +340,17 @@ Items marked **[author: …]** must be completed or verified by the author. Scre
 - **Rejected / changed:** **[author]**
 - **Verification:** Full suite, lint and typecheck green; verdict table reviewed by the author. Tropicana sources were supplied by the author and not fetched by Claude. **[author]**
 - **Lesson:** The fixtures had no claim data at all; reading front-of-pack photos gave sourced claims, and the real labels exposed one claim (Froot Loops fiber) that the recorded nutrition data doesn't support.
+
+### AI-0021: 2026-12-06: Personal score and profile warnings (Phase 1, part 3 of 3)
+- **Tool:** Claude Code (CLI)
+- **Model:** Claude Opus 5.5
+- **Phase / story:** Phase 1 / C1–C3, SPEC §5.1 step 5, §5.6, §5.9 (D37)
+- **Prompt(s):** "Approved. Froot Loops fiber: keep the verdict based on the recorded data… Update the fiber thresholds to FDA's current 28 g Daily Value… Lock all the verdicts above in as fixture expectations. Commit, push, check CI, then go on to Part 3 (personal score), test-first. Ask me before guessing any profile rule."
+- **Screenshot(s):** `screenshots/AI-0021-profile-questions.png`, `screenshots/AI-0021-personal-table.png` **[author: verify]**
+- **Output summary:** Before writing tests, Claude asked seven questions the SPEC left open (no Health Score, unknown ingredient list, gluten-free oats, honey, vegetarian violations, net carbs without fiber, drinks) and recorded the answers as D37. Tests were written first from §5.1 step 5, §5.6, C1–C3 and D37 (184 tests incl. one per curated diet term and a fast-check property: personal = round(100 + Σ lines), 1..100, ≤ general + 5), shown failing against stubs, then implemented: `core/ingredients/diet.ts` (vegan, vegetarian, gluten-free; data in `src/data/diet-terms.json`) and `core/scoring/personal.ts` (step 5 lines, PR-LIMIT, CLAMP, warnings, verdict). `score(product, { profile })` returns `personal` only for a non-empty profile; the general score is unchanged. Profile factors live in the versioned rules table (rules v0.4.0). 746 tests total, core branch coverage 98.9 %. A table of personal results for the 20 golden products was shown for review.
+- **Decisions (author):** the seven D37 answers above.
+- **Errors fixed:** a property test passed the generator instead of the generated value (type error caught by `tsc`); unreachable branches simplified and the remaining ones covered by tests.
+- **Accepted:** **[author]**
+- **Rejected / changed:** **[author]**
+- **Verification:** Full suite, lint and typecheck green; personal results on the golden products reviewed by the author. **[author]**
+- **Lesson:** The SPEC's profile table looked complete but left seven real decisions open; asking first kept every rule traceable to the author instead of to the implementation.

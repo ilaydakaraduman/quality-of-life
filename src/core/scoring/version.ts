@@ -4,4 +4,4 @@
  * Bump this on ANY scoring rule change, and update the golden fixtures in the
  * same commit (CLAUDE.md, hard rule 3).
  */
-export const RULES_VERSION = "0.3.5" as const;
+export const RULES_VERSION = "0.4.0" as const;

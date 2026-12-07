@@ -116,7 +116,7 @@ Format: _As a [persona], I want [goal] so that [benefit]._ Acceptance criteria a
 - If total sugars were used instead of added sugars, the sugar line says so.
 - Bonuses and penalties are visually distinct and sorted by absolute impact.
 - Each rule links to a short plain-language rationale.
-- The rules version (e.g., `scoring v0.3.5`) is displayed and stored with history entries.
+- The rules version (e.g., `scoring v0.4.0`) is displayed and stored with history entries.
 
 **B3. Insufficient data.** _As any user, I want to be told when a score can't be computed reliably._
 - Given any required nutrient (energy, sugars, saturated fat, sodium) is missing, then no Health Score is shown. Instead the app shows "Not enough data" plus whatever partial checks are possible, and offers photo/manual entry.
@@ -231,10 +231,10 @@ Format: _As a [persona], I want [goal] so that [benefit]._ Acceptance criteria a
 
 ---
 
-## 5. Scoring Rules: v0.3.5 (calibrated, D28, D30, D33, D34, D35, D36)
+## 5. Scoring Rules: v0.4.0 (calibrated, D28, D30, D33, D34, D35, D36, D37)
 
 > **Hard rule:** The score is computed by a pure, deterministic TypeScript function with no network, LLM, randomness, or clock access:
-> `score(product: NormalizedProduct, profile?: Profile, rules = RULES_V0_3_1) → ScoreResult`
+> `score(product: NormalizedProduct, profile?: Profile, rules = RULES_V0_4_0) → ScoreResult`
 > All thresholds below live in a versioned rules table in code. `docs/SCORING.md` is generated from that table so docs and code cannot drift apart.
 >
 > v0.3.x numbers were calibrated against the 20 golden fixtures (§5.10, D28, D30): all fixtures are in range.
@@ -397,10 +397,10 @@ The sum of the bonus maxima (+19) describes the table; it is **not an enforced l
 
 | Profile | Adjustment |
 |---|---|
-| **Diabetic** | `PR-SUGAR` = 0.5 × original `N-SUGAR` points (i.e., sugar × 1.5). `PR-NETCARB`: net carbs (total carbs − fiber) 0 at ≤ 10 g, max −10 at ≥ 50 g per 100 g. `PR-FIBER` = 0.25 × original `B-FIBER` points. Then `PR-LIMIT` enforces personal ≤ general + 5, before round and clamp |
+| **Diabetic** | `PR-SUGAR` = 0.5 × original `N-SUGAR` points (i.e., sugar × 1.5). `PR-NETCARB`: net carbs (total carbs − fiber) 0 at ≤ 10 g, max −10 at ≥ 50 g per 100 g (per 100 mL for drinks, same numbers, D37). If fiber is unknown, total carbs are used and the line is labeled an estimate; if total carbs are unknown, the line is `unknown` (D37). `PR-FIBER` = 0.25 × original `B-FIBER` points. Then `PR-LIMIT` enforces personal ≤ general + 5, before round and clamp |
 | **Low-sodium** | `PR-SODIUM` = 0.5 × original `N-SODIUM` points |
-| **Vegan / Vegetarian** | No numeric change. Definite violation → **Avoid** banner; ambiguous → "Possibly not vegan" warning |
-| **Gluten-free** | Wheat/barley/rye/malt/triticale, or oats not labeled gluten-free → **Avoid** |
+| **Vegan / Vegetarian** | No numeric change. Definite violation → **Avoid** banner; ambiguous → "Possibly not vegan/vegetarian" warning listing the ingredients; no ingredient list → amber "Can't confirm" (D37). Vegan definite: meat, fish, shellfish, gelatin, animal fats, carmine, rennet, milk, eggs, **honey** and other bee/insect products. Vegetarian definite: meat, fish, shellfish, gelatin, animal fats, **carmine, rennet** (microbial/vegetable rennet allowed); ambiguous: natural flavors, mono- and diglycerides, enzymes, L-cysteine (D37). Lists in `src/data/diet-terms.json` |
+| **Gluten-free** | Wheat/barley/rye/malt/triticale (incl. spelt, semolina, durum, farro, bulgur, couscous, seitan, a "Contains: wheat" statement), or oats not labeled gluten-free → **Avoid**. Oats count as labeled only by ingredient wording ("gluten-free oats"); plain oats on a product with a gluten-free package claim → amber warning instead of Avoid. No ingredient list → amber "Can't confirm" (D37) |
 | **Allergens (Big 9)** | Detected → **Avoid**; "may contain" (incl. highly refined soybean/peanut oil, D34) → amber warning; caution note (coconut for tree nuts, D34) → amber warning; **unknown** → amber "Can't confirm" warning; not detected → no warning (with "check the label" note) |
 
 When profiles combine, multipliers use the **max** per nutrient, never the product, and are always applied to the original general line (diabetic + low-sodium doesn't compound). "Avoid" overrides the personal number but the general score stays visible.
@@ -445,16 +445,17 @@ Thresholds are per **serving / RACC**, as FDA defines them. Three verdicts only:
 ### 5.9 Output contract
 ```ts
 ScoreResult {
-  rulesVersion: "0.3.5";
+  rulesVersion: "0.4.0";
   productType: "general" | "beverage" | "fats_nuts";
   general: { score: number /*1..100*/; band: Band; lines: BreakdownLine[] };   // incl. CAP-* and CLAMP lines
   personal?: {
-    score: number;                       // always computed, incl. PR-*, PR-LIMIT, CLAMP lines
+    score: number | null;                // computed even when "avoid" (incl. PR-*, PR-LIMIT, CLAMP lines); null when there is no Health Score, but warnings are still computed (D37)
     display: "score" | "avoid";          // "avoid" hides the number behind the banner
     verdict: "ok" | "warn" | "avoid";
     lines: BreakdownLine[];              // general lines + profile lines
     warnings: Warning[];
-  };
+  };  // only with a non-empty profile; computed on the device (D16)
+  // Warning { kind: "allergen" | "vegan" | "vegetarian" | "gluten"; severity: "avoid" | "warn" | "info"; subject: string; message: string; items: string[] }
   allergens: { allergen: Allergen; state: "detected" | "not_detected" | "unknown"; mayContain: boolean; matches: string[]; cautions: string[] }[];  // all 9, even without a Health Score (D34)
   nova: { status: "official" | "estimated" | "unknown"; group?: 1 | 2 | 3 | 4 };
   claims: { claimId: ClaimId; verdict: "consistent" | "inconsistent" | "cant_verify"; reason: string; ruleSource: string; note?: string; text?: string }[];  // text = printed wording
@@ -478,7 +479,7 @@ BreakdownLine {
 ```
 
 ### 5.10 Testing & calibration of the engine
-- **Golden fixtures:** 20 real reference products (D13) (water, plain oats, Greek yogurt, cola, diet cola, potato chips, granola bar, protein bar, olive oil, almonds, white bread, breakfast cereal, frozen pizza, …), each with an **expected score range** agreed _before_ tuning. Rules are tuned until all fixtures pass, then frozen (current version: v0.3.5, D36). Calibration scores the fixtures with the full dictionary, including `unverified` entries (D29). A fixture range may be revised only by the author, with the old range, date, rules version and reason recorded in the fixture (`rangeRevisions`). Any later rule change bumps the version and updates fixtures in the same PR.
+- **Golden fixtures:** 20 real reference products (D13) (water, plain oats, Greek yogurt, cola, diet cola, potato chips, granola bar, protein bar, olive oil, almonds, white bread, breakfast cereal, frozen pizza, …), each with an **expected score range** agreed _before_ tuning. Rules are tuned until all fixtures pass, then frozen (current version: v0.4.0, D37). Calibration scores the fixtures with the full dictionary, including `unverified` entries (D29). A fixture range may be revised only by the author, with the old range, date, rules version and reason recorded in the fixture (`rangeRevisions`). Any later rule change bumps the version and updates fixtures in the same PR.
 - **Property-based tests (fast-check):** score always in 1..100; deterministic; `score = round(100 + Σ lines)` for general and personal scores, including capped, limited, and clamped cases; lower cap wins; unknown inputs never change the score versus a rule-disabled run; monotonicity (more sugar/sat fat/sodium never raises the score; more fiber never lowers it, holding the rest constant); profile score ≤ general + 5.
 - **Unit tests** per rule, per interpolation boundary, per claim rule, per allergen synonym, and for UPC normalization. Additive-specific: caution/limit tiers never change the score; avoid total never below −30; `P-REVOKED` is never capped; `N-TRANS` is skipped when the PHO `P-REVOKED` line applies.
 - **Dictionary data test:** every entry validates against the §5.11 schema, and every `avoid` or `revoked`/`no_longer_gras` entry has at least one **primary** source (FDA, EFSA, JECFA, WHO/IARC). A CSPI reference alone fails the test. Every source of a `verified` entry has an `accessed` date.
@@ -678,6 +679,7 @@ scripts/               # seed import, category averages, docs/SCORING.md generat
 | D34 | Allergen detection rules (rules v0.3.3) | Big 9 from curated synonyms (`src/data/allergens.json`), sub-ingredients included; "Contains:" and cross-contact statements read from the structured statement **and** the ingredient text. Highly refined **soybean and peanut oil** (FDA labeling exemption) → not detected + may contain, amber note; other allergen oils (e.g. sesame oil) stay detected. **Coconut** is not a tree nut (FDA Edition 5, 2025) → amber note only. No ingredient list (or an empty one) → every allergen unknown, except allergens named in a Contains statement. The parser now stops at cross-contact statements so they aren't scored as ingredients (version bump; no fixture score changed) | User |
 | D35 | Claim checker rules and golden claims (rules v0.3.4) | New claim rules: calorie-free (< 5 kcal/serving), unsweetened and dairy-free (labeled app heuristics), organic (always can't verify), 100 % juice, relative claims (always can't verify), amount statements checked against the per-serving label value with FDA rounding. Fage "0 % milkfat" is checked as fat-free; Smucker's "8 g protein" as good source of protein. "No added sugar" uses the added-sugar synonyms plus "syrup", not plain juice. The 20 golden fixtures carry 44 author-approved printed claims, each with a source (Open Food Facts front photo, label tag or product name; Tropicana from the Kroger page of a different size/UPC and the Tropicana brand page) and a certainty; Silk "dairy-free" dropped (no source), granola "organic" uncertain. Author expectation: saltines' whole-grain claim is inconsistent | User |
 | D36 | Fiber claim thresholds use the current Daily Value (rules v0.3.5) | "Good source of fiber" ≥ 2.8 g and "high fiber" ≥ 5.6 g per serving (10 % / 20 % of FDA's 28 g fiber DV, 2016 Nutrition Facts rule), replacing 2.5 g / 5 g from the old 25 g DV. No golden verdict changed (Quaker 4 g, whole wheat 3 g consistent; Froot Loops 2 g inconsistent). All 44 golden claim verdicts are locked as author-approved fixture expectations | User |
+| D37 | Personal score and profile rules (rules v0.4.0) | Step 5 implemented as specified (PR-SUGAR, PR-NETCARB, PR-FIBER, PR-SODIUM, PR-LIMIT, CLAMP; computed from the original general lines; multipliers use the max per nutrient). Author answers to open rules: no Health Score → no personal number, but warnings are still shown; no ingredient list → amber "Can't confirm" for vegan, vegetarian and gluten-free; oats are "labeled gluten-free" only by ingredient wording, and plain oats with a gluten-free package claim get an amber warning instead of Avoid; honey is definitely not vegan; carmine and rennet are definitely not vegetarian; net carbs use total carbs when fiber is unknown (labeled an estimate); drinks use the same net-carb numbers per 100 mL. Warnings: allergens (detected → Avoid; unknown → "Can't confirm"; may contain / caution → amber; not detected → "check the label" note), vegan, vegetarian, gluten-free; the most severe sets the verdict, and "avoid" hides the number. The general score is unchanged | User |
 
 **Rejected review suggestions** (all: *out of scope for a 1-week course project*):
 

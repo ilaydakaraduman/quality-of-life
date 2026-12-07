@@ -28,6 +28,14 @@ export interface Rules {
   additive: { avoidEach: number; avoidCapTotal: number; revokedEach: number };
   caps: { beverageSugar: number; beverageSweetener: number; beverageOther: number };
   bands: readonly { min: number; band: Band }[];
+  /** Profile adjustments, pipeline step 5 (§5.6). Factors apply to the original general line. */
+  profile: {
+    diabeticSugarFactor: number;
+    diabeticNetCarb: Anchors;
+    diabeticFiberFactor: number;
+    lowSodiumFactor: number;
+    limitAboveGeneral: number;
+  };
 }
 
 export type Band = "Excellent" | "Good" | "Fair" | "Poor" | "Very Poor";
@@ -41,8 +49,9 @@ export type Band = "Excellent" | "Good" | "Fair" | "Poor" | "Very Poor";
  * v0.3.3 (D34): the ingredient parser stops at cross-contact statements ("May contain …"); no point values changed.
  * v0.3.4 (D35): adds the claim checker (claims never affect the score); no point values changed.
  * v0.3.5 (D36): fiber claim thresholds from the 28 g Daily Value; no point values changed.
+ * v0.4.0 (D37): personal score (profile adjustments, step 5); the general score is unchanged.
  */
-export const RULES_V0_3_1: Rules = {
+export const RULES_V0_4_0: Rules = {
   version: RULES_VERSION,
   general: {
     sugar: [[5, 0], [22.5, -18], [45, -30]],
@@ -80,4 +89,14 @@ export const RULES_V0_3_1: Rules = {
     { min: 20, band: "Poor" },
     { min: 1, band: "Very Poor" },
   ],
+  profile: {
+    diabeticSugarFactor: 0.5, // PR-SUGAR = 0.5 × N-SUGAR (sugar × 1.5)
+    diabeticNetCarb: [
+      [10, 0],
+      [50, -10],
+    ], // PR-NETCARB per 100 g (100 mL for drinks, D37)
+    diabeticFiberFactor: 0.25, // PR-FIBER = 0.25 × B-FIBER
+    lowSodiumFactor: 0.5, // PR-SODIUM = 0.5 × N-SODIUM
+    limitAboveGeneral: 5, // PR-LIMIT: personal ≤ general step-4 total + 5
+  },
 };

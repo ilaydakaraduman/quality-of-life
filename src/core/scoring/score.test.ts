@@ -1,11 +1,11 @@
 /**
- * Unit tests per rule, from SPEC §5.1–§5.9 (numbers taken from the spec tables, v0.3.5).
+ * Unit tests per rule, from SPEC §5.1–§5.9 (numbers taken from the spec tables, v0.4.0).
  */
 import { describe, expect, it } from "vitest";
 import { entry } from "./__fixtures__/additive";
 import { makeProduct, type NutrientValues } from "./__fixtures__/product";
 import { roundHalfUp, sumPoints } from "./math";
-import { RULES_V0_3_1 } from "./rules";
+import { RULES_V0_4_0 } from "./rules";
 import { ADDITIVE_DICTIONARY, DEFAULT_ADDITIVES, bandFor, score } from "./score";
 import type { BreakdownLine, ScoreResult } from "./types";
 
@@ -24,7 +24,7 @@ describe("baseline", () => {
   it("a neutral product scores 100 with a line per rule", () => {
     const r = general({});
     expect(r.general!.score).toBe(100);
-    expect(r.rulesVersion).toBe("0.3.5");
+    expect(r.rulesVersion).toBe("0.4.0");
     expect(lines(r).map((l) => l.ruleId)).toEqual([
       "N-SUGAR", "N-SATFAT", "N-SODIUM", "N-ENERGY", "N-TRANS", "B-FIBER", "B-PROTEIN", "B-FVL", "P-NOVA",
     ]);
@@ -353,7 +353,7 @@ describe("steps 6–7: round half up, clamp (§5.1)", () => {
 describe("bands (B1)", () => {
   it.each([[100, "Excellent"], [80, "Excellent"], [79, "Good"], [60, "Good"], [59, "Fair"], [40, "Fair"], [39, "Poor"], [20, "Poor"], [19, "Very Poor"], [1, "Very Poor"]] as const)(
     "%d → %s",
-    (s, band) => expect(bandFor(s, RULES_V0_3_1)).toBe(band),
+    (s, band) => expect(bandFor(s, RULES_V0_4_0)).toBe(band),
   );
 });
 
