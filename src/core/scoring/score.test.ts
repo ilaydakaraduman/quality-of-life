@@ -1,12 +1,12 @@
 /**
- * Unit tests per rule, from SPEC §5.1–§5.9 (numbers taken from the spec tables, v0.4.1).
+ * Unit tests per rule, from SPEC §5.1–§5.9 (numbers taken from the spec tables, v0.4.2).
  */
 import { describe, expect, it } from "vitest";
 import { entry } from "./__fixtures__/additive";
 import { makeProduct, type NutrientValues } from "./__fixtures__/product";
 import { roundHalfUp, sumPoints } from "./math";
 import { RULES } from "./rules";
-import { ADDITIVE_DICTIONARY, DEFAULT_ADDITIVES, bandFor, score } from "./score";
+import { ADDITIVE_DICTIONARY, DEFAULT_ADDITIVES, bandFor, productionDictionary, score } from "./score";
 import type { BreakdownLine, ScoreResult } from "./types";
 
 const lines = (r: ScoreResult) => r.general!.lines;
@@ -24,7 +24,7 @@ describe("baseline", () => {
   it("a neutral product scores 100 with a line per rule", () => {
     const r = general({});
     expect(r.general!.score).toBe(100);
-    expect(r.rulesVersion).toBe("0.4.1");
+    expect(r.rulesVersion).toBe("0.4.2");
     expect(lines(r).map((l) => l.ruleId)).toEqual([
       "N-SUGAR", "N-SATFAT", "N-SODIUM", "N-ENERGY", "N-TRANS", "B-FIBER", "B-PROTEIN", "B-FVL", "P-NOVA",
     ]);
@@ -412,10 +412,10 @@ describe("determinism", () => {
 describe("step 3: P-ADDITIVE-UNREVIEWED (§5.1 principle, D33)", () => {
   it("adds one 0-point note naming additives with no dictionary entry; the score doesn't change", () => {
     const plain = general({}, { ingredients: "oats, salt" });
-    const r = general({}, { ingredients: "oats, salt, gellan gum, calcium peroxide" });
+    const r = general({}, { ingredients: "oats, salt, konjac gum, potassium benzoate" });
     expect(lineOf(r, "P-ADDITIVE-UNREVIEWED")).toMatchObject({ step: 3, status: "note", points: 0, rationaleKey: "additive.unreviewed" });
-    expect(lineOf(r, "P-ADDITIVE-UNREVIEWED")!.label).toBe("Not yet reviewed (no points): gellan gum, calcium peroxide");
-    expect(r.unreviewedAdditives).toEqual(["gellan gum", "calcium peroxide"]);
+    expect(lineOf(r, "P-ADDITIVE-UNREVIEWED")!.label).toBe("Not yet reviewed (no points): konjac gum, potassium benzoate");
+    expect(r.unreviewedAdditives).toEqual(["konjac gum", "potassium benzoate"]);
     expect(r.general!.score).toBe(plain.general!.score);
     expectInvariant(r);
   });
@@ -434,14 +434,15 @@ describe("step 3: P-ADDITIVE-UNREVIEWED (§5.1 principle, D33)", () => {
   });
 
   it("production (verified entries only) flags additives whose entries are still unverified", () => {
-    const r = score(makeProduct({}, { ingredients: "oats, bha" }), { additives: DEFAULT_ADDITIVES });
+    const additives = productionDictionary([entry({ id: "e320", names: ["bha"], riskTier: "avoid", verification: "unverified" })]);
+    const r = score(makeProduct({}, { ingredients: "oats, bha" }), { additives });
     expect(r.unreviewedAdditives).toContain("bha");
   });
 
   it("flags additives even when required data is missing (no Health Score)", () => {
-    const r = score(makeProduct({ sodium: null }, { ingredients: "oats, xanthan gum" }));
+    const r = score(makeProduct({ sodium: null }, { ingredients: "oats, konjac gum" }));
     expect(r.general).toBeNull();
-    expect(r.unreviewedAdditives).toEqual(["xanthan gum"]);
+    expect(r.unreviewedAdditives).toEqual(["konjac gum"]);
   });
 });
 
@@ -470,11 +471,10 @@ describe("claims in the result (§5.7, §5.9)", () => {
 
 describe("verification gate (D29)", () => {
   it("production scoring ignores unverified (calibration-only) dictionary entries", () => {
-    expect(DEFAULT_ADDITIVES.every((e) => e.verification === "verified")).toBe(true);
-    const unverified = ADDITIVE_DICTIONARY.filter((e) => e.verification === "unverified");
-    expect(unverified.length).toBeGreaterThan(0);
+    expect(DEFAULT_ADDITIVES).toEqual(productionDictionary(ADDITIVE_DICTIONARY));
+    const all = [entry({ id: "e320", names: ["bha"], riskTier: "avoid", verification: "unverified" })];
     const p = makeProduct({}, { ingredients: "flour, bha" });
-    expect(lineOf(score(p), "P-ADDITIVE")).toBeUndefined();
-    expect(pts(score(p, { additives: ADDITIVE_DICTIONARY }), "P-ADDITIVE")).toBe(-8);
+    expect(lineOf(score(p, { additives: productionDictionary(all) }), "P-ADDITIVE")).toBeUndefined();
+    expect(pts(score(p, { additives: all }), "P-ADDITIVE")).toBe(-8);
   });
 });

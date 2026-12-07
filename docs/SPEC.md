@@ -116,7 +116,7 @@ Format: _As a [persona], I want [goal] so that [benefit]._ Acceptance criteria a
 - If total sugars were used instead of added sugars, the sugar line says so.
 - Bonuses and penalties are visually distinct and sorted by absolute impact.
 - Each rule links to a short plain-language rationale.
-- The rules version (e.g., `scoring v0.4.1`) is displayed and stored with history entries.
+- The rules version (e.g., `scoring v0.4.2`) is displayed and stored with history entries.
 
 **B3. Insufficient data.** _As any user, I want to be told when a score can't be computed reliably._
 - Given any required nutrient (energy, sugars, saturated fat, sodium) is missing, then no Health Score is shown. Instead the app shows "Not enough data" plus whatever partial checks are possible, and offers photo/manual entry.
@@ -231,7 +231,7 @@ Format: _As a [persona], I want [goal] so that [benefit]._ Acceptance criteria a
 
 ---
 
-## 5. Scoring Rules: v0.4.1 (calibrated, D28, D30, D33, D34, D35, D36, D37, D38)
+## 5. Scoring Rules: v0.4.2 (calibrated, D28, D30, D33, D34, D35, D36, D37, D38, D39)
 
 > **Hard rule:** The score is computed by a pure, deterministic TypeScript function with no network, LLM, randomness, or clock access:
 > `score(product: NormalizedProduct, profile?: Profile, rules = RULES) → ScoreResult`
@@ -445,7 +445,7 @@ Thresholds are per **serving / RACC**, as FDA defines them. Three verdicts only:
 ### 5.9 Output contract
 ```ts
 ScoreResult {
-  rulesVersion: "0.4.1";
+  rulesVersion: "0.4.2";
   productType: "general" | "beverage" | "fats_nuts";
   general: { score: number /*1..100*/; band: Band; lines: BreakdownLine[] };   // incl. CAP-* and CLAMP lines
   personal?: {
@@ -479,7 +479,7 @@ BreakdownLine {
 ```
 
 ### 5.10 Testing & calibration of the engine
-- **Golden fixtures:** 20 real reference products (D13) (water, plain oats, Greek yogurt, cola, diet cola, potato chips, granola bar, protein bar, olive oil, almonds, white bread, breakfast cereal, frozen pizza, …), each with an **expected score range** agreed _before_ tuning. Rules are tuned until all fixtures pass, then frozen (current version: v0.4.1, D38). Calibration scores the fixtures with the full dictionary, including `unverified` entries (D29). A fixture range may be revised only by the author, with the old range, date, rules version and reason recorded in the fixture (`rangeRevisions`). Any later rule change bumps the version and updates fixtures in the same PR.
+- **Golden fixtures:** 20 real reference products (D13) (water, plain oats, Greek yogurt, cola, diet cola, potato chips, granola bar, protein bar, olive oil, almonds, white bread, breakfast cereal, frozen pizza, …), each with an **expected score range** agreed _before_ tuning. Rules are tuned until all fixtures pass, then frozen (current version: v0.4.2, D39). Calibration scores the fixtures with the full dictionary, including `unverified` entries (D29). A fixture range may be revised only by the author, with the old range, date, rules version and reason recorded in the fixture (`rangeRevisions`). Any later rule change bumps the version and updates fixtures in the same PR.
 - **Property-based tests (fast-check):** score always in 1..100; deterministic; `score = round(100 + Σ lines)` for general and personal scores, including capped, limited, and clamped cases; lower cap wins; unknown inputs never change the score versus a rule-disabled run; monotonicity (more sugar/sat fat/sodium never raises the score; more fiber never lowers it, holding the rest constant); profile score ≤ general + 5.
 - **Unit tests** per rule, per interpolation boundary, per claim rule, per allergen synonym, and for UPC normalization. Additive-specific: caution/limit tiers never change the score; avoid total never below −30; `P-REVOKED` is never capped; `N-TRANS` is skipped when the PHO `P-REVOKED` line applies.
 - **Dictionary data test:** every entry validates against the §5.11 schema, and every `avoid` or `revoked`/`no_longer_gras` entry has at least one **primary** source (FDA, EFSA, JECFA, WHO/IARC). A CSPI reference alone fails the test. Every source of a `verified` entry has an `accessed` date.
@@ -681,6 +681,7 @@ scripts/               # seed import, category averages, docs/SCORING.md generat
 | D36 | Fiber claim thresholds use the current Daily Value (rules v0.3.5) | "Good source of fiber" ≥ 2.8 g and "high fiber" ≥ 5.6 g per serving (10 % / 20 % of FDA's 28 g fiber DV, 2016 Nutrition Facts rule), replacing 2.5 g / 5 g from the old 25 g DV. No golden verdict changed (Quaker 4 g, whole wheat 3 g consistent; Froot Loops 2 g inconsistent). All 44 golden claim verdicts are locked as author-approved fixture expectations | User |
 | D37 | Personal score and profile rules (rules v0.4.0) | Step 5 implemented as specified (PR-SUGAR, PR-NETCARB, PR-FIBER, PR-SODIUM, PR-LIMIT, CLAMP; computed from the original general lines; multipliers use the max per nutrient). Author answers to open rules: no Health Score → no personal number, but warnings are still shown; no ingredient list → amber "Can't confirm" for vegan, vegetarian and gluten-free; oats are "labeled gluten-free" only by ingredient wording, and plain oats with a gluten-free package claim get an amber warning instead of Avoid; honey is definitely not vegan; carmine and rennet are definitely not vegetarian; net carbs use total carbs when fiber is unknown (labeled an estimate); drinks use the same net-carb numbers per 100 mL. Warnings: allergens (detected → Avoid; unknown → "Can't confirm"; may contain / caution → amber; not detected → "check the label" note), vegan, vegetarian, gluten-free; the most severe sets the verdict, and "avoid" hides the number. The general score is unchanged | User |
 | D38 | Diabetic drinks use total sugars (rules v0.4.1) | For the diabetic profile, drinks' `PR-SUGAR` = 0.5 × the beverage sugar penalty on total sugars instead of 0.5 × `N-SUGAR` (added sugars), because juice sugar raises blood glucose like added sugar. Fallback when total sugars are unknown: the added-sugar line, labeled. The general score is unchanged (all 20 fixture ranges untouched). Effect on the golden drinks: Tropicana 40 → 12 for diabetics; Coca-Cola, Diet Coke, Polar, Silk and Almond Breeze unchanged | User |
+| D39 | Additive dictionary verified (rules v0.4.2) | All 12 D29 calibration entries checked against primary sources and marked `verified` (21 CFR via eCFR, FDA, IARC monographs, EFSA opinions; EFSA sources say whether the full text, abstract, summary or press release was read; EU Annex V checked by the author). Author decisions: caramel color → **caution** (only classes III/IV contain 4-MEI, IARC 2B; US labels don't state the class; id renamed `caramel_color`); sodium nitrite stays **avoid**, now based on IARC Group 2A for ingested nitrite under nitrosating conditions, plus the USDA rule (9 CFR 424.22); Blue 1 → **safe** (not on the EU warning list; the FDA phase-out is policy, not a safety finding); BHA and BHT → `under_review` (FDA reassessments, Feb and May 2026); Red 40 and Yellow 6 stay caution, now based on the EU Annex V children's warning. 27 new verified entries (26 safe, annatto caution for children) for the unreviewed additives in the fixtures with a confirmed 21 CFR section. Enzymes, konjac, phytosterol esters, potassium benzoate, stevia and "artificial flavor" stay unreviewed. Calibration scores and all fixture ranges unchanged; production DiGiorno 27 → 11 (now equals calibration for all 20) | User |
 
 **Rejected review suggestions** (all: *out of scope for a 1-week course project*):
 

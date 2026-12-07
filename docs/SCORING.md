@@ -2,7 +2,7 @@
 
 > **Generated** from the rules table (`src/core/scoring/rules.ts`) by `npm run docs:scoring`. Do not edit by hand (CLAUDE.md hard rule 3). The decisions behind each value are in `docs/SPEC.md` §5 and §11.
 
-**Rules version:** `0.4.1`
+**Rules version:** `0.4.2`
 
 ## Pipeline
 
@@ -128,15 +128,44 @@ Production scoring uses **verified** entries only; unverified entries are used f
 
 | ID | Names | Tier | US status | Verification |
 |---|---|---|---|---|
-| `e320` | E320, bha, butylated hydroxyanisole | avoid | permitted | unverified |
-| `e150d` | E150d, caramel color, caramel colour | avoid | permitted | unverified |
-| `e321` | E321, bht, butylated hydroxytoluene | caution | permitted | unverified |
-| `e250` | E250, sodium nitrite | avoid | permitted | unverified |
-| `e951` | E951, aspartame | caution | permitted | unverified |
-| `e955` | E955, sucralose | caution | permitted | unverified |
-| `e129` | E129, red 40, red no. 40, fd&c red no. 40, allura red | caution | permitted | unverified |
-| `e110` | E110, yellow 6, yellow no. 6, fd&c yellow no. 6, sunset yellow | caution | permitted | unverified |
-| `e133` | E133, blue 1, blue no. 1, fd&c blue no. 1, brilliant blue | caution | permitted | unverified |
-| `e968` | E968, erythritol | caution | permitted | unverified |
-| `hfcs` | high fructose corn syrup | limit | permitted | unverified |
-| `phosphates` | E338, phosphoric acid, dipotassium phosphate, monocalcium phosphate, calcium phosphate, tricalcium phosphate, sodium phosphate | limit | permitted | unverified |
+| `e320` | E320, bha, butylated hydroxyanisole | avoid | under review | verified |
+| `caramel_color` | caramel color, caramel colour, caramel coloring, e150a, e150b, e150c, e150d | caution | permitted | verified |
+| `e321` | E321, bht, butylated hydroxytoluene | caution | under review | verified |
+| `e250` | E250, sodium nitrite | avoid | permitted | verified |
+| `e951` | E951, aspartame | caution | permitted | verified |
+| `e955` | E955, sucralose | caution | permitted | verified |
+| `e129` | E129, red 40, red no. 40, fd&c red no. 40, allura red | caution | permitted | verified |
+| `e110` | E110, yellow 6, yellow no. 6, fd&c yellow no. 6, sunset yellow | caution | permitted | verified |
+| `e133` | E133, blue 1, blue no. 1, fd&c blue no. 1, brilliant blue | safe | permitted | verified |
+| `e968` | E968, erythritol | caution | permitted | verified |
+| `hfcs` | high fructose corn syrup | limit | permitted | verified |
+| `phosphates` | E338, phosphoric acid, dipotassium phosphate, monocalcium phosphate, calcium phosphate, tricalcium phosphate, sodium phosphate | limit | permitted | verified |
+| `lecithin` | E322, lecithin | safe | permitted | verified |
+| `ascorbic_acid` | E300, ascorbic acid | safe | permitted | verified |
+| `sodium_bicarbonate` | E500, sodium bicarbonate, baking soda, bicarbonate of soda | safe | permitted | verified |
+| `modified_starch` | modified food starch, modified corn starch, modified starch, food starch-modified, modified tapioca starch | safe | permitted | verified |
+| `annatto` | E160b, annatto, annatto extract, annatto color | caution | permitted | verified |
+| `sodium_ascorbate` | E301, sodium ascorbate | safe | permitted | verified |
+| `calcium_propionate` | E282, calcium propionate | safe | permitted | verified |
+| `mono_diglycerides` | E471, mono- and diglycerides, mono - and diglycerides, monoglycerides, diglycerides, monoglyceride, diglyceride | safe | permitted | verified |
+| `datem` | E472e, datem, diacetyl tartaric acid esters of mono- and diglycerides | safe | permitted | verified |
+| `citric_acid` | E330, citric acid | safe | permitted | verified |
+| `gellan_gum` | E418, gellan gum | safe | permitted | verified |
+| `ssl` | E481, sodium stearoyl lactylate | safe | permitted | verified |
+| `calcium_peroxide` | calcium peroxide | safe | permitted | verified |
+| `calcium_iodate` | calcium iodate | safe | permitted | verified |
+| `ammonium_sulfate` | E517, ammonium sulfate | safe | permitted | verified |
+| `calcium_sulfate` | E516, calcium sulfate | safe | permitted | verified |
+| `lactic_acid` | E270, lactic acid | safe | permitted | verified |
+| `paprika_oleoresin` | E160c, paprika oleoresin, oleoresin of paprika, paprika extract | safe | permitted | verified |
+| `beta_carotene` | E160a, beta carotene, beta-carotene | safe | permitted | verified |
+| `l_cysteine` | E920, l-cysteine, cysteine | safe | permitted | verified |
+| `guar_gum` | E412, guar gum, guar | safe | permitted | verified |
+| `turmeric` | E100, turmeric, turmeric extract, turmeric oleoresin | safe | permitted | verified |
+| `tocopherols` | E306, tocopherols, mixed tocopherols, tocopherol | safe | permitted | verified |
+| `xanthan_gum` | E415, xanthan gum | safe | permitted | verified |
+| `potassium_chloride` | E508, potassium chloride | safe | permitted | verified |
+| `sorbic_acid` | E200, sorbic acid | safe | permitted | verified |
+| `potassium_bicarbonate` | E501, potassium bicarbonate | safe | permitted | verified |
+| `locust_bean_gum` | E410, locust bean gum, carob bean gum | safe | permitted | verified |
+| `potassium_citrate` | E332, potassium citrate | safe | permitted | verified |

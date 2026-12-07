@@ -34,9 +34,10 @@ import type { AdditiveResult, BreakdownLine, ScoreResult } from "./types";
 export const ADDITIVE_DICTIONARY: AdditiveDictionary = additiveDictionarySchema.parse(additivesData);
 
 /** Production scoring uses verified entries only; unverified ones are calibration-only (D29). */
-export const DEFAULT_ADDITIVES: AdditiveDictionary = ADDITIVE_DICTIONARY.filter(
-  (e) => e.verification === "verified",
-);
+export const productionDictionary = (dictionary: AdditiveDictionary): AdditiveDictionary =>
+  dictionary.filter((e) => e.verification === "verified");
+
+export const DEFAULT_ADDITIVES: AdditiveDictionary = productionDictionary(ADDITIVE_DICTIONARY);
 
 export interface ScoreOptions {
   rules?: Rules;

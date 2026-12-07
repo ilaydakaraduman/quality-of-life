@@ -1,7 +1,7 @@
 [
   {
     "id": "e320",
-    "verification": "unverified",
+    "verification": "verified",
     "eCode": "E320",
     "names": [
       "bha",
@@ -10,7 +10,7 @@
     "riskTier": "avoid",
     "evidenceLevel": "limited",
     "regulatoryStatus": {
-      "us": "permitted"
+      "us": "under_review"
     },
     "affectedPopulation": [
       "general"
@@ -18,29 +18,54 @@
     "healthConcern": [
       "cancer"
     ],
-    "explanation": "Synthetic antioxidant. Provisional tier from the research review (avoid); IARC classification and FDA status still to be confirmed.",
+    "explanation": "Synthetic antioxidant. IARC classifies it as possibly carcinogenic to humans (Group 2B), based on forestomach tumors in rodents; the US National Toxicology Program lists it as reasonably anticipated to be a human carcinogen. FDA still permits it (21 CFR 172.110) but opened a post-market reassessment in February 2026; no action announced yet.",
     "sourceReferences": [
       {
         "publisher": "FDA",
-        "title": "21 CFR 172.110 Butylated hydroxyanisole",
-        "url": "https://www.ecfr.gov/current/title-21/section-172.110"
+        "title": "21 CFR 172.110 BHA",
+        "url": "https://www.ecfr.gov/current/title-21/section-172.110",
+        "accessed": "2026-12-06"
+      },
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 182.3169 Butylated hydroxyanisole",
+        "url": "https://www.ecfr.gov/current/title-21/section-182.3169",
+        "accessed": "2026-12-06"
+      },
+      {
+        "publisher": "FDA",
+        "title": "FDA launches assessment of BHA, a common food chemical preservative (February 2026)",
+        "url": "https://www.fda.gov/news-events/press-announcements/fda-launches-assessment-bha-common-food-chemical-preservative",
+        "accessed": "2026-12-06"
       },
       {
         "publisher": "IARC",
-        "title": "IARC Monographs: list of classifications",
-        "url": "https://monographs.iarc.who.int/list-of-classifications"
+        "title": "IARC Monographs Vol. 40 and Suppl. 7: butylated hydroxyanisole, Group 2B (via WHO IPCS INCHEM)",
+        "url": "https://inchem.org/documents/iarc/vol40/butylatedhydroxyanisole.html",
+        "accessed": "2026-12-06"
+      },
+      {
+        "publisher": "other",
+        "title": "NTP Report on Carcinogens profile: butylated hydroxyanisole",
+        "url": "https://ntp.niehs.nih.gov/ntp/roc/content/profiles/butylatedhydroxyanisole.pdf",
+        "accessed": "2026-12-06"
       }
     ]
   },
   {
-    "id": "e150d",
-    "verification": "unverified",
-    "eCode": "E150d",
+    "id": "caramel_color",
+    "verification": "verified",
+    "eCode": null,
     "names": [
       "caramel color",
-      "caramel colour"
+      "caramel colour",
+      "caramel coloring",
+      "e150a",
+      "e150b",
+      "e150c",
+      "e150d"
     ],
-    "riskTier": "avoid",
+    "riskTier": "caution",
     "evidenceLevel": "limited",
     "regulatoryStatus": {
       "us": "permitted"
@@ -51,23 +76,43 @@
     "healthConcern": [
       "cancer"
     ],
-    "explanation": "Coloring. Provisional tier from the research review (avoid, mainly classes III and IV because of 4-MEI); US labels don't state the class.",
+    "explanation": "Coloring. Classes III and IV contain 4-MEI, which IARC classifies as possibly carcinogenic (Group 2B); classes I and II don't. US labels never state the class, so it can't be told from the label. FDA does not recommend changing diets because of 4-MEI; EFSA set a group intake limit of 300 mg/kg body weight per day (100 for class III).",
     "sourceReferences": [
       {
         "publisher": "FDA",
         "title": "21 CFR 73.85 Caramel",
-        "url": "https://www.ecfr.gov/current/title-21/section-73.85"
+        "url": "https://www.ecfr.gov/current/title-21/section-73.85",
+        "accessed": "2026-12-06"
+      },
+      {
+        "publisher": "FDA",
+        "title": "Questions & Answers about Caramel Coloring and 4-MEI",
+        "url": "https://www.fda.gov/food/food-additives-petitions/questions-answers-caramel-coloring-and-4-mei",
+        "accessed": "2026-12-06"
       },
       {
         "publisher": "IARC",
-        "title": "IARC Monographs: list of classifications (4-methylimidazole)",
-        "url": "https://monographs.iarc.who.int/list-of-classifications"
+        "title": "IARC Monographs Vol. 101 (2013): 4-methylimidazole, Group 2B",
+        "url": "https://publications.iarc.who.int/download/mono101.pdf",
+        "accessed": "2026-12-06"
+      },
+      {
+        "publisher": "EFSA",
+        "title": "EFSA reviews safety of caramel colours (2011) (press release)",
+        "url": "https://www.efsa.europa.eu/en/press/news/ans110308",
+        "accessed": "2026-12-06"
+      },
+      {
+        "publisher": "EFSA",
+        "title": "Caramel colours: consumer exposure lower than previously estimated (2012) (press release)",
+        "url": "https://www.efsa.europa.eu/en/press/news/121219",
+        "accessed": "2026-12-06"
       }
     ]
   },
   {
     "id": "e321",
-    "verification": "unverified",
+    "verification": "verified",
     "eCode": "E321",
     "names": [
       "bht",
@@ -76,7 +121,7 @@
     "riskTier": "caution",
     "evidenceLevel": "uncertain",
     "regulatoryStatus": {
-      "us": "permitted"
+      "us": "under_review"
     },
     "affectedPopulation": [
       "general"
@@ -84,18 +129,37 @@
     "healthConcern": [
       "other"
     ],
-    "explanation": "Synthetic antioxidant with mixed evidence. Provisional tier from the research review (caution).",
+    "explanation": "Synthetic antioxidant. IARC found it not classifiable as to carcinogenicity (Group 3). FDA permits it (21 CFR 172.115) and lists it as GRAS, but opened a post-market reassessment in May 2026; no action announced yet.",
     "sourceReferences": [
       {
         "publisher": "FDA",
-        "title": "21 CFR 172.115 Butylated hydroxytoluene",
-        "url": "https://www.ecfr.gov/current/title-21/section-172.115"
+        "title": "21 CFR 172.115 BHT",
+        "url": "https://www.ecfr.gov/current/title-21/section-172.115",
+        "accessed": "2026-12-06"
+      },
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 182.3173 Butylated hydroxytoluene",
+        "url": "https://www.ecfr.gov/current/title-21/section-182.3173",
+        "accessed": "2026-12-06"
+      },
+      {
+        "publisher": "FDA",
+        "title": "FDA finalizes post-market assessment program, launches reassessment of BHT and ADA (May 2026)",
+        "url": "https://www.fda.gov/news-events/press-announcements/fda-finalizes-food-chemical-safety-post-market-assessment-program-launches-reassessment-bht-ada",
+        "accessed": "2026-12-06"
+      },
+      {
+        "publisher": "IARC",
+        "title": "IARC Monographs Vol. 40 and Suppl. 7: butylated hydroxytoluene, Group 3 (via WHO IPCS INCHEM)",
+        "url": "https://www.inchem.org/documents/iarc/vol40/butylatedhydroxytoluene.html",
+        "accessed": "2026-12-06"
       }
     ]
   },
   {
     "id": "e250",
-    "verification": "unverified",
+    "verification": "verified",
     "eCode": "E250",
     "names": [
       "sodium nitrite"
@@ -111,23 +175,43 @@
     "healthConcern": [
       "cancer"
     ],
-    "explanation": "Curing agent in processed meat; can form nitrosamines. Provisional avoid tier set by the author during calibration, based on IARC's Group 1 classification of processed meat (the classification covers processed meat, not the additive itself). Unverified.",
+    "explanation": "Curing agent in processed meat. IARC classifies ingested nitrite under conditions that cause nitrosation in the body as probably carcinogenic (Group 2A); cured meat is such a case. EFSA kept an intake limit of 0.07 mg/kg body weight per day and called for more data on nitrosamines in cured meat. Permitted by FDA and, with limits, by USDA for meat.",
     "sourceReferences": [
       {
         "publisher": "FDA",
         "title": "21 CFR 172.175 Sodium nitrite",
-        "url": "https://www.ecfr.gov/current/title-21/section-172.175"
+        "url": "https://www.ecfr.gov/current/title-21/section-172.175",
+        "accessed": "2026-12-06"
+      },
+      {
+        "publisher": "other",
+        "title": "9 CFR 424.22 Certain other permitted uses (USDA FSIS)",
+        "url": "https://www.ecfr.gov/current/title-9/section-424.22",
+        "accessed": "2026-12-06"
       },
       {
         "publisher": "IARC",
-        "title": "IARC Monographs: list of classifications (processed meat, Group 1)",
-        "url": "https://monographs.iarc.who.int/list-of-classifications"
+        "title": "IARC Monographs Vol. 94 (2010): ingested nitrate or nitrite under conditions that result in endogenous nitrosation, Group 2A",
+        "url": "https://publications.iarc.who.int/download/mono94.pdf",
+        "accessed": "2026-12-06"
+      },
+      {
+        "publisher": "EFSA",
+        "title": "Re-evaluation of potassium nitrite (E 249) and sodium nitrite (E 250) as food additives, EFSA Journal 2017;15(6):4786 (full text)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7009987/",
+        "accessed": "2026-12-06"
+      },
+      {
+        "publisher": "IARC",
+        "title": "IARC Monographs Vol. 114 Q&A: processed meat, Group 1",
+        "url": "https://www.iarc.who.int/wp-content/uploads/2018/11/Monographs-QA_Vol114.pdf",
+        "accessed": "2026-12-06"
       }
     ]
   },
   {
     "id": "e951",
-    "verification": "unverified",
+    "verification": "verified",
     "eCode": "E951",
     "names": [
       "aspartame"
@@ -144,33 +228,41 @@
     "affectedGroups": [
       "people with phenylketonuria (PKU)"
     ],
-    "explanation": "Non-nutritive sweetener. Provisional tier from the research review (caution); contains phenylalanine.",
     "healthConcern": [
       "cancer",
       "other"
     ],
+    "explanation": "Non-nutritive sweetener. IARC classifies it as possibly carcinogenic (Group 2B, limited evidence); JECFA (2023) and EFSA (2026) kept the intake limit of 40 mg/kg body weight per day. Contains phenylalanine: FDA requires the label statement 'PHENYLKETONURICS: CONTAINS PHENYLALANINE'.",
     "sourceReferences": [
       {
         "publisher": "FDA",
         "title": "21 CFR 172.804 Aspartame",
-        "url": "https://www.ecfr.gov/current/title-21/section-172.804"
+        "url": "https://www.ecfr.gov/current/title-21/section-172.804",
+        "accessed": "2026-12-06"
       },
       {
         "publisher": "WHO",
-        "title": "Aspartame hazard and risk assessment results released",
-        "url": "https://www.who.int/news/item/14-07-2023-aspartame-hazard-and-risk-assessment-results-released"
+        "title": "Aspartame hazard and risk assessment results released (IARC and JECFA, July 2023)",
+        "url": "https://www.who.int/news/item/14-07-2023-aspartame-hazard-and-risk-assessment-results-released",
+        "accessed": "2026-12-06"
+      },
+      {
+        "publisher": "EFSA",
+        "title": "Re-evaluation of salt of aspartame-acesulfame (E 962), EFSA Journal 2026, doi 10.2903/j.efsa.2026.10259 (plain-language summary)",
+        "url": "https://www.efsa.europa.eu/en/plain-language-summary/re-evaluation-salt-aspartame-acesulfame-e-962-food-additive",
+        "accessed": "2026-12-06"
       }
     ]
   },
   {
     "id": "e955",
-    "verification": "unverified",
+    "verification": "verified",
     "eCode": "E955",
     "names": [
       "sucralose"
     ],
     "riskTier": "caution",
-    "evidenceLevel": "uncertain",
+    "evidenceLevel": "limited",
     "regulatoryStatus": {
       "us": "permitted"
     },
@@ -180,18 +272,25 @@
     "healthConcern": [
       "other"
     ],
-    "explanation": "Non-nutritive sweetener. Not covered by the research review; provisional caution tier set for calibration.",
+    "explanation": "Non-nutritive sweetener. EFSA's 2026 re-evaluation kept the intake limit of 15 mg/kg body weight per day and found no concern at current uses, but did not endorse use in baked goods because chlorinated compounds may form during baking.",
     "sourceReferences": [
       {
         "publisher": "FDA",
         "title": "21 CFR 172.831 Sucralose",
-        "url": "https://www.ecfr.gov/current/title-21/section-172.831"
+        "url": "https://www.ecfr.gov/current/title-21/section-172.831",
+        "accessed": "2026-12-06"
+      },
+      {
+        "publisher": "EFSA",
+        "title": "Re-evaluation of sucralose (E 955) as a food additive, EFSA Journal 2026, doi 10.2903/j.efsa.2026.9854 (full text)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12911467/",
+        "accessed": "2026-12-06"
       }
     ]
   },
   {
     "id": "e129",
-    "verification": "unverified",
+    "verification": "verified",
     "eCode": "E129",
     "names": [
       "red 40",
@@ -208,23 +307,36 @@
       "sensitive_individuals"
     ],
     "affectedGroups": [
-      "some children sensitive to synthetic dyes"
+      "children"
     ],
     "healthConcern": [
       "other"
     ],
-    "explanation": "Synthetic dye. Not covered by the research review; provisional caution tier by analogy with Yellow 5.",
+    "explanation": "Synthetic dye. In the EU, foods with it must carry the warning 'may have an adverse effect on activity and attention in children'. FDA permits it; HHS and FDA asked industry to phase out petroleum-based dyes voluntarily (April 2025).",
     "sourceReferences": [
       {
         "publisher": "FDA",
         "title": "21 CFR 74.340 FD&C Red No. 40",
-        "url": "https://www.ecfr.gov/current/title-21/section-74.340"
+        "url": "https://www.ecfr.gov/current/title-21/section-74.340",
+        "accessed": "2026-12-06"
+      },
+      {
+        "publisher": "other",
+        "title": "Regulation (EC) No 1333/2008, Annex V: colours requiring the warning 'may have an adverse effect on activity and attention in children' (Annex V checked by the author: lists E110 and E129, not E133)",
+        "url": "https://eur-lex.europa.eu/eli/reg/2008/1333/oj/eng",
+        "accessed": "2026-12-06"
+      },
+      {
+        "publisher": "FDA",
+        "title": "HHS, FDA to phase out petroleum-based synthetic dyes in nation's food supply (April 2025)",
+        "url": "https://www.fda.gov/news-events/press-announcements/hhs-fda-phase-out-petroleum-based-synthetic-dyes-nations-food-supply",
+        "accessed": "2026-12-06"
       }
     ]
   },
   {
     "id": "e110",
-    "verification": "unverified",
+    "verification": "verified",
     "eCode": "E110",
     "names": [
       "yellow 6",
@@ -241,29 +353,80 @@
       "sensitive_individuals"
     ],
     "affectedGroups": [
-      "some children sensitive to synthetic dyes"
+      "children"
     ],
     "healthConcern": [
       "other"
     ],
-    "explanation": "Synthetic dye. Not covered by the research review; provisional caution tier by analogy with Yellow 5.",
+    "explanation": "Synthetic dye. In the EU, foods with it must carry the warning 'may have an adverse effect on activity and attention in children'. FDA permits it; HHS and FDA asked industry to phase out petroleum-based dyes voluntarily (April 2025).",
     "sourceReferences": [
       {
         "publisher": "FDA",
         "title": "21 CFR 74.706 FD&C Yellow No. 6",
-        "url": "https://www.ecfr.gov/current/title-21/section-74.706"
+        "url": "https://www.ecfr.gov/current/title-21/section-74.706",
+        "accessed": "2026-12-06"
+      },
+      {
+        "publisher": "other",
+        "title": "Regulation (EC) No 1333/2008, Annex V: colours requiring the warning 'may have an adverse effect on activity and attention in children' (Annex V checked by the author: lists E110 and E129, not E133)",
+        "url": "https://eur-lex.europa.eu/eli/reg/2008/1333/oj/eng",
+        "accessed": "2026-12-06"
+      },
+      {
+        "publisher": "FDA",
+        "title": "HHS, FDA to phase out petroleum-based synthetic dyes in nation's food supply (April 2025)",
+        "url": "https://www.fda.gov/news-events/press-announcements/hhs-fda-phase-out-petroleum-based-synthetic-dyes-nations-food-supply",
+        "accessed": "2026-12-06"
       }
     ]
   },
   {
     "id": "e133",
-    "verification": "unverified",
+    "verification": "verified",
     "eCode": "E133",
     "names": [
       "blue 1",
       "blue no. 1",
       "fd&c blue no. 1",
       "brilliant blue"
+    ],
+    "riskTier": "safe",
+    "evidenceLevel": "limited",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [],
+    "explanation": "Synthetic dye permitted by FDA (21 CFR 74.101). No specific safety concern found in primary sources; it is not among the colours that need the EU children's-activity warning. HHS and FDA asked industry for a voluntary phase-out of petroleum-based dyes (April 2025): a policy goal, not a safety finding.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 74.101 FD&C Blue No. 1",
+        "url": "https://www.ecfr.gov/current/title-21/section-74.101",
+        "accessed": "2026-12-06"
+      },
+      {
+        "publisher": "other",
+        "title": "Regulation (EC) No 1333/2008, Annex V: colours requiring the warning 'may have an adverse effect on activity and attention in children' (Annex V checked by the author: lists E110 and E129, not E133)",
+        "url": "https://eur-lex.europa.eu/eli/reg/2008/1333/oj/eng",
+        "accessed": "2026-12-06"
+      },
+      {
+        "publisher": "FDA",
+        "title": "HHS, FDA to phase out petroleum-based synthetic dyes in nation's food supply (April 2025)",
+        "url": "https://www.fda.gov/news-events/press-announcements/hhs-fda-phase-out-petroleum-based-synthetic-dyes-nations-food-supply",
+        "accessed": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "e968",
+    "verification": "verified",
+    "eCode": "E968",
+    "names": [
+      "erythritol"
     ],
     "riskTier": "caution",
     "evidenceLevel": "limited",
@@ -273,51 +436,28 @@
     "affectedPopulation": [
       "sensitive_individuals"
     ],
-    "affectedGroups": [
-      "some children sensitive to synthetic dyes"
-    ],
-    "healthConcern": [
-      "other"
-    ],
-    "explanation": "Synthetic dye. Not covered by the research review; provisional caution tier by analogy with Yellow 5.",
-    "sourceReferences": [
-      {
-        "publisher": "FDA",
-        "title": "21 CFR 74.101 FD&C Blue No. 1",
-        "url": "https://www.ecfr.gov/current/title-21/section-74.101"
-      }
-    ]
-  },
-  {
-    "id": "e968",
-    "verification": "unverified",
-    "eCode": "E968",
-    "names": [
-      "erythritol"
-    ],
-    "riskTier": "caution",
-    "evidenceLevel": "uncertain",
-    "regulatoryStatus": {
-      "us": "permitted"
-    },
-    "affectedPopulation": [
-      "sensitive_individuals"
-    ],
     "healthConcern": [
       "digestive"
     ],
-    "explanation": "Sugar alcohol (caution tier, D24); large amounts can cause digestive discomfort.",
+    "explanation": "Sugar alcohol (caution tier, D24). EFSA (2023) set an intake limit of 0.5 g/kg body weight per day to protect against its laxative effect and kept the warning 'excessive consumption may produce laxative effects'. FDA had no questions about a GRAS notice for it (GRN 76).",
     "sourceReferences": [
       {
         "publisher": "FDA",
-        "title": "GRAS Notice Inventory",
-        "url": "https://www.fda.gov/food/generally-recognized-safe-gras/gras-notice-inventory"
+        "title": "GRAS Notice Inventory: GRN 76, erythritol (FDA has no questions)",
+        "url": "https://www.cfsanappsexternal.fda.gov/scripts/fdcc/index.cfm?set=GRASNotices&id=76",
+        "accessed": "2026-12-06"
+      },
+      {
+        "publisher": "EFSA",
+        "title": "Re-evaluation of erythritol (E 968) as a food additive, EFSA Journal 2023;21(12):e8430 (abstract)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10731997/",
+        "accessed": "2026-12-06"
       }
     ]
   },
   {
     "id": "hfcs",
-    "verification": "unverified",
+    "verification": "verified",
     "eCode": null,
     "names": [
       "high fructose corn syrup"
@@ -334,18 +474,19 @@
       "cardiovascular",
       "other"
     ],
-    "explanation": "Added sugar; harmful mainly in excess and already counted through added sugars.",
+    "explanation": "Added sugar, affirmed as GRAS (21 CFR 184.1866). Harmful mainly in excess; already counted through added sugars, so it gets no additive points.",
     "sourceReferences": [
       {
         "publisher": "FDA",
         "title": "21 CFR 184.1866 High fructose corn syrup",
-        "url": "https://www.ecfr.gov/current/title-21/section-184.1866"
+        "url": "https://www.ecfr.gov/current/title-21/section-184.1866",
+        "accessed": "2026-12-06"
       }
     ]
   },
   {
     "id": "phosphates",
-    "verification": "unverified",
+    "verification": "verified",
     "eCode": "E338",
     "names": [
       "phosphoric acid",
@@ -361,6 +502,7 @@
       "us": "permitted"
     },
     "affectedPopulation": [
+      "general",
       "specific_groups"
     ],
     "affectedGroups": [
@@ -369,12 +511,844 @@
     "healthConcern": [
       "other"
     ],
-    "explanation": "Phosphate additives; a concern mainly at high total intake. Provisional tier from the research review (limit).",
+    "explanation": "Phosphoric acid and phosphate salts, GRAS in the US. EFSA (2019) set a group intake limit of 40 mg phosphorus/kg body weight per day for E 338–341, E 343 and E 450–452, which does not apply to people with moderate to severe kidney impairment. A concern mainly at high total intake.",
     "sourceReferences": [
       {
         "publisher": "FDA",
         "title": "21 CFR 182.1073 Phosphoric acid",
-        "url": "https://www.ecfr.gov/current/title-21/section-182.1073"
+        "url": "https://www.ecfr.gov/current/title-21/section-182.1073",
+        "accessed": "2026-12-06"
+      },
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 182.6285 Dipotassium phosphate",
+        "url": "https://www.ecfr.gov/current/title-21/section-182.6285",
+        "accessed": "2026-12-06"
+      },
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 182.6215 Monobasic calcium phosphate",
+        "url": "https://www.ecfr.gov/current/title-21/section-182.6215",
+        "accessed": "2026-12-06"
+      },
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 182.1217 Calcium phosphate",
+        "url": "https://www.ecfr.gov/current/title-21/section-182.1217",
+        "accessed": "2026-12-06"
+      },
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 182.1778 Sodium phosphate",
+        "url": "https://www.ecfr.gov/current/title-21/section-182.1778",
+        "accessed": "2026-12-06"
+      },
+      {
+        "publisher": "EFSA",
+        "title": "Re-evaluation of phosphoric acid–phosphates (E 338–341, E 343, E 450–452), EFSA Journal 2019;17(6):e05674 (abstract)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7009158/",
+        "accessed": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "lecithin",
+    "verification": "verified",
+    "eCode": "E322",
+    "names": [
+      "lecithin"
+    ],
+    "riskTier": "safe",
+    "evidenceLevel": "moderate",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [],
+    "explanation": "Emulsifier, usually from soy or sunflower; affirmed as GRAS. No specific concern found.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 184.1400 Lecithin",
+        "url": "https://www.ecfr.gov/current/title-21/section-184.1400",
+        "accessed": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "ascorbic_acid",
+    "verification": "verified",
+    "eCode": "E300",
+    "names": [
+      "ascorbic acid"
+    ],
+    "riskTier": "safe",
+    "evidenceLevel": "moderate",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [],
+    "explanation": "Vitamin C, used as an antioxidant; GRAS.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 182.3013 Ascorbic acid",
+        "url": "https://www.ecfr.gov/current/title-21/section-182.3013",
+        "accessed": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "sodium_bicarbonate",
+    "verification": "verified",
+    "eCode": "E500",
+    "names": [
+      "sodium bicarbonate",
+      "baking soda",
+      "bicarbonate of soda"
+    ],
+    "riskTier": "safe",
+    "evidenceLevel": "moderate",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [],
+    "explanation": "Baking soda, a leavening agent; affirmed as GRAS. Its sodium is counted through the sodium amount.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 184.1736 Sodium bicarbonate",
+        "url": "https://www.ecfr.gov/current/title-21/section-184.1736",
+        "accessed": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "modified_starch",
+    "verification": "verified",
+    "eCode": null,
+    "names": [
+      "modified food starch",
+      "modified corn starch",
+      "modified starch",
+      "food starch-modified",
+      "modified tapioca starch"
+    ],
+    "riskTier": "safe",
+    "evidenceLevel": "moderate",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [],
+    "explanation": "Starch treated to change its texture or stability; FDA permits it under 21 CFR 172.892. No specific concern found.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 172.892 Food starch-modified",
+        "url": "https://www.ecfr.gov/current/title-21/section-172.892",
+        "accessed": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "annatto",
+    "verification": "verified",
+    "eCode": "E160b",
+    "names": [
+      "annatto",
+      "annatto extract",
+      "annatto color"
+    ],
+    "riskTier": "caution",
+    "evidenceLevel": "limited",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "specific_groups"
+    ],
+    "affectedGroups": [
+      "children (high intake of norbixin)"
+    ],
+    "healthConcern": [
+      "other"
+    ],
+    "explanation": "Natural orange coloring from achiote seeds, permitted by FDA without certification (21 CFR 73.30). EFSA set intake limits of 6 mg/kg body weight per day for bixin and 0.3 for norbixin; high-consuming toddlers and children can reach or exceed the norbixin limit.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 73.30 Annatto extract",
+        "url": "https://www.ecfr.gov/current/title-21/section-73.30",
+        "accessed": "2026-12-06"
+      },
+      {
+        "publisher": "EFSA",
+        "title": "Safety of annatto E and the exposure to bixin and norbixin (E 160b), EFSA Journal 2019;17(3):e05626 (abstract)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7009150/",
+        "accessed": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "sodium_ascorbate",
+    "verification": "verified",
+    "eCode": "E301",
+    "names": [
+      "sodium ascorbate"
+    ],
+    "riskTier": "safe",
+    "evidenceLevel": "moderate",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [],
+    "explanation": "Sodium salt of vitamin C, used as an antioxidant (e.g., in cured meat); GRAS.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 182.3731 Sodium ascorbate",
+        "url": "https://www.ecfr.gov/current/title-21/section-182.3731",
+        "accessed": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "calcium_propionate",
+    "verification": "verified",
+    "eCode": "E282",
+    "names": [
+      "calcium propionate"
+    ],
+    "riskTier": "safe",
+    "evidenceLevel": "moderate",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [],
+    "explanation": "Mold inhibitor in bread; affirmed as GRAS.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 184.1221 Calcium propionate",
+        "url": "https://www.ecfr.gov/current/title-21/section-184.1221",
+        "accessed": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "mono_diglycerides",
+    "verification": "verified",
+    "eCode": "E471",
+    "names": [
+      "mono- and diglycerides",
+      "mono - and diglycerides",
+      "monoglycerides",
+      "diglycerides",
+      "monoglyceride",
+      "diglyceride"
+    ],
+    "riskTier": "safe",
+    "evidenceLevel": "moderate",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [],
+    "explanation": "Emulsifiers made from fats; affirmed as GRAS. Can be animal-derived (flagged by the vegetarian check).",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 184.1505 Mono- and diglycerides",
+        "url": "https://www.ecfr.gov/current/title-21/section-184.1505",
+        "accessed": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "datem",
+    "verification": "verified",
+    "eCode": "E472e",
+    "names": [
+      "datem",
+      "diacetyl tartaric acid esters of mono- and diglycerides"
+    ],
+    "riskTier": "safe",
+    "evidenceLevel": "moderate",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [],
+    "explanation": "Dough conditioner and emulsifier; affirmed as GRAS.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 184.1101 Diacetyl tartaric acid esters of mono- and diglycerides",
+        "url": "https://www.ecfr.gov/current/title-21/section-184.1101",
+        "accessed": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "citric_acid",
+    "verification": "verified",
+    "eCode": "E330",
+    "names": [
+      "citric acid"
+    ],
+    "riskTier": "safe",
+    "evidenceLevel": "moderate",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [],
+    "explanation": "Acidity regulator; affirmed as GRAS.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 184.1033 Citric acid",
+        "url": "https://www.ecfr.gov/current/title-21/section-184.1033",
+        "accessed": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "gellan_gum",
+    "verification": "verified",
+    "eCode": "E418",
+    "names": [
+      "gellan gum"
+    ],
+    "riskTier": "safe",
+    "evidenceLevel": "moderate",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [],
+    "explanation": "Thickener made by fermentation; FDA permits it under 21 CFR 172.665.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 172.665 Gellan gum",
+        "url": "https://www.ecfr.gov/current/title-21/section-172.665",
+        "accessed": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "ssl",
+    "verification": "verified",
+    "eCode": "E481",
+    "names": [
+      "sodium stearoyl lactylate"
+    ],
+    "riskTier": "safe",
+    "evidenceLevel": "moderate",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [],
+    "explanation": "Dough strengthener and emulsifier in baked goods; FDA permits it under 21 CFR 172.846 with use limits.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 172.846 Sodium stearoyl lactylate",
+        "url": "https://www.ecfr.gov/current/title-21/section-172.846",
+        "accessed": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "calcium_peroxide",
+    "verification": "verified",
+    "eCode": null,
+    "names": [
+      "calcium peroxide"
+    ],
+    "riskTier": "safe",
+    "evidenceLevel": "moderate",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [],
+    "explanation": "Dough conditioner. FDA permits it in bread as an optional ingredient within a combined limit (21 CFR 136.110(c)(14)); it has no separate GRAS section.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 136.110 Bread, rolls, and buns",
+        "url": "https://www.ecfr.gov/current/title-21/section-136.110",
+        "accessed": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "calcium_iodate",
+    "verification": "verified",
+    "eCode": null,
+    "names": [
+      "calcium iodate"
+    ],
+    "riskTier": "safe",
+    "evidenceLevel": "moderate",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [],
+    "explanation": "Dough conditioner in bread; affirmed as GRAS with a use limit.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 184.1206 Calcium iodate",
+        "url": "https://www.ecfr.gov/current/title-21/section-184.1206",
+        "accessed": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "ammonium_sulfate",
+    "verification": "verified",
+    "eCode": "E517",
+    "names": [
+      "ammonium sulfate"
+    ],
+    "riskTier": "safe",
+    "evidenceLevel": "moderate",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [],
+    "explanation": "Dough conditioner and yeast nutrient; affirmed as GRAS.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 184.1143 Ammonium sulfate",
+        "url": "https://www.ecfr.gov/current/title-21/section-184.1143",
+        "accessed": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "calcium_sulfate",
+    "verification": "verified",
+    "eCode": "E516",
+    "names": [
+      "calcium sulfate"
+    ],
+    "riskTier": "safe",
+    "evidenceLevel": "moderate",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [],
+    "explanation": "Dough conditioner and firming agent; affirmed as GRAS.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 184.1230 Calcium sulfate",
+        "url": "https://www.ecfr.gov/current/title-21/section-184.1230",
+        "accessed": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "lactic_acid",
+    "verification": "verified",
+    "eCode": "E270",
+    "names": [
+      "lactic acid"
+    ],
+    "riskTier": "safe",
+    "evidenceLevel": "moderate",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [],
+    "explanation": "Acidity regulator; affirmed as GRAS (not for infant foods).",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 184.1061 Lactic acid",
+        "url": "https://www.ecfr.gov/current/title-21/section-184.1061",
+        "accessed": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "paprika_oleoresin",
+    "verification": "verified",
+    "eCode": "E160c",
+    "names": [
+      "paprika oleoresin",
+      "oleoresin of paprika",
+      "paprika extract"
+    ],
+    "riskTier": "safe",
+    "evidenceLevel": "moderate",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [],
+    "explanation": "Natural red coloring from paprika; permitted by FDA without certification.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 73.345 Paprika oleoresin",
+        "url": "https://www.ecfr.gov/current/title-21/section-73.345",
+        "accessed": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "beta_carotene",
+    "verification": "verified",
+    "eCode": "E160a",
+    "names": [
+      "beta carotene",
+      "beta-carotene"
+    ],
+    "riskTier": "safe",
+    "evidenceLevel": "moderate",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [],
+    "explanation": "Orange coloring and vitamin A source; permitted as a color (21 CFR 73.95) and affirmed as GRAS (184.1245).",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 73.95 β-Carotene",
+        "url": "https://www.ecfr.gov/current/title-21/section-73.95",
+        "accessed": "2026-12-06"
+      },
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 184.1245 Beta-carotene",
+        "url": "https://www.ecfr.gov/current/title-21/section-184.1245",
+        "accessed": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "l_cysteine",
+    "verification": "verified",
+    "eCode": "E920",
+    "names": [
+      "l-cysteine",
+      "cysteine"
+    ],
+    "riskTier": "safe",
+    "evidenceLevel": "moderate",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [],
+    "explanation": "Amino acid used as a dough conditioner; affirmed as GRAS for that use. May be animal-derived (flagged by the vegan and vegetarian checks).",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 184.1271 L-Cysteine",
+        "url": "https://www.ecfr.gov/current/title-21/section-184.1271",
+        "accessed": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "guar_gum",
+    "verification": "verified",
+    "eCode": "E412",
+    "names": [
+      "guar gum",
+      "guar"
+    ],
+    "riskTier": "safe",
+    "evidenceLevel": "moderate",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [],
+    "explanation": "Thickener from guar beans; affirmed as GRAS with use limits.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 184.1339 Guar gum",
+        "url": "https://www.ecfr.gov/current/title-21/section-184.1339",
+        "accessed": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "turmeric",
+    "verification": "verified",
+    "eCode": "E100",
+    "names": [
+      "turmeric",
+      "turmeric extract",
+      "turmeric oleoresin"
+    ],
+    "riskTier": "safe",
+    "evidenceLevel": "moderate",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [],
+    "explanation": "Natural yellow coloring; permitted by FDA without certification (21 CFR 73.600, oleoresin 73.615).",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 73.600 Turmeric",
+        "url": "https://www.ecfr.gov/current/title-21/section-73.600",
+        "accessed": "2026-12-06"
+      },
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 73.615 Turmeric oleoresin",
+        "url": "https://www.ecfr.gov/current/title-21/section-73.615",
+        "accessed": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "tocopherols",
+    "verification": "verified",
+    "eCode": "E306",
+    "names": [
+      "tocopherols",
+      "mixed tocopherols",
+      "tocopherol"
+    ],
+    "riskTier": "safe",
+    "evidenceLevel": "moderate",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [],
+    "explanation": "Vitamin E, used as an antioxidant; GRAS.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 182.3890 Tocopherols",
+        "url": "https://www.ecfr.gov/current/title-21/section-182.3890",
+        "accessed": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "xanthan_gum",
+    "verification": "verified",
+    "eCode": "E415",
+    "names": [
+      "xanthan gum"
+    ],
+    "riskTier": "safe",
+    "evidenceLevel": "moderate",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [],
+    "explanation": "Thickener made by fermentation; FDA permits it under 21 CFR 172.695.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 172.695 Xanthan gum",
+        "url": "https://www.ecfr.gov/current/title-21/section-172.695",
+        "accessed": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "potassium_chloride",
+    "verification": "verified",
+    "eCode": "E508",
+    "names": [
+      "potassium chloride"
+    ],
+    "riskTier": "safe",
+    "evidenceLevel": "moderate",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [],
+    "explanation": "Salt substitute and flavor enhancer; affirmed as GRAS.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 184.1622 Potassium chloride",
+        "url": "https://www.ecfr.gov/current/title-21/section-184.1622",
+        "accessed": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "sorbic_acid",
+    "verification": "verified",
+    "eCode": "E200",
+    "names": [
+      "sorbic acid"
+    ],
+    "riskTier": "safe",
+    "evidenceLevel": "moderate",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [],
+    "explanation": "Preservative against yeast and mold; GRAS.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 182.3089 Sorbic acid",
+        "url": "https://www.ecfr.gov/current/title-21/section-182.3089",
+        "accessed": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "potassium_bicarbonate",
+    "verification": "verified",
+    "eCode": "E501",
+    "names": [
+      "potassium bicarbonate"
+    ],
+    "riskTier": "safe",
+    "evidenceLevel": "moderate",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [],
+    "explanation": "Leavening agent; affirmed as GRAS.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 184.1613 Potassium bicarbonate",
+        "url": "https://www.ecfr.gov/current/title-21/section-184.1613",
+        "accessed": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "locust_bean_gum",
+    "verification": "verified",
+    "eCode": "E410",
+    "names": [
+      "locust bean gum",
+      "carob bean gum"
+    ],
+    "riskTier": "safe",
+    "evidenceLevel": "moderate",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [],
+    "explanation": "Thickener from carob seeds; affirmed as GRAS with use limits.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 184.1343 Locust (carob) bean gum",
+        "url": "https://www.ecfr.gov/current/title-21/section-184.1343",
+        "accessed": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "potassium_citrate",
+    "verification": "verified",
+    "eCode": "E332",
+    "names": [
+      "potassium citrate"
+    ],
+    "riskTier": "safe",
+    "evidenceLevel": "moderate",
+    "regulatoryStatus": {
+      "us": "permitted"
+    },
+    "affectedPopulation": [
+      "general"
+    ],
+    "healthConcern": [],
+    "explanation": "Acidity regulator; affirmed as GRAS.",
+    "sourceReferences": [
+      {
+        "publisher": "FDA",
+        "title": "21 CFR 184.1625 Potassium citrate",
+        "url": "https://www.ecfr.gov/current/title-21/section-184.1625",
+        "accessed": "2026-12-06"
       }
     ]
   }

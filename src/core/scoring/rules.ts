@@ -53,6 +53,7 @@ export type Band = "Excellent" | "Good" | "Fair" | "Poor" | "Very Poor";
  * v0.3.5 (D36): fiber claim thresholds from the 28 g Daily Value; no point values changed.
  * v0.4.0 (D37): personal score (profile adjustments, step 5); the general score is unchanged.
  * v0.4.1 (D38): diabetic PR-SUGAR for drinks uses total sugars; the general score is unchanged.
+ * v0.4.2 (D39): additive dictionary verified against primary sources; production now scores it (rules table unchanged).
  */
 export const RULES: Rules = {
   version: RULES_VERSION,
