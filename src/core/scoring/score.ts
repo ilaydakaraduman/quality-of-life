@@ -7,6 +7,7 @@ import { additiveDictionarySchema, type AdditiveDictionary } from "@/core/ingred
 import { LEXICON, type Lexicon } from "@/core/ingredients/lexicon";
 import { findUnreviewedAdditives } from "@/core/ingredients/unreviewed";
 import { detectAllergens } from "@/core/ingredients/allergens";
+import { checkClaims } from "@/core/claims/check";
 import { per100 } from "@/core/normalize/per100";
 import { normalizedProductSchema, type NormalizedProduct } from "@/core/types";
 import additivesData from "@/data/additives.json";
@@ -85,6 +86,7 @@ export function score(input: NormalizedProduct, options: ScoreOptions = {}): Sco
     ...(e.riskTier === "caution" || e.riskTier === "avoid" ? { warning: e.explanation } : {}),
   }));
   const banners = facts.additives.filter(isRevoked).map(bannerFor);
+  const allergens = detectAllergens(product);
   const unreviewedAdditives = findUnreviewedAdditives(facts.names, lex, dictionary);
 
   const reasons: string[] = [];
@@ -106,7 +108,8 @@ export function score(input: NormalizedProduct, options: ScoreOptions = {}): Sco
     productType: type,
     nova,
     additives,
-    allergens: detectAllergens(product),
+    allergens,
+    claims: checkClaims(product, allergens, lex),
     banners,
     unreviewedAdditives,
     confidence,

@@ -323,3 +323,20 @@ Items marked **[author: …]** must be completed or verified by the author. Scre
 - **Rejected / changed:** **[author]**
 - **Verification:** Full suite, lint and typecheck green; golden products' allergens compared with Open Food Facts tags. **[author]**
 - **Lesson:** "Unknown is never safe" needed an explicit rule for empty or unreadable lists, and the parser had to learn where the ingredient list ends, or a "may contain" warning would have become a detected allergen.
+
+### AI-0020: 2026-12-06: Packaging claim checker (Phase 1, part 2 of 3)
+- **Tool:** Claude Code (CLI)
+- **Model:** Claude Opus 5.5
+- **Phase / story:** Phase 1 / D1 claim checker, SPEC §5.7, §5.9 (D35)
+- **Prompt(s):**
+  1. "Part 1 approved, push it. Keep cant_verify. For Part 2 claims: I don't have the packages, so propose the printed claims for each of the 20 fixtures from Open Food Facts label data and front-of-pack info, with the source for each, for my approval… Mark ones you can't source as uncertain. Don't write the claim checker until I approve the list."
+  2. "Claim list approved with these edits: keep Tropicana's "100% juice" and "no added sugar" claims, sourced from the Kroger product page… Drop the unsourced Silk "dairy-free" claim. Keep granola "organic" marked uncertain. Approve all your proposed rules as D35… Add the claims to the fixtures with sources and my approval, then write Part 2 test-first. Show me the verdict table, commit locally, don't push."
+- **Screenshot(s):** `screenshots/AI-0020-claim-list.png`, `screenshots/AI-0020-verdicts.png` **[author: verify]**
+- **Output summary:** Claude fetched Open Food Facts label tags and front-of-pack photos for the 20 fixtures (generic User-Agent, 1–2 s pacing), read the printed claims from the photos, and proposed a claim list with source and certainty for each, flagging what it couldn't source (Tropicana, Silk "dairy-free", granola "organic") and a mismatch with the author's list (Quest says 21 g protein, not 20 g). It also listed the claims with no SPEC rule and proposed rules for them. After approval: 44 claims added to the fixtures (`packagingClaims`, approved by the author, with source URLs and certainty); tests written first from §5.7 and D35 (95 tests, shown failing against a stub), then `checkClaims` in `core/claims/check.ts` with curated term lists in `src/data/claim-terms.json`. `ScoreResult.claims` added; claims never change the score (rules v0.3.4). Golden test checks the author's saltines expectation and that every approved claim gets a verdict. 535 tests total, core branch coverage 98.8 %.
+- **Notable results:** Froot Loops "Good source of fiber" is inconsistent with the fixture's label data (2 g fiber per 39 g serving vs. 2.5 g); Froot Loops and saltines "whole grain" are inconsistent with the heuristic; organic, natural, gluten-free, relative and net-carb claims are can't verify by rule.
+- **Flagged:** SPEC fiber thresholds (2.5 g / 5 g) use the old 25 g fiber DV; FDA's current DV is 28 g (2.8 g / 5.6 g). The code follows the SPEC until the author decides.
+- **Decisions (author):** claim list edits (Tropicana sourced from the Kroger page of a different size/UPC and the brand page; Silk "dairy-free" dropped; granola "organic" uncertain); D35 rules; amount statements checked with FDA rounding; Fage "0 % milkfat" as fat-free; Smucker's "8 g protein" as good source of protein; keep `cant_verify`.
+- **Accepted:** **[author]**
+- **Rejected / changed:** **[author]**
+- **Verification:** Full suite, lint and typecheck green; verdict table reviewed by the author. Tropicana sources were supplied by the author and not fetched by Claude. **[author]**
+- **Lesson:** The fixtures had no claim data at all; reading front-of-pack photos gave sourced claims, and the real labels exposed one claim (Froot Loops fiber) that the recorded nutrition data doesn't support.

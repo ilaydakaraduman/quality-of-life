@@ -33,7 +33,7 @@ function isDairyOrSoy(first: ParsedIngredient | undefined, lex: Lexicon): boolea
 }
 
 /** First ingredient (depth-first) whose name is a grain or starch. */
-function firstGrainNode(list: ParsedIngredient[], lex: Lexicon): ParsedIngredient | null {
+export function firstGrainNode(list: ParsedIngredient[], lex: Lexicon): ParsedIngredient | null {
   for (const item of list) {
     if (hasAnyTerm([item.name], lex.grainOrStarch)) return item;
     const inner = firstGrainNode(item.subIngredients, lex);

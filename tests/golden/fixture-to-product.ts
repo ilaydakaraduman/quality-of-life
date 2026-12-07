@@ -3,7 +3,7 @@
  * It copies values as recorded. A null snapshot value stays null (unknown), never 0.
  */
 import { parseIngredients } from "@/core/ingredients/parse";
-import { normalizedProductSchema, type NormalizedProduct, type NutrientKey } from "@/core/types";
+import { normalizedProductSchema, type ClaimInput, type NormalizedProduct, type NutrientKey } from "@/core/types";
 import golden from "../fixtures/golden/golden-products.json";
 
 type SnapshotNutrient = { value: number; source: "off" | "manual" } | null;
@@ -25,6 +25,22 @@ export interface GoldenFixture {
     nova: { status: "official"; group: 1 | 2 | 3 | 4 } | { status: "unknown" };
   };
   expectations?: { ruleId: string; applies: boolean; reason: string }[];
+  /** Author-stated claim verdicts (human-authored, never adjusted to make code pass). */
+  claimExpectations?: { claimId: ClaimInput["claimId"]; verdict: "consistent" | "inconsistent" | "cant_verify"; reason: string }[];
+  /** Printed packaging claims, approved by the author with a source each (D35). */
+  packagingClaims: {
+    approvedBy: "author";
+    approvedOn: string;
+    note?: string;
+    claims: {
+      claimId: ClaimInput["claimId"];
+      printed: string;
+      stated?: ClaimInput["stated"];
+      source: { type: "off_front_photo" | "off_label_tag" | "product_name" | "retailer_page"; url: string };
+      certainty: "sure" | "likely" | "uncertain";
+      note?: string;
+    }[];
+  };
 }
 
 export const goldenRulesVersion: string = golden.rulesVersion;
@@ -71,6 +87,12 @@ export function fixtureToProduct(fx: GoldenFixture): NormalizedProduct {
     allergenStatement: null,
     nova: snap.nova.status === "official" ? { ...snap.nova, source: "off" } : { status: "unknown" },
     fvlPercent: null,
-    claims: [],
+    claims: fx.packagingClaims.claims.map((c) => ({
+      claimId: c.claimId,
+      // Open Food Facts photos/tags/names are label data; a retailer page was supplied by the author.
+      source: c.source.type === "retailer_page" ? "user" : "off_label",
+      text: c.printed,
+      ...(c.stated === undefined ? {} : { stated: c.stated }),
+    })),
   });
 }

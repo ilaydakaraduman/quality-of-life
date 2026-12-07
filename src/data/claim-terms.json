@@ -1,0 +1,12 @@
+{
+  "$comment": "Curated ingredient lists for the claim checker (SPEC §5.7, D35). Matching is whole-word over parsed ingredient names.",
+  "artificialColors": ["artificial color", "artificial colors", "artificial coloring", "fd&c", "red 40", "red no. 40", "red 3", "red no. 3", "yellow 5", "yellow no. 5", "yellow 6", "yellow no. 6", "blue 1", "blue no. 1", "blue 2", "blue no. 2", "green 3", "green no. 3", "citrus red 2", "orange b", "allura red", "tartrazine", "sunset yellow", "brilliant blue", "erythrosine", "indigotine"],
+  "artificialFlavors": ["artificial flavor", "artificial flavors", "artificial flavoring", "artificial flavour", "ethyl vanillin"],
+  "syntheticPreservatives": ["sodium benzoate", "potassium benzoate", "benzoic acid", "potassium sorbate", "sorbic acid", "calcium sorbate", "calcium propionate", "sodium propionate", "propionic acid", "bha", "bht", "tbhq", "propyl gallate", "sodium nitrite", "sodium nitrate", "potassium nitrite", "potassium nitrate", "sulfur dioxide", "sodium sulfite", "sodium bisulfite", "sodium metabisulfite", "potassium metabisulfite", "potassium bisulfite", "calcium disodium edta", "disodium edta", "preservative", "preservatives"],
+  "artificialSweeteners": ["aspartame", "sucralose", "acesulfame potassium", "acesulfame k", "acesulfame-k", "ace-k", "saccharin", "neotame", "advantame", "cyclamate"],
+  "hfcs": ["high fructose corn syrup", "hfcs", "glucose-fructose syrup"],
+  "genericSyrup": ["syrup"],
+  "glutenGrains": ["wheat", "barley", "rye", "malt", "triticale", "spelt", "kamut", "semolina", "durum", "farina", "farro", "einkorn", "emmer", "bulgur", "couscous", "seitan", "oat", "oats", "oat flour", "oatmeal"],
+  "glutenFreeOats": ["gluten-free oat", "gluten free oat", "gluten-free oats", "gluten free oats"],
+  "juice": ["juice", "juice concentrate", "juice from concentrate"]
+}

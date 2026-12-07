@@ -29,6 +29,7 @@ export function makeProduct(
     fvl?: number | null;
     source?: "off" | "manual";
     allergenStatement?: NormalizedProduct["allergenStatement"];
+    claims?: NormalizedProduct["claims"];
   } = {},
 ): NormalizedProduct {
   const type = opts.type ?? "general";
@@ -69,6 +70,6 @@ export function makeProduct(
     allergenStatement: opts.allergenStatement ?? null,
     nova: opts.nova ?? { status: "official", group: 1, source: "off" },
     fvlPercent: opts.fvl === undefined || opts.fvl === null ? null : { value: opts.fvl, source: "off" },
-    claims: [],
+    claims: opts.claims ?? [],
   };
 }

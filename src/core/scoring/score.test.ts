@@ -1,5 +1,5 @@
 /**
- * Unit tests per rule, from SPEC §5.1–§5.9 (numbers taken from the spec tables, v0.3.3).
+ * Unit tests per rule, from SPEC §5.1–§5.9 (numbers taken from the spec tables, v0.3.4).
  */
 import { describe, expect, it } from "vitest";
 import { entry } from "./__fixtures__/additive";
@@ -24,7 +24,7 @@ describe("baseline", () => {
   it("a neutral product scores 100 with a line per rule", () => {
     const r = general({});
     expect(r.general!.score).toBe(100);
-    expect(r.rulesVersion).toBe("0.3.3");
+    expect(r.rulesVersion).toBe("0.3.4");
     expect(lines(r).map((l) => l.ruleId)).toEqual([
       "N-SUGAR", "N-SATFAT", "N-SODIUM", "N-ENERGY", "N-TRANS", "B-FIBER", "B-PROTEIN", "B-FVL", "P-NOVA",
     ]);
@@ -455,6 +455,16 @@ describe("allergens in the result (§5.9, C3)", () => {
 
   it("allergens never change the general score", () => {
     expect(general({}, { ingredients: "oats, milk" }).general!.score).toBe(general({}, { ingredients: "oats" }).general!.score);
+  });
+});
+
+describe("claims in the result (§5.7, §5.9)", () => {
+  it("returns one verdict per claim and never changes the score", () => {
+    const base = makeProduct({ sodium: 500 }, { ingredients: "oats, salt" });
+    const withClaim = { ...base, claims: [{ claimId: "low_sodium" as const, source: "off_label" as const }] };
+    const r = score(withClaim);
+    expect(r.claims).toMatchObject([{ claimId: "low_sodium", verdict: "inconsistent" }]);
+    expect(r.general!.score).toBe(score(base).general!.score);
   });
 });
 

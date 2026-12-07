@@ -48,6 +48,68 @@ export const allergenSchema = z.enum([
 export type Allergen = z.infer<typeof allergenSchema>;
 export const ALLERGENS: readonly Allergen[] = allergenSchema.options;
 
+/** Packaging claims the checker knows (SPEC §5.7, D35). */
+export const claimIdSchema = z.enum([
+  "sugar_free",
+  "no_added_sugar",
+  "reduced_sugar",
+  "fat_free",
+  "low_fat",
+  "sodium_free",
+  "very_low_sodium",
+  "low_sodium",
+  "high_fiber",
+  "good_source_fiber",
+  "high_protein",
+  "good_source_protein",
+  "gluten_free",
+  "natural",
+  "no_artificial_colors",
+  "no_artificial_flavors",
+  "no_artificial_preservatives",
+  "no_artificial_sweeteners",
+  "whole_grain",
+  "calorie_free",
+  "unsweetened",
+  "dairy_free",
+  "organic",
+  "juice_100",
+  "relative",
+  "amount",
+]);
+export type ClaimId = z.infer<typeof claimIdSchema>;
+
+/** Nutrients an amount statement can name ("1 g sugar", "21 g protein"); netCarbs/wholeGrain can't be checked. */
+export const statedNutrientSchema = z.enum([
+  "energy",
+  "sugarsTotal",
+  "sugarsAdded",
+  "saturatedFat",
+  "sodium",
+  "totalFat",
+  "transFat",
+  "totalCarbs",
+  "fiber",
+  "protein",
+  "netCarbs",
+  "wholeGrain",
+]);
+export type StatedNutrient = z.infer<typeof statedNutrientSchema>;
+
+export const claimInputSchema = z
+  .object({
+    claimId: claimIdSchema,
+    source: z.enum(["off_label", "ocr_confirmed", "user"]),
+    /** Printed wording, shown with the verdict. */
+    text: z.string().optional(),
+    /** Required for "amount" claims: the stated amount per serving. */
+    stated: z.object({ nutrient: statedNutrientSchema, value: z.number().min(0), unit: z.enum(["g", "mg", "kcal"]) }).optional(),
+  })
+  .refine((c) => (c.claimId === "amount") === (c.stated !== undefined), {
+    message: "amount claims need a stated value; other claims must not have one",
+  });
+export type ClaimInput = z.infer<typeof claimInputSchema>;
+
 export const normalizedProductSchema = z.object({
   productId: z.string().min(1),
   gtin: z.string().nullable(),
@@ -87,9 +149,7 @@ export const normalizedProductSchema = z.object({
     z.object({ status: z.literal("unknown") }),
   ]),
   fvlPercent: z.object({ value: z.number().min(0).max(100), source: z.literal("off") }).nullable(),
-  claims: z.array(
-    z.object({ claimId: z.string(), source: z.enum(["off_label", "ocr_confirmed", "user"]) }),
-  ),
+  claims: z.array(claimInputSchema),
 });
 
 export type NormalizedProduct = z.infer<typeof normalizedProductSchema>;

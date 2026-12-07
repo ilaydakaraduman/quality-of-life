@@ -67,6 +67,19 @@ describe("golden fixtures", () => {
         expect(applies, exp.reason).toBe(exp.applies);
       });
     }
+
+    for (const exp of fx.claimExpectations ?? []) {
+      it(`${fx.id} claim expectation: ${exp.claimId} is ${exp.verdict}`, () => {
+        const verdicts = score(fixtureToProduct(fx), CALIBRATION).claims.filter((c) => c.claimId === exp.claimId);
+        expect(verdicts.length, exp.reason).toBeGreaterThan(0);
+        for (const v of verdicts) expect(v.verdict, exp.reason).toBe(exp.verdict);
+      });
+    }
+
+    it(`${fx.id}: every approved packaging claim gets a verdict`, () => {
+      const r = score(fixtureToProduct(fx), CALIBRATION);
+      expect(r.claims).toHaveLength(fx.packagingClaims.claims.length);
+    });
   }
 });
 

@@ -116,7 +116,7 @@ Format: _As a [persona], I want [goal] so that [benefit]._ Acceptance criteria a
 - If total sugars were used instead of added sugars, the sugar line says so.
 - Bonuses and penalties are visually distinct and sorted by absolute impact.
 - Each rule links to a short plain-language rationale.
-- The rules version (e.g., `scoring v0.3.3`) is displayed and stored with history entries.
+- The rules version (e.g., `scoring v0.3.4`) is displayed and stored with history entries.
 
 **B3. Insufficient data.** _As any user, I want to be told when a score can't be computed reliably._
 - Given any required nutrient (energy, sugars, saturated fat, sodium) is missing, then no Health Score is shown. Instead the app shows "Not enough data" plus whatever partial checks are possible, and offers photo/manual entry.
@@ -231,7 +231,7 @@ Format: _As a [persona], I want [goal] so that [benefit]._ Acceptance criteria a
 
 ---
 
-## 5. Scoring Rules: v0.3.3 (calibrated, D28, D30, D33, D34)
+## 5. Scoring Rules: v0.3.4 (calibrated, D28, D30, D33, D34, D35)
 
 > **Hard rule:** The score is computed by a pure, deterministic TypeScript function with no network, LLM, randomness, or clock access:
 > `score(product: NormalizedProduct, profile?: Profile, rules = RULES_V0_3_1) → ScoreResult`
@@ -317,7 +317,7 @@ interface NormalizedProduct {
     | { status: "estimated"; group: 1 | 2 | 3 | 4; markers: string[]; source: "derived" }
     | { status: "unknown" };
   fvlPercent: { value: number; source: "off" } | null; // only from a source; never guessed
-  claims: { claimId: string; source: "off_label" | "ocr_confirmed" | "user" }[];
+  claims: { claimId: ClaimId; source: "off_label" | "ocr_confirmed" | "user"; text?: string; stated?: { nutrient: NutrientKey | "netCarbs" | "wholeGrain"; value: number; unit: "g" | "mg" | "kcal" } }[];  // stated only for amount statements (D35)
 }
 ```
 
@@ -406,7 +406,9 @@ The sum of the bonus maxima (+19) describes the table; it is **not an enforced l
 When profiles combine, multipliers use the **max** per nutrient, never the product, and are always applied to the original general line (diabetic + low-sodium doesn't compound). "Avoid" overrides the personal number but the general score stays visible.
 
 ### 5.7 Claim checker rules (deterministic)
-Thresholds are per **serving / RACC**, as FDA defines them. Three verdicts only: **Consistent / Inconsistent / Can't verify**. Any required value that is unknown (e.g., no serving size, no ingredient list) gives **Can't verify**. "Threshold check" rows are Inconsistent when the threshold is not met.
+Thresholds are per **serving / RACC**, as FDA defines them. Three verdicts only: **Consistent / Inconsistent / Can't verify**. Any required value that is unknown (e.g., no serving size, no ingredient list) gives **Can't verify**. "Threshold check" rows are Inconsistent when the threshold is not met; thresholds are minimums for "good source" / "high" claims and maximums for "free" / "low" claims. The labeled serving is used (the RACC isn't in the data). Claims never affect the score.
+
+> **Flag for the author:** the fiber thresholds below (5 g / 2.5 g) come from the old 25 g fiber Daily Value. FDA's current DV is 28 g (2016 rule), which gives 5.6 g / 2.8 g. The code follows this table until the author decides.
 
 | Claim | Rule (source) | Verdict logic |
 |---|---|---|
@@ -422,6 +424,13 @@ Thresholds are per **serving / RACC**, as FDA defines them. Three verdicts only:
 | No artificial colors / flavors / preservatives | Ingredient check against artificial lists | Inconsistent on match |
 | No artificial sweeteners | Ingredient check | Inconsistent on match |
 | Whole grain | First ingredient is a whole grain (app heuristic, documented as such) | Inconsistent if the first grain ingredient is refined; otherwise Consistent (heuristic noted) |
+| Calorie-free / zero calories _(D35)_ | < 5 kcal per serving (21 CFR 101.60(b)) | Threshold check |
+| Unsweetened _(D35, app heuristic)_ | No formal FDA definition | Inconsistent if any sweetening ingredient is present (added sugars, syrups, juice, non-nutritive sweeteners, sugar alcohols); otherwise Consistent (heuristic noted) |
+| Dairy-free _(D35, app heuristic)_ | No formal FDA definition | Inconsistent if milk is **detected** (allergen detection, D34); Can't verify if milk is unknown; otherwise Consistent (heuristic noted; a "may contain milk" statement is mentioned) |
+| Organic _(D35)_ | USDA National Organic Program (7 CFR 205) | **Always Can't verify** (certification can't be checked from label data) |
+| 100 % juice _(D35)_ | Percentage juice declaration (21 CFR 101.30) | Consistent if every top-level ingredient is juice, juice concentrate or water; otherwise Inconsistent |
+| Relative claims (e.g., "30 % less fat") _(D35)_ | Need a reference product (21 CFR 101.13(j)) | **Always Can't verify** |
+| Amount statements (e.g., "1 g sugar", "21 g protein") _(D35)_ | Stated amount vs. the label's per-serving value, rounded per 21 CFR 101.9(c) (fat to 0.5 g below 5 g; sodium to 5 mg up to 140 mg, then 10 mg; calories to 5 kcal up to 50, then 10; other grams to 1 g; below the smallest increment = 0) | Consistent if equal; otherwise Inconsistent. "Net carbs" and whole-grain grams: Can't verify |
 
 ### 5.8 Data completeness & confidence
 - **Required for a Health Score:** energy, sugars (total or added), saturated fat, sodium, serving size (if per-serving data), ingredient list.
@@ -437,7 +446,7 @@ Thresholds are per **serving / RACC**, as FDA defines them. Three verdicts only:
 ### 5.9 Output contract
 ```ts
 ScoreResult {
-  rulesVersion: "0.3.3";
+  rulesVersion: "0.3.4";
   productType: "general" | "beverage" | "fats_nuts";
   general: { score: number /*1..100*/; band: Band; lines: BreakdownLine[] };   // incl. CAP-* and CLAMP lines
   personal?: {
@@ -449,7 +458,7 @@ ScoreResult {
   };
   allergens: { allergen: Allergen; state: "detected" | "not_detected" | "unknown"; mayContain: boolean; matches: string[]; cautions: string[] }[];  // all 9, even without a Health Score (D34)
   nova: { status: "official" | "estimated" | "unknown"; group?: 1 | 2 | 3 | 4 };
-  claims: { claimId: string; verdict: "consistent" | "inconsistent" | "cant_verify"; reason: string; ruleSource: string; note?: string }[];
+  claims: { claimId: ClaimId; verdict: "consistent" | "inconsistent" | "cant_verify"; reason: string; ruleSource: string; note?: string; text?: string }[];  // text = printed wording
   additives: { additiveId: string; riskTier: RiskTier; regulatoryStatus: RegulatoryStatus; evidenceLevel: EvidenceLevel; warning?: string }[];
   banners: { kind: "revoked" | "no_longer_gras"; additiveId: string; message: string }[];
   unreviewedAdditives: string[];         // additive-like ingredients with no dictionary entry: flagged, 0 points (D33)
@@ -470,7 +479,7 @@ BreakdownLine {
 ```
 
 ### 5.10 Testing & calibration of the engine
-- **Golden fixtures:** 20 real reference products (D13) (water, plain oats, Greek yogurt, cola, diet cola, potato chips, granola bar, protein bar, olive oil, almonds, white bread, breakfast cereal, frozen pizza, …), each with an **expected score range** agreed _before_ tuning. Rules are tuned until all fixtures pass, then frozen (current version: v0.3.3, D34). Calibration scores the fixtures with the full dictionary, including `unverified` entries (D29). A fixture range may be revised only by the author, with the old range, date, rules version and reason recorded in the fixture (`rangeRevisions`). Any later rule change bumps the version and updates fixtures in the same PR.
+- **Golden fixtures:** 20 real reference products (D13) (water, plain oats, Greek yogurt, cola, diet cola, potato chips, granola bar, protein bar, olive oil, almonds, white bread, breakfast cereal, frozen pizza, …), each with an **expected score range** agreed _before_ tuning. Rules are tuned until all fixtures pass, then frozen (current version: v0.3.4, D35). Calibration scores the fixtures with the full dictionary, including `unverified` entries (D29). A fixture range may be revised only by the author, with the old range, date, rules version and reason recorded in the fixture (`rangeRevisions`). Any later rule change bumps the version and updates fixtures in the same PR.
 - **Property-based tests (fast-check):** score always in 1..100; deterministic; `score = round(100 + Σ lines)` for general and personal scores, including capped, limited, and clamped cases; lower cap wins; unknown inputs never change the score versus a rule-disabled run; monotonicity (more sugar/sat fat/sodium never raises the score; more fiber never lowers it, holding the rest constant); profile score ≤ general + 5.
 - **Unit tests** per rule, per interpolation boundary, per claim rule, per allergen synonym, and for UPC normalization. Additive-specific: caution/limit tiers never change the score; avoid total never below −30; `P-REVOKED` is never capped; `N-TRANS` is skipped when the PHO `P-REVOKED` line applies.
 - **Dictionary data test:** every entry validates against the §5.11 schema, and every `avoid` or `revoked`/`no_longer_gras` entry has at least one **primary** source (FDA, EFSA, JECFA, WHO/IARC). A CSPI reference alone fails the test. Every source of a `verified` entry has an `accessed` date.
@@ -668,6 +677,7 @@ scripts/               # seed import, category averages, docs/SCORING.md generat
 | D32 | Cosmetics scoring is post-deadline | Cosmetics and personal care scoring (Open Beauty Facts) goes to backlog B7: it needs a separate rule set (INCI names, skin/inhalation exposure, FDA cosmetics rules), its own research and fixtures, and must never be mixed with food scores | User |
 | D33 | Unreviewed additives are flagged (rules v0.3.2) | Implements the §5.1 scoring principle: ingredients that look like additives, sweeteners, colors, preservatives or processing aids (curated `additiveLike` list in `ingredient-terms.json`, sweetener lists, or an E-number) but have no entry in the dictionary in use get one 0-point `P-ADDITIVE-UNREVIEWED` note line and appear in `unreviewedAdditives`, so the author can add them to the dictionary. No point values changed; all 20 golden fixture scores unchanged. Version bumped because the breakdown output changed (hard rule 3). Matching is term-based, so unusual names may still be missed | User |
 | D34 | Allergen detection rules (rules v0.3.3) | Big 9 from curated synonyms (`src/data/allergens.json`), sub-ingredients included; "Contains:" and cross-contact statements read from the structured statement **and** the ingredient text. Highly refined **soybean and peanut oil** (FDA labeling exemption) → not detected + may contain, amber note; other allergen oils (e.g. sesame oil) stay detected. **Coconut** is not a tree nut (FDA Edition 5, 2025) → amber note only. No ingredient list (or an empty one) → every allergen unknown, except allergens named in a Contains statement. The parser now stops at cross-contact statements so they aren't scored as ingredients (version bump; no fixture score changed) | User |
+| D35 | Claim checker rules and golden claims (rules v0.3.4) | New claim rules: calorie-free (< 5 kcal/serving), unsweetened and dairy-free (labeled app heuristics), organic (always can't verify), 100 % juice, relative claims (always can't verify), amount statements checked against the per-serving label value with FDA rounding. Fage "0 % milkfat" is checked as fat-free; Smucker's "8 g protein" as good source of protein. "No added sugar" uses the added-sugar synonyms plus "syrup", not plain juice. The 20 golden fixtures carry 44 author-approved printed claims, each with a source (Open Food Facts front photo, label tag or product name; Tropicana from the Kroger page of a different size/UPC and the Tropicana brand page) and a certainty; Silk "dairy-free" dropped (no source), granola "organic" uncertain. Author expectation: saltines' whole-grain claim is inconsistent | User |
 
 **Rejected review suggestions** (all: *out of scope for a 1-week course project*):
 
