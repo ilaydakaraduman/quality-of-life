@@ -68,17 +68,13 @@ describe("golden fixtures", () => {
       });
     }
 
-    for (const exp of fx.claimExpectations ?? []) {
-      it(`${fx.id} claim expectation: ${exp.claimId} is ${exp.verdict}`, () => {
-        const verdicts = score(fixtureToProduct(fx), CALIBRATION).claims.filter((c) => c.claimId === exp.claimId);
-        expect(verdicts.length, exp.reason).toBeGreaterThan(0);
-        for (const v of verdicts) expect(v.verdict, exp.reason).toBe(exp.verdict);
+    fx.packagingClaims.claims.forEach((c, i) => {
+      it(`${fx.id} claim "${c.printed}" (${c.claimId}) is ${c.expectedVerdict}`, () => {
+        const r = score(fixtureToProduct(fx), CALIBRATION);
+        expect(r.claims).toHaveLength(fx.packagingClaims.claims.length);
+        expect(r.claims[i]!.claimId).toBe(c.claimId);
+        expect(r.claims[i]!.verdict, c.expectedVerdictReason ?? r.claims[i]!.reason).toBe(c.expectedVerdict);
       });
-    }
-
-    it(`${fx.id}: every approved packaging claim gets a verdict`, () => {
-      const r = score(fixtureToProduct(fx), CALIBRATION);
-      expect(r.claims).toHaveLength(fx.packagingClaims.claims.length);
     });
   }
 });

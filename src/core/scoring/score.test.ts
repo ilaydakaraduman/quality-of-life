@@ -1,5 +1,5 @@
 /**
- * Unit tests per rule, from SPEC §5.1–§5.9 (numbers taken from the spec tables, v0.3.4).
+ * Unit tests per rule, from SPEC §5.1–§5.9 (numbers taken from the spec tables, v0.3.5).
  */
 import { describe, expect, it } from "vitest";
 import { entry } from "./__fixtures__/additive";
@@ -24,7 +24,7 @@ describe("baseline", () => {
   it("a neutral product scores 100 with a line per rule", () => {
     const r = general({});
     expect(r.general!.score).toBe(100);
-    expect(r.rulesVersion).toBe("0.3.4");
+    expect(r.rulesVersion).toBe("0.3.5");
     expect(lines(r).map((l) => l.ruleId)).toEqual([
       "N-SUGAR", "N-SATFAT", "N-SODIUM", "N-ENERGY", "N-TRANS", "B-FIBER", "B-PROTEIN", "B-FVL", "P-NOVA",
     ]);

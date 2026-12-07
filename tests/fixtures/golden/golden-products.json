@@ -1,6 +1,6 @@
 {
   "$comment": "Golden reference products (SPEC §5.10, D13). Expected ranges and rationales are human-authored by the project author and must never be changed to make code pass (CLAUDE.md hard rule 5). Candidate products come from Open Food Facts (ODbL, https://world.openfoodfacts.org) and were approved by the author on 2026-12-06. labelSnapshot holds per-100 g/ml values from OFF (sodium converted to mg); author-approved label corrections are marked source 'manual' and listed under corrections.",
-  "rulesVersion": "0.3.4",
+  "rulesVersion": "0.3.5",
   "authoredBy": "author",
   "fixtures": [
     {
@@ -88,7 +88,8 @@
               "type": "off_front_photo",
               "url": "https://images.openfoodfacts.org/images/products/003/000/001/0402/front_en.268.400.jpg"
             },
-            "certainty": "sure"
+            "certainty": "sure",
+            "expectedVerdict": "consistent"
           },
           {
             "claimId": "no_artificial_flavors",
@@ -97,7 +98,8 @@
               "type": "off_label_tag",
               "url": "https://world.openfoodfacts.org/product/0030000010402"
             },
-            "certainty": "likely"
+            "certainty": "likely",
+            "expectedVerdict": "consistent"
           },
           {
             "claimId": "no_artificial_preservatives",
@@ -106,7 +108,8 @@
               "type": "off_label_tag",
               "url": "https://world.openfoodfacts.org/product/0030000010402"
             },
-            "certainty": "likely"
+            "certainty": "likely",
+            "expectedVerdict": "consistent"
           },
           {
             "claimId": "good_source_fiber",
@@ -115,9 +118,11 @@
               "type": "off_label_tag",
               "url": "https://world.openfoodfacts.org/product/0030000010402"
             },
-            "certainty": "likely"
+            "certainty": "likely",
+            "expectedVerdict": "consistent"
           }
-        ]
+        ],
+        "verdictsApprovedOn": "2026-12-06"
       }
     },
     {
@@ -229,7 +234,8 @@
               "type": "off_front_photo",
               "url": "https://images.openfoodfacts.org/images/products/003/800/099/1608/front_en.18.400.jpg"
             },
-            "certainty": "sure"
+            "certainty": "sure",
+            "expectedVerdict": "inconsistent"
           },
           {
             "claimId": "good_source_fiber",
@@ -238,9 +244,11 @@
               "type": "off_front_photo",
               "url": "https://images.openfoodfacts.org/images/products/003/800/099/1608/front_en.18.400.jpg"
             },
-            "certainty": "sure"
+            "certainty": "sure",
+            "expectedVerdict": "inconsistent"
           }
-        ]
+        ],
+        "verdictsApprovedOn": "2026-12-06"
       }
     },
     {
@@ -332,9 +340,11 @@
               "url": "https://world.openfoodfacts.org/product/0085239045930"
             },
             "certainty": "uncertain",
-            "note": "From the product name only; no USDA organic seal seen (no front photo)."
+            "note": "From the product name only; no USDA organic seal seen (no front photo).",
+            "expectedVerdict": "cant_verify"
           }
-        ]
+        ],
+        "verdictsApprovedOn": "2026-12-06"
       }
     },
     {
@@ -422,7 +432,8 @@
               "type": "off_front_photo",
               "url": "https://images.openfoodfacts.org/images/products/088/884/900/0005/front_en.310.400.jpg"
             },
-            "certainty": "sure"
+            "certainty": "sure",
+            "expectedVerdict": "consistent"
           },
           {
             "claimId": "amount",
@@ -436,7 +447,8 @@
               "nutrient": "protein",
               "value": 21,
               "unit": "g"
-            }
+            },
+            "expectedVerdict": "consistent"
           },
           {
             "claimId": "amount",
@@ -450,7 +462,8 @@
               "nutrient": "sugarsTotal",
               "value": 1,
               "unit": "g"
-            }
+            },
+            "expectedVerdict": "consistent"
           },
           {
             "claimId": "amount",
@@ -464,9 +477,11 @@
               "nutrient": "netCarbs",
               "value": 4,
               "unit": "g"
-            }
+            },
+            "expectedVerdict": "cant_verify"
           }
-        ]
+        ],
+        "verdictsApprovedOn": "2026-12-06"
       }
     },
     {
@@ -556,7 +571,8 @@
               "type": "off_label_tag",
               "url": "https://world.openfoodfacts.org/product/0028400199148"
             },
-            "certainty": "likely"
+            "certainty": "likely",
+            "expectedVerdict": "consistent"
           },
           {
             "claimId": "no_artificial_preservatives",
@@ -565,7 +581,8 @@
               "type": "off_label_tag",
               "url": "https://world.openfoodfacts.org/product/0028400199148"
             },
-            "certainty": "likely"
+            "certainty": "likely",
+            "expectedVerdict": "consistent"
           },
           {
             "claimId": "gluten_free",
@@ -574,9 +591,11 @@
               "type": "off_label_tag",
               "url": "https://world.openfoodfacts.org/product/0028400199148"
             },
-            "certainty": "likely"
+            "certainty": "likely",
+            "expectedVerdict": "cant_verify"
           }
-        ]
+        ],
+        "verdictsApprovedOn": "2026-12-06"
       }
     },
     {
@@ -661,7 +680,8 @@
               "type": "off_front_photo",
               "url": "https://images.openfoodfacts.org/images/products/082/951/530/2009/front_en.37.400.jpg"
             },
-            "certainty": "sure"
+            "certainty": "sure",
+            "expectedVerdict": "cant_verify"
           },
           {
             "claimId": "no_artificial_flavors",
@@ -670,7 +690,8 @@
               "type": "off_front_photo",
               "url": "https://images.openfoodfacts.org/images/products/082/951/530/2009/front_en.37.400.jpg"
             },
-            "certainty": "sure"
+            "certainty": "sure",
+            "expectedVerdict": "consistent"
           },
           {
             "claimId": "no_artificial_preservatives",
@@ -679,7 +700,8 @@
               "type": "off_front_photo",
               "url": "https://images.openfoodfacts.org/images/products/082/951/530/2009/front_en.37.400.jpg"
             },
-            "certainty": "sure"
+            "certainty": "sure",
+            "expectedVerdict": "consistent"
           },
           {
             "claimId": "no_artificial_colors",
@@ -688,7 +710,8 @@
               "type": "off_label_tag",
               "url": "https://world.openfoodfacts.org/product/0829515302009"
             },
-            "certainty": "likely"
+            "certainty": "likely",
+            "expectedVerdict": "consistent"
           },
           {
             "claimId": "gluten_free",
@@ -697,9 +720,11 @@
               "type": "off_label_tag",
               "url": "https://world.openfoodfacts.org/product/0829515302009"
             },
-            "certainty": "likely"
+            "certainty": "likely",
+            "expectedVerdict": "cant_verify"
           }
-        ]
+        ],
+        "verdictsApprovedOn": "2026-12-06"
       }
     },
     {
@@ -806,7 +831,8 @@
         "approvedBy": "author",
         "approvedOn": "2026-12-06",
         "claims": [],
-        "note": "Only 'Always made with real cocoa' (no SPEC claim rule)."
+        "note": "Only 'Always made with real cocoa' (no SPEC claim rule).",
+        "verdictsApprovedOn": "2026-12-06"
       }
     },
     {
@@ -905,7 +931,8 @@
               "url": "https://images.openfoodfacts.org/images/products/068/954/408/3016/front_en.459.400.jpg"
             },
             "certainty": "sure",
-            "note": "Author decision: '0% milkfat' is checked as fat-free."
+            "note": "Author decision: '0% milkfat' is checked as fat-free.",
+            "expectedVerdict": "consistent"
           },
           {
             "claimId": "gluten_free",
@@ -914,7 +941,8 @@
               "type": "off_label_tag",
               "url": "https://world.openfoodfacts.org/product/0689544083016"
             },
-            "certainty": "likely"
+            "certainty": "likely",
+            "expectedVerdict": "cant_verify"
           },
           {
             "claimId": "high_protein",
@@ -924,7 +952,8 @@
               "url": "https://images.openfoodfacts.org/images/products/068/954/408/3016/front_en.459.400.jpg"
             },
             "certainty": "uncertain",
-            "note": "Side text on the lid, barely legible."
+            "note": "Side text on the lid, barely legible.",
+            "expectedVerdict": "consistent"
           },
           {
             "claimId": "amount",
@@ -938,9 +967,11 @@
               "nutrient": "protein",
               "value": 18,
               "unit": "g"
-            }
+            },
+            "expectedVerdict": "consistent"
           }
-        ]
+        ],
+        "verdictsApprovedOn": "2026-12-06"
       }
     },
     {
@@ -1029,7 +1060,8 @@
               "type": "off_front_photo",
               "url": "https://images.openfoodfacts.org/images/products/001/410/008/5997/front_en.14.400.jpg"
             },
-            "certainty": "sure"
+            "certainty": "sure",
+            "expectedVerdict": "consistent"
           },
           {
             "claimId": "good_source_fiber",
@@ -1038,7 +1070,8 @@
               "type": "off_front_photo",
               "url": "https://images.openfoodfacts.org/images/products/001/410/008/5997/front_en.14.400.jpg"
             },
-            "certainty": "sure"
+            "certainty": "sure",
+            "expectedVerdict": "consistent"
           },
           {
             "claimId": "no_artificial_colors",
@@ -1047,7 +1080,8 @@
               "type": "off_front_photo",
               "url": "https://images.openfoodfacts.org/images/products/001/410/008/5997/front_en.14.400.jpg"
             },
-            "certainty": "sure"
+            "certainty": "sure",
+            "expectedVerdict": "consistent"
           },
           {
             "claimId": "no_artificial_flavors",
@@ -1056,9 +1090,11 @@
               "type": "off_front_photo",
               "url": "https://images.openfoodfacts.org/images/products/001/410/008/5997/front_en.14.400.jpg"
             },
-            "certainty": "sure"
+            "certainty": "sure",
+            "expectedVerdict": "consistent"
           }
-        ]
+        ],
+        "verdictsApprovedOn": "2026-12-06"
       }
     },
     {
@@ -1202,7 +1238,8 @@
         "approvedBy": "author",
         "approvedOn": "2026-12-06",
         "claims": [],
-        "note": "No claims found (no front photo)."
+        "note": "No claims found (no front photo).",
+        "verdictsApprovedOn": "2026-12-06"
       }
     },
     {
@@ -1293,7 +1330,9 @@
               "type": "off_front_photo",
               "url": "https://images.openfoodfacts.org/images/products/004/400/005/4953/front_en.5.400.jpg"
             },
-            "certainty": "sure"
+            "certainty": "sure",
+            "expectedVerdict": "inconsistent",
+            "expectedVerdictReason": "Author expectation stated before the checker existed: refined flour comes first, so the whole-grain claim is inconsistent (rationale: 'the whole-grain claim is misleading')."
           },
           {
             "claimId": "amount",
@@ -1307,17 +1346,12 @@
               "nutrient": "wholeGrain",
               "value": 5,
               "unit": "g"
-            }
+            },
+            "expectedVerdict": "cant_verify"
           }
-        ]
-      },
-      "claimExpectations": [
-        {
-          "claimId": "whole_grain",
-          "verdict": "inconsistent",
-          "reason": "Author expectation: refined flour comes first, so the whole-grain claim is inconsistent (rationale: 'the whole-grain claim is misleading')."
-        }
-      ]
+        ],
+        "verdictsApprovedOn": "2026-12-06"
+      }
     },
     {
       "id": "G12",
@@ -1398,7 +1432,8 @@
         "approvedBy": "author",
         "approvedOn": "2026-12-06",
         "claims": [],
-        "note": "No claims found (front photo shows only the cap)."
+        "note": "No claims found (front photo shows only the cap).",
+        "verdictsApprovedOn": "2026-12-06"
       }
     },
     {
@@ -1509,7 +1544,8 @@
               "type": "off_front_photo",
               "url": "https://images.openfoodfacts.org/images/products/004/900/005/0110/front_en.26.400.jpg"
             },
-            "certainty": "sure"
+            "certainty": "sure",
+            "expectedVerdict": "consistent"
           },
           {
             "claimId": "calorie_free",
@@ -1518,9 +1554,11 @@
               "type": "off_front_photo",
               "url": "https://images.openfoodfacts.org/images/products/004/900/005/0110/front_en.26.400.jpg"
             },
-            "certainty": "sure"
+            "certainty": "sure",
+            "expectedVerdict": "consistent"
           }
-        ]
+        ],
+        "verdictsApprovedOn": "2026-12-06"
       }
     },
     {
@@ -1664,7 +1702,8 @@
               "type": "off_front_photo",
               "url": "https://images.openfoodfacts.org/images/products/007/153/700/1204/front_en.7.400.jpg"
             },
-            "certainty": "sure"
+            "certainty": "sure",
+            "expectedVerdict": "consistent"
           },
           {
             "claimId": "natural",
@@ -1673,9 +1712,11 @@
               "type": "off_front_photo",
               "url": "https://images.openfoodfacts.org/images/products/007/153/700/1204/front_en.7.400.jpg"
             },
-            "certainty": "sure"
+            "certainty": "sure",
+            "expectedVerdict": "cant_verify"
           }
-        ]
+        ],
+        "verdictsApprovedOn": "2026-12-06"
       }
     },
     {
@@ -1780,7 +1821,8 @@
               "url": "https://www.kroger.com/p/tropicana-pure-premium-original-lots-of-pulp-no-sugar-added-100-orange-juice/0004850020564"
             },
             "certainty": "likely",
-            "note": "Source supplied by the author. The Kroger page is a different size/UPC (0004850020564) of the same product; also https://tropicana.com/products/lots-of-pulp/ (brand page)."
+            "note": "Source supplied by the author. The Kroger page is a different size/UPC (0004850020564) of the same product; also https://tropicana.com/products/lots-of-pulp/ (brand page).",
+            "expectedVerdict": "consistent"
           },
           {
             "claimId": "no_added_sugar",
@@ -1790,9 +1832,11 @@
               "url": "https://www.kroger.com/p/tropicana-pure-premium-original-lots-of-pulp-no-sugar-added-100-orange-juice/0004850020564"
             },
             "certainty": "likely",
-            "note": "Source supplied by the author. The Kroger page is a different size/UPC (0004850020564) of the same product; also https://tropicana.com/products/lots-of-pulp/ (brand page)."
+            "note": "Source supplied by the author. The Kroger page is a different size/UPC (0004850020564) of the same product; also https://tropicana.com/products/lots-of-pulp/ (brand page).",
+            "expectedVerdict": "consistent"
           }
-        ]
+        ],
+        "verdictsApprovedOn": "2026-12-06"
       }
     },
     {
@@ -1877,7 +1921,8 @@
         "approvedBy": "author",
         "approvedOn": "2026-12-06",
         "claims": [],
-        "note": "No claims found (no photos)."
+        "note": "No claims found (no photos).",
+        "verdictsApprovedOn": "2026-12-06"
       }
     },
     {
@@ -1964,7 +2009,8 @@
               "type": "off_front_photo",
               "url": "https://images.openfoodfacts.org/images/products/005/150/006/8243/front_en.56.400.jpg"
             },
-            "certainty": "sure"
+            "certainty": "sure",
+            "expectedVerdict": "cant_verify"
           },
           {
             "claimId": "good_source_protein",
@@ -1974,7 +2020,8 @@
               "url": "https://images.openfoodfacts.org/images/products/005/150/006/8243/front_en.56.400.jpg"
             },
             "certainty": "sure",
-            "note": "Author decision: '8 g protein' is checked as good source of protein."
+            "note": "Author decision: '8 g protein' is checked as good source of protein.",
+            "expectedVerdict": "consistent"
           },
           {
             "claimId": "amount",
@@ -1988,7 +2035,8 @@
               "nutrient": "protein",
               "value": 8,
               "unit": "g"
-            }
+            },
+            "expectedVerdict": "consistent"
           },
           {
             "claimId": "gluten_free",
@@ -1997,9 +2045,11 @@
               "type": "off_front_photo",
               "url": "https://images.openfoodfacts.org/images/products/005/150/006/8243/front_en.56.400.jpg"
             },
-            "certainty": "likely"
+            "certainty": "likely",
+            "expectedVerdict": "cant_verify"
           }
-        ]
+        ],
+        "verdictsApprovedOn": "2026-12-06"
       }
     },
     {
@@ -2085,7 +2135,8 @@
         "approvedBy": "author",
         "approvedOn": "2026-12-06",
         "claims": [],
-        "note": "'Dairy-free' dropped by the author (no source found)."
+        "note": "'Dairy-free' dropped by the author (no source found).",
+        "verdictsApprovedOn": "2026-12-06"
       }
     },
     {
@@ -2172,7 +2223,8 @@
               "type": "off_front_photo",
               "url": "https://images.openfoodfacts.org/images/products/004/157/005/4130/front_en.75.400.jpg"
             },
-            "certainty": "sure"
+            "certainty": "sure",
+            "expectedVerdict": "consistent"
           },
           {
             "claimId": "no_added_sugar",
@@ -2181,7 +2233,8 @@
               "type": "off_front_photo",
               "url": "https://images.openfoodfacts.org/images/products/004/157/005/4130/front_en.75.400.jpg"
             },
-            "certainty": "sure"
+            "certainty": "sure",
+            "expectedVerdict": "consistent"
           },
           {
             "claimId": "no_artificial_flavors",
@@ -2190,7 +2243,8 @@
               "type": "off_front_photo",
               "url": "https://images.openfoodfacts.org/images/products/004/157/005/4130/front_en.75.400.jpg"
             },
-            "certainty": "sure"
+            "certainty": "sure",
+            "expectedVerdict": "consistent"
           },
           {
             "claimId": "no_artificial_colors",
@@ -2199,7 +2253,8 @@
               "type": "off_front_photo",
               "url": "https://images.openfoodfacts.org/images/products/004/157/005/4130/front_en.75.400.jpg"
             },
-            "certainty": "sure"
+            "certainty": "sure",
+            "expectedVerdict": "consistent"
           },
           {
             "claimId": "gluten_free",
@@ -2208,9 +2263,11 @@
               "type": "off_label_tag",
               "url": "https://world.openfoodfacts.org/product/0041570054130"
             },
-            "certainty": "likely"
+            "certainty": "likely",
+            "expectedVerdict": "cant_verify"
           }
-        ]
+        ],
+        "verdictsApprovedOn": "2026-12-06"
       }
     },
     {
@@ -2288,7 +2345,8 @@
         "approvedBy": "author",
         "approvedOn": "2026-12-06",
         "claims": [],
-        "note": "No claims found (no photos; Non-GMO tag only)."
+        "note": "No claims found (no photos; Non-GMO tag only).",
+        "verdictsApprovedOn": "2026-12-06"
       }
     }
   ]

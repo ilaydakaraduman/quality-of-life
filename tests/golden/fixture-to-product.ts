@@ -25,13 +25,12 @@ export interface GoldenFixture {
     nova: { status: "official"; group: 1 | 2 | 3 | 4 } | { status: "unknown" };
   };
   expectations?: { ruleId: string; applies: boolean; reason: string }[];
-  /** Author-stated claim verdicts (human-authored, never adjusted to make code pass). */
-  claimExpectations?: { claimId: ClaimInput["claimId"]; verdict: "consistent" | "inconsistent" | "cant_verify"; reason: string }[];
   /** Printed packaging claims, approved by the author with a source each (D35). */
   packagingClaims: {
     approvedBy: "author";
     approvedOn: string;
     note?: string;
+    verdictsApprovedOn: string;
     claims: {
       claimId: ClaimInput["claimId"];
       printed: string;
@@ -39,6 +38,9 @@ export interface GoldenFixture {
       source: { type: "off_front_photo" | "off_label_tag" | "product_name" | "retailer_page"; url: string };
       certainty: "sure" | "likely" | "uncertain";
       note?: string;
+      /** Author-approved verdict (human-authored, never adjusted to make code pass). */
+      expectedVerdict: "consistent" | "inconsistent" | "cant_verify";
+      expectedVerdictReason?: string;
     }[];
   };
 }

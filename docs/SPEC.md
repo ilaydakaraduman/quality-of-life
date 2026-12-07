@@ -116,7 +116,7 @@ Format: _As a [persona], I want [goal] so that [benefit]._ Acceptance criteria a
 - If total sugars were used instead of added sugars, the sugar line says so.
 - Bonuses and penalties are visually distinct and sorted by absolute impact.
 - Each rule links to a short plain-language rationale.
-- The rules version (e.g., `scoring v0.3.4`) is displayed and stored with history entries.
+- The rules version (e.g., `scoring v0.3.5`) is displayed and stored with history entries.
 
 **B3. Insufficient data.** _As any user, I want to be told when a score can't be computed reliably._
 - Given any required nutrient (energy, sugars, saturated fat, sodium) is missing, then no Health Score is shown. Instead the app shows "Not enough data" plus whatever partial checks are possible, and offers photo/manual entry.
@@ -231,7 +231,7 @@ Format: _As a [persona], I want [goal] so that [benefit]._ Acceptance criteria a
 
 ---
 
-## 5. Scoring Rules: v0.3.4 (calibrated, D28, D30, D33, D34, D35)
+## 5. Scoring Rules: v0.3.5 (calibrated, D28, D30, D33, D34, D35, D36)
 
 > **Hard rule:** The score is computed by a pure, deterministic TypeScript function with no network, LLM, randomness, or clock access:
 > `score(product: NormalizedProduct, profile?: Profile, rules = RULES_V0_3_1) → ScoreResult`
@@ -408,7 +408,6 @@ When profiles combine, multipliers use the **max** per nutrient, never the produ
 ### 5.7 Claim checker rules (deterministic)
 Thresholds are per **serving / RACC**, as FDA defines them. Three verdicts only: **Consistent / Inconsistent / Can't verify**. Any required value that is unknown (e.g., no serving size, no ingredient list) gives **Can't verify**. "Threshold check" rows are Inconsistent when the threshold is not met; thresholds are minimums for "good source" / "high" claims and maximums for "free" / "low" claims. The labeled serving is used (the RACC isn't in the data). Claims never affect the score.
 
-> **Flag for the author:** the fiber thresholds below (5 g / 2.5 g) come from the old 25 g fiber Daily Value. FDA's current DV is 28 g (2016 rule), which gives 5.6 g / 2.8 g. The code follows this table until the author decides.
 
 | Claim | Rule (source) | Verdict logic |
 |---|---|---|
@@ -417,7 +416,7 @@ Thresholds are per **serving / RACC**, as FDA defines them. Three verdicts only:
 | Reduced/less sugar | ≥ 25 % less than reference | Can't verify (no reference product) |
 | Fat-free / Low fat | < 0.5 g / ≤ 3 g fat per serving (101.62) | Threshold check |
 | Sodium-free / Very low / Low sodium | < 5 mg / ≤ 35 mg / ≤ 140 mg per serving (101.61) | Threshold check |
-| High fiber / Good source of fiber | ≥ 5 g / 2.5–4.9 g per serving (101.54) | Threshold check |
+| High fiber / Good source of fiber | ≥ 5.6 g / ≥ 2.8 g per serving: 20 % / 10 % of FDA's current 28 g Daily Value (101.54, D36) | Threshold check |
 | High protein / Good source | ≥ 10 g / 5–9.9 g per serving (20 % / 10 % DV of 50 g) | Threshold check |
 | Gluten-free | < 20 ppm (101.91), which can't be measured from a label | **Always Can't verify.** If a gluten-grain ingredient is present, a prominent note names it |
 | Natural / All natural | No formal FDA definition; FDA policy: nothing artificial or synthetic added | Inconsistent ("with FDA policy") if artificial colors, flavors, synthetic preservatives, or HFCS present; otherwise Can't verify |
@@ -446,7 +445,7 @@ Thresholds are per **serving / RACC**, as FDA defines them. Three verdicts only:
 ### 5.9 Output contract
 ```ts
 ScoreResult {
-  rulesVersion: "0.3.4";
+  rulesVersion: "0.3.5";
   productType: "general" | "beverage" | "fats_nuts";
   general: { score: number /*1..100*/; band: Band; lines: BreakdownLine[] };   // incl. CAP-* and CLAMP lines
   personal?: {
@@ -479,7 +478,7 @@ BreakdownLine {
 ```
 
 ### 5.10 Testing & calibration of the engine
-- **Golden fixtures:** 20 real reference products (D13) (water, plain oats, Greek yogurt, cola, diet cola, potato chips, granola bar, protein bar, olive oil, almonds, white bread, breakfast cereal, frozen pizza, …), each with an **expected score range** agreed _before_ tuning. Rules are tuned until all fixtures pass, then frozen (current version: v0.3.4, D35). Calibration scores the fixtures with the full dictionary, including `unverified` entries (D29). A fixture range may be revised only by the author, with the old range, date, rules version and reason recorded in the fixture (`rangeRevisions`). Any later rule change bumps the version and updates fixtures in the same PR.
+- **Golden fixtures:** 20 real reference products (D13) (water, plain oats, Greek yogurt, cola, diet cola, potato chips, granola bar, protein bar, olive oil, almonds, white bread, breakfast cereal, frozen pizza, …), each with an **expected score range** agreed _before_ tuning. Rules are tuned until all fixtures pass, then frozen (current version: v0.3.5, D36). Calibration scores the fixtures with the full dictionary, including `unverified` entries (D29). A fixture range may be revised only by the author, with the old range, date, rules version and reason recorded in the fixture (`rangeRevisions`). Any later rule change bumps the version and updates fixtures in the same PR.
 - **Property-based tests (fast-check):** score always in 1..100; deterministic; `score = round(100 + Σ lines)` for general and personal scores, including capped, limited, and clamped cases; lower cap wins; unknown inputs never change the score versus a rule-disabled run; monotonicity (more sugar/sat fat/sodium never raises the score; more fiber never lowers it, holding the rest constant); profile score ≤ general + 5.
 - **Unit tests** per rule, per interpolation boundary, per claim rule, per allergen synonym, and for UPC normalization. Additive-specific: caution/limit tiers never change the score; avoid total never below −30; `P-REVOKED` is never capped; `N-TRANS` is skipped when the PHO `P-REVOKED` line applies.
 - **Dictionary data test:** every entry validates against the §5.11 schema, and every `avoid` or `revoked`/`no_longer_gras` entry has at least one **primary** source (FDA, EFSA, JECFA, WHO/IARC). A CSPI reference alone fails the test. Every source of a `verified` entry has an `accessed` date.
@@ -678,6 +677,7 @@ scripts/               # seed import, category averages, docs/SCORING.md generat
 | D33 | Unreviewed additives are flagged (rules v0.3.2) | Implements the §5.1 scoring principle: ingredients that look like additives, sweeteners, colors, preservatives or processing aids (curated `additiveLike` list in `ingredient-terms.json`, sweetener lists, or an E-number) but have no entry in the dictionary in use get one 0-point `P-ADDITIVE-UNREVIEWED` note line and appear in `unreviewedAdditives`, so the author can add them to the dictionary. No point values changed; all 20 golden fixture scores unchanged. Version bumped because the breakdown output changed (hard rule 3). Matching is term-based, so unusual names may still be missed | User |
 | D34 | Allergen detection rules (rules v0.3.3) | Big 9 from curated synonyms (`src/data/allergens.json`), sub-ingredients included; "Contains:" and cross-contact statements read from the structured statement **and** the ingredient text. Highly refined **soybean and peanut oil** (FDA labeling exemption) → not detected + may contain, amber note; other allergen oils (e.g. sesame oil) stay detected. **Coconut** is not a tree nut (FDA Edition 5, 2025) → amber note only. No ingredient list (or an empty one) → every allergen unknown, except allergens named in a Contains statement. The parser now stops at cross-contact statements so they aren't scored as ingredients (version bump; no fixture score changed) | User |
 | D35 | Claim checker rules and golden claims (rules v0.3.4) | New claim rules: calorie-free (< 5 kcal/serving), unsweetened and dairy-free (labeled app heuristics), organic (always can't verify), 100 % juice, relative claims (always can't verify), amount statements checked against the per-serving label value with FDA rounding. Fage "0 % milkfat" is checked as fat-free; Smucker's "8 g protein" as good source of protein. "No added sugar" uses the added-sugar synonyms plus "syrup", not plain juice. The 20 golden fixtures carry 44 author-approved printed claims, each with a source (Open Food Facts front photo, label tag or product name; Tropicana from the Kroger page of a different size/UPC and the Tropicana brand page) and a certainty; Silk "dairy-free" dropped (no source), granola "organic" uncertain. Author expectation: saltines' whole-grain claim is inconsistent | User |
+| D36 | Fiber claim thresholds use the current Daily Value (rules v0.3.5) | "Good source of fiber" ≥ 2.8 g and "high fiber" ≥ 5.6 g per serving (10 % / 20 % of FDA's 28 g fiber DV, 2016 Nutrition Facts rule), replacing 2.5 g / 5 g from the old 25 g DV. No golden verdict changed (Quaker 4 g, whole wheat 3 g consistent; Froot Loops 2 g inconsistent). All 44 golden claim verdicts are locked as author-approved fixture expectations | User |
 
 **Rejected review suggestions** (all: *out of scope for a 1-week course project*):
 

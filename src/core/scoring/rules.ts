@@ -40,6 +40,7 @@ export type Band = "Excellent" | "Good" | "Fair" | "Poor" | "Very Poor";
  * v0.3.2 (D33): adds the 0-point P-ADDITIVE-UNREVIEWED note; no point values changed.
  * v0.3.3 (D34): the ingredient parser stops at cross-contact statements ("May contain …"); no point values changed.
  * v0.3.4 (D35): adds the claim checker (claims never affect the score); no point values changed.
+ * v0.3.5 (D36): fiber claim thresholds from the 28 g Daily Value; no point values changed.
  */
 export const RULES_V0_3_1: Rules = {
   version: RULES_VERSION,

@@ -113,8 +113,8 @@ const THRESHOLDS: Partial<Record<ClaimId, Threshold>> = {
   sodium_free: { key: "sodium", op: "lt", limit: 5, name: "Sodium-free", source: "21 CFR 101.61(b)(1)" },
   very_low_sodium: { key: "sodium", op: "le", limit: 35, name: "Very low sodium", source: "21 CFR 101.61(b)(2)" },
   low_sodium: { key: "sodium", op: "le", limit: 140, name: "Low sodium", source: "21 CFR 101.61(b)(4)" },
-  high_fiber: { key: "fiber", op: "ge", limit: 5, name: "High fiber", source: "21 CFR 101.54(b)" },
-  good_source_fiber: { key: "fiber", op: "ge", limit: 2.5, name: "Good source of fiber", source: "21 CFR 101.54(c)" },
+  high_fiber: { key: "fiber", op: "ge", limit: 5.6, name: "High fiber", source: "21 CFR 101.54(b) (20 % DV of 28 g, D36)" },
+  good_source_fiber: { key: "fiber", op: "ge", limit: 2.8, name: "Good source of fiber", source: "21 CFR 101.54(c) (10 % DV of 28 g, D36)" },
   high_protein: { key: "protein", op: "ge", limit: 10, name: "High protein", source: "21 CFR 101.54(b) (20 % DV of 50 g)" },
   good_source_protein: {
     key: "protein",
