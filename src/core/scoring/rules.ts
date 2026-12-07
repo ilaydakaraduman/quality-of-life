@@ -54,7 +54,7 @@ export type Band = "Excellent" | "Good" | "Fair" | "Poor" | "Very Poor";
  * v0.4.0 (D37): personal score (profile adjustments, step 5); the general score is unchanged.
  * v0.4.1 (D38): diabetic PR-SUGAR for drinks uses total sugars; the general score is unchanged.
  */
-export const RULES_V0_4_0: Rules = {
+export const RULES: Rules = {
   version: RULES_VERSION,
   general: {
     sugar: [[5, 0], [22.5, -18], [45, -30]],

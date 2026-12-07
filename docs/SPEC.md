@@ -234,7 +234,7 @@ Format: _As a [persona], I want [goal] so that [benefit]._ Acceptance criteria a
 ## 5. Scoring Rules: v0.4.1 (calibrated, D28, D30, D33, D34, D35, D36, D37, D38)
 
 > **Hard rule:** The score is computed by a pure, deterministic TypeScript function with no network, LLM, randomness, or clock access:
-> `score(product: NormalizedProduct, profile?: Profile, rules = RULES_V0_4_0) → ScoreResult`
+> `score(product: NormalizedProduct, profile?: Profile, rules = RULES) → ScoreResult`
 > All thresholds below live in a versioned rules table in code. `docs/SCORING.md` is generated from that table so docs and code cannot drift apart.
 >
 > v0.3.x numbers were calibrated against the 20 golden fixtures (§5.10, D28, D30): all fixtures are in range.

@@ -54,7 +54,7 @@ Node 24 (`.nvmrc`). Copy `.env.example` → `.env` for local work (gitignored).
 | E2E (Playwright, starts dev server) | `npm run test:e2e` (first time: `npx playwright install chromium`) |
 | Prisma client / validate schema | `npm run db:generate` / `npm run db:validate` |
 | DB migration (dev, needs `DATABASE_URL`) | `npm run db:migrate` (deploy: `npm run db:deploy`) |
-| Generate scoring docs | _TBD (Phase 1)_ |
+| Generate scoring docs (CI fails if `docs/SCORING.md` is stale) | `npm run docs:scoring` |
 
 CI (`.github/workflows/ci.yml`) runs install → lint → typecheck → unit tests with the coverage gate.
 

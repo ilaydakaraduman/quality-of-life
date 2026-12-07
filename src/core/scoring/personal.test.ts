@@ -9,14 +9,14 @@ import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { makeProduct, type NutrientValues } from "./__fixtures__/product";
 import { roundHalfUp, sumPoints } from "./math";
-import { RULES_V0_4_0 } from "./rules";
+import { RULES } from "./rules";
 import { score } from "./score";
 import type { Allergen, ClaimInput, Preset, Profile, NormalizedProduct } from "@/core/types";
 import type { ScoreResult } from "./types";
 
 type Opts = NonNullable<Parameters<typeof makeProduct>[1]>;
 const profile = (presets: Preset[] = [], allergens: Allergen[] = []): Profile => ({ presets, allergens });
-const run = (v: NutrientValues, o: Opts, p: Profile, rules = RULES_V0_4_0) => score(makeProduct(v, o), { profile: p, rules });
+const run = (v: NutrientValues, o: Opts, p: Profile, rules = RULES) => score(makeProduct(v, o), { profile: p, rules });
 const personal = (r: ScoreResult) => r.personal!;
 const line = (r: ScoreResult, id: string) => personal(r).lines.find((l) => l.ruleId === id);
 const generalLine = (r: ScoreResult, id: string) => r.general!.lines.find((l) => l.ruleId === id)!;
@@ -161,7 +161,7 @@ describe("step 5 starts from the unrounded step-4 total (§5.1)", () => {
 
 describe("PR-LIMIT and CLAMP (§5.1, C2)", () => {
   it("PR-LIMIT brings the personal total down to exactly general step-4 total + 5", () => {
-    const rules = { ...RULES_V0_4_0, profile: { ...RULES_V0_4_0.profile, diabeticFiberFactor: 2 } };
+    const rules = { ...RULES, profile: { ...RULES.profile, diabeticFiberFactor: 2 } };
     const r = run({ fiber: 6, energy: 0 }, {}, diabetic, rules); // step-4 total 105, PR-FIBER +10
     expect(line(r, "PR-FIBER")!.points).toBe(10);
     expect(line(r, "PR-LIMIT")).toMatchObject({ step: 5, points: -5 });

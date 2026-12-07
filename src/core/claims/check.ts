@@ -98,7 +98,7 @@ const cantVerify = (reason: string, ruleSource: string, note?: string): Verdict 
 
 // ---------- threshold claims ----------
 
-interface Threshold {
+export interface Threshold {
   key: NutrientKey;
   op: "lt" | "le" | "ge";
   limit: number;
@@ -106,7 +106,7 @@ interface Threshold {
   source: string;
 }
 
-const THRESHOLDS: Partial<Record<ClaimId, Threshold>> = {
+export const CLAIM_THRESHOLDS: Partial<Record<ClaimId, Threshold>> = {
   sugar_free: { key: "sugarsTotal", op: "lt", limit: 0.5, name: "Sugar-free", source: "21 CFR 101.60(c)(1)" },
   fat_free: { key: "totalFat", op: "lt", limit: 0.5, name: "Fat-free", source: "21 CFR 101.62(b)(1)" },
   low_fat: { key: "totalFat", op: "le", limit: 3, name: "Low fat", source: "21 CFR 101.62(b)(2)" },
@@ -288,7 +288,7 @@ function amountStatement(ctx: Ctx, c: ClaimInput): Verdict {
 // ---------- dispatch ----------
 
 function evaluate(ctx: Ctx, c: ClaimInput): Verdict {
-  const th = THRESHOLDS[c.claimId];
+  const th = CLAIM_THRESHOLDS[c.claimId];
   if (th !== undefined) return threshold(ctx, th);
   switch (c.claimId) {
     case "no_added_sugar":

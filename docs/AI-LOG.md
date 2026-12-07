@@ -367,3 +367,16 @@ Items marked **[author: …]** must be completed or verified by the author. Scre
 - **Rejected / changed:** **[author]**
 - **Verification:** Full suite, lint and typecheck green; diabetic column for the golden drinks reviewed; CI checked after push. **[author]**
 - **Lesson:** "Use total sugars" had two plausible formulas a factor of three apart for orange juice; one question settled it before any code.
+
+### AI-0023: 2026-12-06: Generated docs/SCORING.md (Phase 1)
+- **Tool:** Claude Code (CLI)
+- **Model:** Claude Opus 5.5
+- **Phase / story:** Phase 1 deliverable "generated `docs/SCORING.md`" (SPEC §5, §9, §13; CLAUDE.md hard rule 3)
+- **Prompt(s):** "… Then do the docs/SCORING.md generator."
+- **Screenshot(s):** `screenshots/AI-0023-scoring-doc.png` **[author: verify]**
+- **Output summary:** A pure renderer `core/scoring/scoring-doc.ts` turns the rules table, the claim thresholds and the additive dictionary into Markdown (pipeline, every N/B/P/CAP/PR rule with its anchor values, bands, claim thresholds with CFR sources, dictionary with tier, US status and verification, and the additive disclaimer). `npm run docs:scoring` writes `docs/SCORING.md` through a Vitest file snapshot (`tests/docs/scoring-doc.test.ts`); in CI the same test fails if the committed file is out of date, so a rule change without regenerating the doc can't pass. Supporting changes: the rules table is renamed `RULES` (no version in the name), and the claim thresholds are exported. No scoring change; rules version stays 0.4.1. 759 tests, core branch coverage 98.9 %.
+- **Errors fixed:** the cap table first used the cap IDs instead of the breakdown-line IDs (`CAP-C-BEV-…`), caught by checking the IDs against the code before committing; a sed edit corrupted the renderer test file and was repaired with a script.
+- **Accepted:** **[author]**
+- **Rejected / changed:** **[author]**
+- **Verification:** Full suite, lint and typecheck green; generated doc reviewed by the author. **[author]**
+- **Lesson:** Making the doc a CI-checked snapshot turns "never edit SCORING.md by hand" from a rule people have to remember into one the build enforces.

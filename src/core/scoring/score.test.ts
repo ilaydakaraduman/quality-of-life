@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { entry } from "./__fixtures__/additive";
 import { makeProduct, type NutrientValues } from "./__fixtures__/product";
 import { roundHalfUp, sumPoints } from "./math";
-import { RULES_V0_4_0 } from "./rules";
+import { RULES } from "./rules";
 import { ADDITIVE_DICTIONARY, DEFAULT_ADDITIVES, bandFor, score } from "./score";
 import type { BreakdownLine, ScoreResult } from "./types";
 
@@ -353,7 +353,7 @@ describe("steps 6–7: round half up, clamp (§5.1)", () => {
 describe("bands (B1)", () => {
   it.each([[100, "Excellent"], [80, "Excellent"], [79, "Good"], [60, "Good"], [59, "Fair"], [40, "Fair"], [39, "Poor"], [20, "Poor"], [19, "Very Poor"], [1, "Very Poor"]] as const)(
     "%d → %s",
-    (s, band) => expect(bandFor(s, RULES_V0_4_0)).toBe(band),
+    (s, band) => expect(bandFor(s, RULES)).toBe(band),
   );
 });
 
